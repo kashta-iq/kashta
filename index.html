@@ -9835,7 +9835,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '8.8.1';
+const APP_VERSION = '8.8.2';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15900,7 +15900,7 @@ window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over
 const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
 function dbLevel(lv, duel) {
   const boss = arcBoss(lv);
-  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 30 + Math.round(lv * .8) + (boss ? 12 : 0), speed: 58 + lv * .6 + (boss ? 12 : 0), path: (lv - 1) % 6, seed: lv * 52361};
+  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 30 + Math.round(lv * .8) + (boss ? 12 : 0), speed: 105 + lv * 1.1 + (boss ? 20 : 0), path: (lv - 1) % 6, seed: lv * 52361};
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
@@ -15928,7 +15928,7 @@ function dbAt(D, s) {   // the point at a distance (s < 0: still in the tunnel a
   let lo = 0, hi = T.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m].s <= s) lo = m; else hi = m; }
   const a = T[lo], b = T[hi], f = (s - a.s) / (b.s - a.s || 1); return {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f};
 }
-const DB_R = 46, DB_D = 92;   // a ball's radius and size in the box
+const DB_R = 54, DB_D = 108;   // a ball's radius and size in the box
 function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
   const D = S.D = {L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
@@ -15940,8 +15940,8 @@ function dbStart(S, L) {
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
-  for (let i = 0; i < Math.min(L.count, 22); i++) D.chain.push({c: D.spawn(), s: -i * DB_D}), D.left--;
-  D.rush = 1800;
+  for (let i = 0; i < Math.min(L.count, 30); i++) D.chain.push({c: D.spawn(), s: -i * DB_D}), D.left--;
+  D.rush = 6000;
   D.ammo = [D.col(), D.col()];
   mgEl.innerHTML = ''; arcBg(S, S.lv);
   const cv = h('canvas', {class: 'dbcv'});
@@ -15968,7 +15968,7 @@ function dbHud(S) {
   if (S.duel) arcDuelScore(S, D.score);
 }
 function dbShoot(S) {
-  const D = S.D; if (D.over || Date.now() - D.lastShot < 230) return; D.lastShot = Date.now();
+  const D = S.D; if (D.over || Date.now() - D.lastShot < 140) return; D.lastShot = Date.now();
   const c = D.ammo.shift(); D.nShots++;
   // now and then a special shot: a date (pushes the chain back) or a bomb
   let nx = D.col(); if (D.nShots % 17 === 0) nx = -1; else if (D.nShots % 23 === 0) nx = -2;
@@ -15982,16 +15982,17 @@ function dbStep(S, dt) {
   // the speed: fast at the start, slower near the hole (the danger is to see it coming)
   const head = ch.length ? ch[0].s : 0, near = head / D.len;
   let v = (L.speed * (near > .8 ? .55 : 1)) * dt / 1000;
-  if (D.rush > 0) { D.rush -= dt; v = 320 * dt / 1000; }
-  if (D.back > 0) { D.back -= dt; v = -90 * dt / 1000; }
+  if (D.rush > 0) { D.rush -= dt; v = 900 * dt / 1000; if (head > D.len * .3) D.rush = 0; }
+  if (D.back > 0) { D.back -= dt; v = -220 * dt / 1000; }
   if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
   if (ch.length) {
-    const t = ch[ch.length - 1]; t.s += v;
-    for (let i = ch.length - 2; i >= 0; i--) { if (v > 0) { if (ch[i].s < ch[i + 1].s + DB_D) ch[i].s = ch[i + 1].s + DB_D; } else if (ch[i].s - ch[i + 1].s <= DB_D + 1) ch[i].s += v; }
+    if (v < 0) ch.forEach(b => { b.s += v; });   // the date: the whole chain goes back together
+    else { const t = ch[ch.length - 1]; t.s += v;
+      for (let i = ch.length - 2; i >= 0; i--) if (ch[i].s < ch[i + 1].s + DB_D) ch[i].s = ch[i + 1].s + DB_D; }
     // the same colour on both sides of a gap: the front part slides back to join (and blows up)
     for (let i = 0; i < ch.length - 1; i++) { const gap = ch[i].s - ch[i + 1].s;
-      if (gap > DB_D + .5 && ch[i].c === ch[i + 1].c && ch[i].c >= 0) { const m = Math.min(gap - DB_D, 420 * dt / 1000); let k = i; while (k >= 0) { ch[k].s -= m; if (k > 0 && ch[k - 1].s - ch[k].s > DB_D + m + 1) break; k--; }
+      if (gap > DB_D + .5 && ch[i].c === ch[i + 1].c && ch[i].c >= 0) { const m = Math.min(gap - DB_D, 900 * dt / 1000); let k = i; while (k >= 0) { ch[k].s -= m; if (k > 0 && ch[k - 1].s - ch[k].s > DB_D + m + 1) break; k--; }
         if (ch[i].s - ch[i + 1].s <= DB_D + .5) { D.combo++; dbMatch(S, i + 1, true); } break; } }
     // new balls come in behind
     if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push({c: D.spawn(), s: ch[ch.length - 1].s - DB_D}); D.left--; }
@@ -15999,11 +16000,9 @@ function dbStep(S, dt) {
   }
   // the shots
   for (const sh of D.shots.slice()) {
-    sh.x += sh.vx * 1500 * dt / 1000; sh.y += sh.vy * 1500 * dt / 1000;
+    for (let k = 0; k < 3; k++) { sh.x += sh.vx * 1100 * dt / 1000; sh.y += sh.vy * 1100 * dt / 1000; if (dbShotHit(S, sh)) break; }
+    if (sh.gone) continue;
     if (sh.x < -60 || sh.x > 1060 || sh.y < -60 || sh.y > 1660) { D.shots.splice(D.shots.indexOf(sh), 1); continue; }
-    let hit = -1, hd = 1e9;
-    for (let i = 0; i < ch.length; i++) { if (ch[i].s < 0) continue; const p = dbAt(D, ch[i].s), d = Math.hypot(p.x - sh.x, p.y - sh.y); if (d < DB_D * .9 && d < hd) { hd = d; hit = i; } }
-    if (hit >= 0) { D.shots.splice(D.shots.indexOf(sh), 1); dbHit(S, sh, hit); }
   }
   D.fx = D.fx.filter(f => (f.t -= dt) > 0);
   // the end
@@ -16012,6 +16011,11 @@ function dbStep(S, dt) {
   if (L.timed && Date.now() - S.duel.t0 >= L.timed) { D.over = true; return arcDone(S, true, D.score, L); }
   if (!ch.length && D.left <= 0 && !L.timed) { D.over = true; const bonus = 500; D.score += bonus; dbHud(S); mgSay('خلصت السلسلة 🦁 +500', 1300); setTimeout(() => S.pid === pid && arcDone(S, true, D.score, L), 1100); }
   if (D.t % 500 < dt) dbHud(S);
+}
+function dbShotHit(S, sh) {   // the shot moves in small steps, so a fast one never jumps over a ball
+  const D = S.D, ch = D.chain; let hit = -1, hd = 1e9;
+  for (let i = 0; i < ch.length; i++) { if (ch[i].s < 0) continue; const p = dbAt(D, ch[i].s), d = Math.hypot(p.x - sh.x, p.y - sh.y); if (d < DB_D * .9 && d < hd) { hd = d; hit = i; } }
+  if (hit < 0) return false; sh.gone = true; D.shots.splice(D.shots.indexOf(sh), 1); dbHit(S, sh, hit); return true;
 }
 function dbHit(S, sh, i) {
   const D = S.D, ch = D.chain;
@@ -16046,12 +16050,12 @@ function dbDraw(S) {
   x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 1000, 1600);
   // the track
   x.lineCap = 'round'; x.lineJoin = 'round';
-  x.strokeStyle = 'rgba(232,190,100,.8)'; x.lineWidth = DB_D + 20; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
-  x.strokeStyle = 'rgba(25,12,4,.82)'; x.lineWidth = DB_D + 10; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
+  x.strokeStyle = 'rgba(232,190,100,.8)'; x.lineWidth = DB_D + 14; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
+  x.strokeStyle = 'rgba(25,12,4,.82)'; x.lineWidth = DB_D + 4; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
   
   // the hole (the boss waits there)
   const e = D.T[D.T.length - 1];
-  x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 52, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
+  x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
   if (D.boss && D.img['boss' + D.boss].complete) { x.save(); x.beginPath(); x.arc(e.x, e.y, 48, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - 48, e.y - 48, 96, 96); x.restore(); }
   // the balls
   const ball = (c, px, py, r = DB_R) => { const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
@@ -16063,8 +16067,8 @@ function dbDraw(S) {
   // the lion and his balls
   const L = D.img.lion;
   x.save(); x.translate(D.sx, D.sy); x.rotate(D.ang + Math.PI / 2);
-  if (L.complete) x.drawImage(L, -150, -170, 300, 300);
-  ball(D.ammo[0], 0, -135, DB_R); x.restore();
+  if (L.complete) x.drawImage(L, -170, -190, 340, 340);
+  ball(D.ammo[0], 0, -150, DB_R); x.restore();
   ball(D.ammo[1], D.sx, D.sy + 30, DB_R * .62);
   if (D.aim) { x.setLineDash([12, 14]); x.strokeStyle = 'rgba(255,240,200,.6)'; x.lineWidth = 4; x.beginPath(); x.moveTo(D.sx + Math.cos(D.ang) * 120, D.sy + Math.sin(D.ang) * 120); x.lineTo(D.sx + Math.cos(D.ang) * 900, D.sy + Math.sin(D.ang) * 900); x.stroke(); x.setLineDash([]); }
 }
