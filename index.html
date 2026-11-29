@@ -2114,6 +2114,8 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .mocardimg{display:block;width:90px;margin:0 auto 6px;border-radius:8px}
 @keyframes moIn{from{opacity:0;transform:translate(-50%,-40%)}}
 /* 9.1 مونوبولي GO كشتة */
+body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .sheet.gosh .btn:not(.gold){background:#c62828!important;color:#fff!important;border-color:#8e1b1b!important}
+
 .gotbi img{width:52px!important;height:52px!important;object-fit:contain;filter:drop-shadow(0 2px 2px #0004)}
 .gotbmid .gogo{transform:none!important;border:none!important;background:none!important;box-shadow:none!important;width:112px!important;height:112px!important;position:relative;padding:0}
 .gotbmid .gogo>*{transform:none!important}.gotbmid .gogo img{width:100%;height:100%;filter:drop-shadow(0 6px 6px #0006)}
@@ -2122,9 +2124,9 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .sheet.gosh{background-size:cover;background-position:center}
 .sheet.gotasksh{background-color:#f6c544;color:#3a2410;padding-top:60px;background-size:100% 100%}.sheet.gotasksh h3{color:#7a1d2e;text-shadow:none}.sheet.gotasksh .gotask.big{background:#fff3c4}.sheet.gotasksh .gotask.big>div{min-width:0;flex:1}.goevbox b,.goevbox small{text-shadow:0 1px 3px #000;color:#fff!important}.sheet.gotasksh .hint,.sheet.gotasksh small{color:#5a3a10}.sheet.gotasksh .gotask{background:rgba(255,250,235,.85)}
 .goevbox{background-size:cover;background-position:center;min-height:150px;justify-content:center;color:#fff}
-.gocard{background:center/100% 100% no-repeat!important;border:none!important;box-shadow:none!important;padding:16% 11% 9%!important;filter:drop-shadow(0 3px 4px #0006)}
+.gocard{background-color:transparent!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;border:none!important;box-shadow:none!important;padding:16% 11% 9%!important;filter:drop-shadow(0 3px 4px #0006)}
 .gocin{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;background:#fffaf0;border-radius:6px}.gocin img{max-width:90%;max-height:90%;object-fit:contain}.gocard.boss .gocin img{border-radius:50%;width:80%;aspect-ratio:1;object-fit:cover}
-.gocard b{color:#fff;text-shadow:0 1px 2px #000;margin-top:3px}.gocard.lock .gocin{background:#cfc6b0}.gocard.lock .gocin i{font-size:30px;font-style:normal;opacity:.4}
+.gocard b{color:#fff;text-shadow:0 1px 2px #000;margin-top:3px}.gocard.lock{filter:drop-shadow(0 3px 4px #0006)!important}.gocard.lock .gocin{background:#e9e2d0}.gocin i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:34px;font-style:normal;color:#0005}.gocard.lock .gocin i{font-size:30px;font-style:normal;opacity:.4}
 .gopack{background:none!important;border:none!important;box-shadow:none!important;width:150px}.gopack img{width:130px;margin:0 auto;animation:goWiggle 1s ease-in-out}
 @keyframes goWiggle{20%{transform:rotate(-8deg) scale(1.05)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
 
@@ -2133,7 +2135,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .goisl.shielded::after{content:'🛡️';position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:70px;z-index:6;filter:drop-shadow(0 0 12px #ffd54a)}
 @keyframes goDome{from{transform:scale(.3);opacity:0}}
 
-.godicep div{display:flex;flex-direction:column;line-height:1.05;align-items:center}.godicep small{font-size:10px;color:#2e7d32;font-weight:800}.godicep{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.92);color:#333;border:none;border-radius:20px;padding:3px 8px 3px 4px;font-size:17px;box-shadow:0 2px 6px #0004}.godicep img{width:30px}.godicep i{font-style:normal;background:#2e9b4b;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-weight:900}
+.godicep div{display:flex;flex-direction:column;line-height:1.05;align-items:center}.godicep small{font-size:10px;color:#2e7d32;font-weight:800}.godicep{position:absolute;top:62px;left:8px;z-index:6;border:3px solid #fff!important;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.92);color:#333;border:none;border-radius:20px;padding:3px 8px 3px 4px;font-size:17px;box-shadow:0 2px 6px #0004}.godicep img{width:30px}.godicep i{font-style:normal;background:#2e9b4b;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-weight:900}
 .goev{position:absolute;top:62px;right:8px;z-index:6;background:linear-gradient(#ffd54a,#f0a020);border:3px solid #fff;border-radius:14px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;color:#5a2a00;box-shadow:0 3px 8px #0005}.goev small{font-size:10px;font-weight:800}.goev b{font-size:14px}
 .gomult{position:absolute!important;bottom:146px;left:50%;transform:translateX(-50%);width:auto!important;min-width:70px;padding:3px 16px!important;z-index:7;border-radius:22px!important;background:linear-gradient(#ffe066,#f0a020)!important;color:#5a2a00!important;box-shadow:0 3px 0 #a05a00,0 4px 10px #0005!important}.gomult b{font-size:22px;font-weight:900}.gomult::after{content:'المضاعف';display:block;font-size:9px;font-weight:800;margin-top:-3px}
 .gotb{display:flex;align-items:flex-end;justify-content:space-around;align-self:stretch;background:linear-gradient(#f7ecd0,#e8d6a8);border-top:3px solid #fff;box-shadow:0 -4px 12px #0003;padding:6px 4px 10px;z-index:5;position:relative;height:96px;box-sizing:border-box}
@@ -2141,7 +2143,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .gotbi.dot::after{content:'!';position:absolute;top:-4px;right:18%;background:#e0201a;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;font-weight:900;line-height:18px}
 .gotbmid{flex:1.4;display:flex;flex-direction:column;align-items:center;margin-top:-58px}.gotbmid .gogo{width:104px;height:104px;margin:0}.gotbmid .gogo b{font-size:30px}.gotbmid>small{font-size:11px;font-weight:800;color:#5a3a10;margin-top:8px;white-space:nowrap}
 .goroad{position:absolute;border:46px solid #8a8f96;border-radius:30px;box-sizing:border-box;outline:3px dashed #f5f5f5;outline-offset:-24px}
-.godec{position:absolute;height:auto;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(38deg) rotateX(-52deg);pointer-events:none;filter:drop-shadow(0 4px 3px #0004)}
+.godec{position:absolute;height:auto;filter:none!important;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(38deg) rotateX(-52deg);pointer-events:none;filter:drop-shadow(0 4px 3px #0004)}
 .gopack{margin:0 auto 8px;width:150px;padding:14px 8px;border-radius:14px;background:var(--pc);color:#fff;text-align:center;display:flex;flex-direction:column;box-shadow:0 6px 0 #0003;border:3px solid #fff}.gopack b{font-size:18px}
 .gocards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.gocards.grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .gocard{position:relative;width:92px;aspect-ratio:3/4;background:#fffaf0;border:3px solid #e8be64;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px;color:#3a2410;box-shadow:0 3px 6px #0005}
@@ -2168,7 +2170,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .goshs{display:flex;gap:2px;margin-inline-start:auto}.goshs img{width:26px;filter:grayscale(1) opacity(.35)}.goshs img.on{filter:none}
 .gocn{font-size:20px;margin-inline-start:auto;text-shadow:0 2px 3px #0008}
 .gocam{flex:1;position:relative;overflow:hidden;touch-action:none;perspective:1100px;perspective-origin:50% 35%;align-self:stretch;min-height:0}
-.goplane{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;background:#9ed36b;border-radius:10px;box-shadow:0 0 0 10px #f3e6c4,0 30px 60px #0005}
+.goplane{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform;background:#9ed36b;border-radius:10px;box-shadow:0 0 0 10px #f3e6c4,0 30px 60px #0005}
 .gotile{position:absolute;box-sizing:border-box;background:#fffdf3;border:1px solid #d9c9a0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#3a2410;overflow:hidden;padding:2px;direction:rtl}
 .gotile b{font-size:11px;line-height:1.1;font-weight:900}.gotile small{font-size:10px;color:#2e7d32;font-weight:800}
 .gotile img{width:62%;height:auto}.gotile.cn{background:#ffe9a8}.gotile.cn img{width:70%}
@@ -2176,7 +2178,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .goq{font-size:34px;font-weight:900;color:#e53935;line-height:1}
 .gotile.t-hammer{background:#ffe0d6}.gotile.t-shovel{background:#e6f4d4}.gotile.t-shield{background:#dcecff}.gotile.t-luck{background:#fff3c4}
 .gomid{position:absolute;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#b9e48a,#8cc95a);color:#7a1d2e;font-weight:900;font-size:40px;text-align:center;line-height:1.1;text-shadow:0 2px 0 #fff;direction:rtl}.gomid span{color:#b8892a;font-size:.8em}
-.gotok{position:absolute;width:64px;filter:grayscale(1) brightness(1.05) drop-shadow(0 6px 4px #0006)!important;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateZ(38deg) rotateX(-52deg);filter:drop-shadow(0 6px 4px #0006);z-index:3;pointer-events:none}
+.gotok{position:absolute;width:64px;filter:grayscale(1) brightness(1.05) drop-shadow(0 6px 4px #0006)!important;transform-origin:50% 100%;transform:translate(-50%,-92%) translateZ(var(--hz,0px)) rotateZ(38deg) rotateX(-52deg);filter:drop-shadow(0 6px 4px #0006);z-index:3;pointer-events:none}
 .godice{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;gap:10px;z-index:4;pointer-events:none;opacity:.95}
 .godice .modie{width:46px}.godice.roll .modie{animation:goShake .12s linear infinite}
 @keyframes goShake{50%{transform:rotate(18deg) translateY(-6px)}}
@@ -9934,7 +9936,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.3.0';
+const APP_VERSION = '9.3.1';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16294,9 +16296,9 @@ function goDraw(S) {
     h('div', {class: 'gohud'},
       h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: () => mgLeave()}, '✕'),
       h('div', {class: 'gocash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))),
-      h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
       h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
       h('button', {type: 'button', class: 'mgq', 'aria-label': 'القوانين', onclick: () => mgRules('mono')}, '؟')),
+    h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
     h('button', {type: 'button', class: 'goev', onclick: () => goTasks(S)}, h('small', {}, GO_EVS[D.ev][1]), h('b', {}, `${D.evp}/${GO_EVM[GO_EVM.length - 1][0]}`)),
     cam, dice,
     h('button', {type: 'button', class: 'gomult', onclick: () => { const i = GO_MULTS.indexOf(G.mult); let n = GO_MULTS[(i + 1) % GO_MULTS.length]; if (n > G.rolls) n = 1; G.mult = n; saveProfile(); goHud(S); }}, h('b', {}, '×' + G.mult)),
@@ -16331,6 +16333,23 @@ function goGoBtn(S) {
   b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   b.addEventListener('contextmenu', e => e.preventDefault());
   return b;
+}
+const goXY = i => { const [r, c] = goRC(i); return [(c + .5) * GO_CELL, (r + .5) * GO_CELL]; };
+function goHop(S, a, b) {
+  return new Promise(res => {
+    const g = S.go; if (!g) return res(); const A = goXY(a), B = goXY(b), T = 340, t0 = performance.now();
+    g.plane.style.transition = 'none'; g.tok.style.transition = 'none';
+    const f = now => { const t = Math.min(1, (now - t0) / T), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const x = A[0] + (B[0] - A[0]) * e, y = A[1] + (B[1] - A[1]) * e;
+      goCamXY(S, x, y); g.tok.style.left = x + 'px'; g.tok.style.top = y + 'px'; g.tok.style.setProperty('--hz', (Math.sin(Math.PI * t) * 34) + 'px');
+      if (t < 1 && mgAlive(S)) requestAnimationFrame(f); else { g.tok.style.setProperty('--hz', '0px'); res(); } };
+    requestAnimationFrame(f);
+  });
+}
+function goCamXY(S, x, y) {
+  const g = S.go; const w = g.cam.clientWidth, hh = g.cam.clientHeight; S.goZ = S.goZ || 1; S.goPan = S.goPan || [0, 0];
+  const z = Math.min(1.25, Math.max(.9, w / 340)) * S.goZ;
+  g.plane.style.transform = `translate3d(${w / 2 + S.goPan[0]}px,${hh * .62 + S.goPan[1]}px,0) scale(${z}) rotateX(52deg) rotateZ(-38deg) translate(${-x}px,${-y}px)`;
 }
 function goVal(G, i) { const k = goPlain(i); return Math.round((20 + k * 7) * goCF(G) / 5) * 5; }
 function goHud(S) {
@@ -16368,7 +16387,7 @@ async function goRoll(S) {
   for (let k = 0; k < 7; k++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); const d = S.go.dice; d.innerHTML = ''; d.append(moDie(a), moDie(b)); d.classList.add('roll'); await arcWait(90); }
   S.go.dice.classList.remove('roll'); await arcWait(250); goHud(S);
   for (let k = 0; k < a + b; k++) {
-    if (!alive()) return; G.pos = (G.pos + 1) % 28; goCam(S, G.pos); try { SFX.play('click', .25); } catch (e) {} await arcWait(430);
+    if (!alive()) return; const from = G.pos; G.pos = (G.pos + 1) % 28; await goHop(S, from, G.pos); try { SFX.play('click', .2); } catch (e) {}
     if (G.pos === 0) goTask(S, 'go');
     if (G.pos === 0 && k < a + b - 1) { const v = Math.round(100 * goCF(G)) * G.mult; G.cash += v; goFloat(S, `+${goFmt(v)} 💵`); try { SFX.play('coin', .4); } catch (e) {} goHud(S); }
   }
@@ -16383,11 +16402,13 @@ async function goLand(S, dbl) {
   if (['p', 'hammer', 'shovel', 'luck', 'shield'].includes(t)) goTask(S, t);
   if (t === 'p') return gain(goVal(G, G.pos) * m);
   if (t === 'go') return gain(Math.round(200 * cf) * m, 'نزلت على الانطلاق: دبل الفلوس! 💰');
-  if (t === 'bank') { if (Math.random() < .35) setTimeout(() => goOpenPack(S, 'g'), 600); return gain(Math.round(150 * cf) * m, 'الصندوق مليان 💰'); }
+  if (t === 'bank') { return gain(Math.round(150 * cf) * m, 'الصندوق مليان 💰'); }
   if (t === 'rest') return gain(Math.round(60 * cf) * m, 'استراحة بالكهوة ☕');
   if (t === 'jail') return goTalk(S, 'وصلت السجن… بس زيارة، مو محبوس 😅', 1500);
-  if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf)); G.cash -= v; goFloat(S, `-${goFmt(v)}`, 'neg'); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
-  if (t === 'shield') { if (G.sh < 3) { G.sh++; goTalk(S, 'حصلت درع 🛡️ يحمي معالمك من الهدم', 2200); try { SFX.play('gift', .5); } catch (e) {} return goHud(S); } return gain(Math.round(100 * cf) * m, 'الدروع كاملة، خذ فلوس بدالها'); }
+  if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf) * m); G.cash -= v; goFloat(S, `-${goFmt(v)}`, 'neg'); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
+  if (t === 'shield') { const add = Math.min(m, 3 - G.sh), extra = m - add; G.sh += add; try { SFX.play('gift', .5); } catch (e) {}
+    if (extra) return gain(Math.round(150 * cf) * extra, add ? `+${add} درع 🛡️ والزايد صار فلوس 💵` : 'الدروع كاملة، صارت فلوس 💵');
+    goTalk(S, `+${add} درع 🛡️ يحمي معالمك من الهدم`, 2200); return goHud(S); }
   if (t === 'luck') return goLuck(S);
   if (t === 'hammer') return goAttack(S);
   if (t === 'shovel') return goHeist(S);
@@ -16397,10 +16418,9 @@ async function goLuck(S) {
   const C = [
     ['المصرف وزّع أرباح', () => { const v = Math.round(250 * cf) * m; G.cash += v; return `+${goFmt(v)} 💵`; }],
     ['عيدية من الأهل 🎁', () => { const v = Math.round(150 * cf) * m; G.cash += v; return `+${goFmt(v)} 💵`; }],
-    ['رميات هدية 🎲', () => { G.rolls += 10; return '+10 رميات'; }],
-    ['درع هدية 🛡️', () => { G.sh = Math.min(3, G.sh + 1); return '+1 درع'; }],
-    ['ظرف بطاقات 🎁', () => { setTimeout(() => goOpenPack(S, Math.random() < .25 ? 'o' : 'g'), 300); return 'افتح الظرف!'; }],
-    ['مخالفة مرور 🚔', () => { const v = Math.min(G.cash, Math.round(50 * cf)); G.cash -= v; return `-${goFmt(v)}`; }],
+    ['رميات هدية 🎲', () => { G.rolls += 10 * m; return `+${10 * m} رميات`; }],
+    ['درع هدية 🛡️', () => { const a = Math.min(m, 3 - G.sh); G.sh += a; const v = Math.round(150 * cf) * (m - a); G.cash += v; return a ? `+${a} درع` + (v ? ` · +${goFmt(v)} 💵` : '') : `+${goFmt(v)} 💵`; }],
+    ['مخالفة مرور 🚔', () => { const v = Math.min(G.cash, Math.round(50 * cf) * m); G.cash -= v; return `-${goFmt(v)}`; }],
     ['روح للانطلاق 🏁', () => { G.pos = 0; goCam(S, 0); const v = Math.round(200 * cf) * m; G.cash += v; return `+${goFmt(v)} 💵`; }],
   ];
   const [t, f] = C[Math.floor(Math.random() * C.length)], res = f();
@@ -16491,7 +16511,7 @@ function goCityDone(S) {
   try { SFX.play('win', .7); } catch (e) {}
   modal((s, close) => s.append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center;font-size:24px'}, `كمّلت ${C.n}! 🎉`),
     h('p', {style: 'text-align:center;font-weight:800;color:#ffe08a'}, '+50 رمية 🎲 · +500 كشتة 🪙'),
-    h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => { close(); G.city++; G.lv = [0, 0, 0, 0, 0]; G.rolls += 50; PROFILE.coins += 500; saveProfile(); goSync(); goCity(S); setTimeout(() => goOpenPack(S, 'b'), 800); goTalk(S, `أهلاً بـ${goCityOf(G).n}! 🏙️`, 2500); }}, `يلا على ${GO_CITY[(G.city + 1) % GO_CITY.length].n} ▶`)), {dismiss: false});
+    h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => { close(); G.city++; G.lv = [0, 0, 0, 0, 0]; G.rolls += 50; PROFILE.coins += 500; saveProfile(); goSync(); goCity(S); goTalk(S, `أهلاً بـ${goCityOf(G).n}! 🏙️`, 2500); }}, `يلا على ${GO_CITY[(G.city + 1) % GO_CITY.length].n} ▶`)), {dismiss: false});
 }
 // ---------- 9.2 GO: البطاقات، المهمات اليومية، مكافأة الدخول، حدث اليوم، سوق النرد ----------
 const GO_TOKN = ['الدلة', 'النخلة', 'أسد بابل', 'المشحوف', 'تكسي بغداد', 'الفانوس'];
@@ -16499,12 +16519,17 @@ const GO_SETS = (() => {
   const L = []; GO_CITY.forEach((c, ci) => c.lm.forEach((n, i) => L.push({n, img: GO_IMG(`c${ci + 1}_${i + 1}`)})));
   const T = GO_TOKN.map((n, i) => ({n, img: MO_IMG('t' + (i + 1)), tok: 1}));
   const B = (typeof ARC_BOSS !== 'undefined' ? ARC_BOSS : []).map((n, i) => ({n, img: ARC_IMG('boss' + (i + 1)), boss: 1}));
+  const K = (typeof STICKERS !== 'undefined' ? STICKERS : []).filter(x => x && (x.img || x.anim) && !String(x.img || '').startsWith('n_') && x.p !== 'owner')
+    .map(x => ({n: x.t, img: x.img ? emoImg(x.img) : emoImg(x.anim + '_p')}));
   const mk = (n, a) => ({n, c: a});
-  return [mk('بغداد وبابل', L.slice(0, 9)), mk('الجنوب', L.slice(9, 18)), mk('الشمال', L.slice(18, 27)), mk('الموصل وأحجار كشتة', L.slice(27, 30).concat(T)),
-    mk('زعماء الشلة ١', B.slice(0, 9)), mk('زعماء الشلة ٢', B.slice(9, 18))].filter(s => s.c.length === 9);
+  const out = [mk('بغداد وبابل', L.slice(0, 9)), mk('الجنوب', L.slice(9, 18)), mk('الشمال', L.slice(18, 27)), mk('الموصل وأحجار كشتة', L.slice(27, 30).concat(T))];
+  const SN = ['ضحكات الشلة', 'وجوه وتعابير', 'ملصقات الطاولة', 'حركات وردود', 'ملصقات نادرة', 'أساطير كشتة'];
+  for (let k = 0; k < 6; k++) out.push(mk(SN[k], K.slice(k * 9, k * 9 + 9)));
+  out.push(mk('زعماء الشلة ١', B.slice(0, 9)), mk('زعماء الشلة ٢', B.slice(9, 18)));
+  return out.filter(s => s.c.length === 9).slice(0, 12);
 })();
-const goStarsOf = (si, i) => Math.min(5, 1 + Math.floor(i / 2) + (si >= 4 ? 1 : 0));   // later cards (and the bosses) are rarer
-const GO_PACK = {g: {n: 'الظرف الأخضر', k: 2, mx: 3, col: '#2e9b4b'}, o: {n: 'الظرف البرتقالي', k: 3, mx: 4, col: '#f08a1c'}, p: {n: 'الظرف الوردي', k: 4, mx: 5, min: 3, col: '#d8418f'}, b: {n: 'الظرف الأزرق', k: 6, mx: 5, min: 4, col: '#2f6fd8'}};
+const goStarsOf = (si, i) => Math.min(5, 1 + Math.floor(i / 3) + Math.floor(si / 4));   // the later sets (and the bosses) are rarer
+const GO_PACK = {g: {n: 'الظرف الأخضر', k: 2, mx: 2, col: '#2e9b4b'}, o: {n: 'الظرف البرتقالي', k: 3, mx: 3, col: '#f08a1c'}, p: {n: 'الظرف الوردي', k: 4, mx: 4, min: 3, col: '#d8418f'}, b: {n: 'الظرف الأزرق', k: 5, mx: 5, min: 4, col: '#2f6fd8'}};   // 5 stars only come in the blue pack
 function goAlb() { const G = goP(); G.alb = G.alb || {}; G.stars = G.stars || 0; G.setDone = G.setDone || {}; return G; }
 function goPickCard(mx, min = 1) {
   const pool = []; GO_SETS.forEach((s, si) => s.c.forEach((c, i) => { const st = goStarsOf(si, i); if (st <= mx && st >= min) for (let k = 0; k < 7 - st; k++) pool.push([si, i]); }));
@@ -16533,13 +16558,13 @@ async function goOpenPack(S, type) {
 }
 async function goSetDone(S, si) {
   const G = goAlb(); if (G.setDone[si]) return; G.setDone[si] = 1;
-  const dice = 30 + si * 10, cash = Math.round(1500 * goCF(G)); G.rolls += dice; G.cash += cash; saveProfile();
+  const dice = 60 + si * 25, cash = Math.round(4000 * (1 + si / 2) * goCF(G)), pk = si >= 8 ? 'b' : si >= 4 ? 'p' : 'o'; G.rolls += dice; G.cash += cash; saveProfile(); setTimeout(() => goOpenPack(S, pk), 900);
   try { SFX.play('win', .7); } catch (e) {}
   await modal((s, close) => s.append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center'}, `كمّلت مجموعة «${GO_SETS[si].n}» 🎉`),
-    h('p', {class: 'goprize'}, `+${dice} 🎲 · +${goFmt(cash)} 💵`), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'تمام')), {dismiss: false});
+    h('p', {class: 'goprize'}, `+${dice} 🎲 · +${goFmt(cash)} 💵 · ${GO_PACK[pk].n} 🎁`), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'تمام')), {dismiss: false});
   if (GO_SETS.every((s2, k) => G.setDone[k]) && !G.albDone) {
-    G.albDone = 1; G.rolls += 300; PROFILE.coins += 5000; saveProfile();
-    await modal((s, close) => s.append(h('h3', {style: 'text-align:center;font-size:24px'}, 'كمّلت الألبوم كله! 🏆'), h('p', {class: 'goprize'}, '+300 🎲 · +5000 كشتة 🪙'), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'يا سلام')), {dismiss: false});
+    G.albDone = 1; G.rolls += 1000; PROFILE.coins += 20000; saveProfile();
+    await modal((s, close) => s.append(h('h3', {style: 'text-align:center;font-size:24px'}, 'كمّلت الألبوم كله! 🏆'), h('p', {class: 'goprize'}, '+1000 🎲 · +20000 كشتة 🪙'), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'يا سلام')), {dismiss: false});
   }
   goHud(S);
 }
@@ -16556,17 +16581,17 @@ function goAlbum(S) {
       body.innerHTML = '';
       const total = GO_SETS.length * 9, have = Object.keys(G.alb).filter(k => G.alb[k]).length;
       body.append(h('div', {class: 'goalbh'}, h('b', {}, '📒 ألبوم كشتة'), h('small', {}, `${have}/${total} بطاقة · ⭐ ${G.stars}`)),
-        h('p', {class: 'hint', style: 'text-align:center;margin:4px 0'}, 'كل مجموعة تكمّلها تجيب نرد وفلوس، والألبوم كامل يجيب 300 🎲 و5000 كشتة. البطاقات المكررة تصير نجوم ⭐'),
-        G.stars >= 50 ? h('button', {type: 'button', class: 'btn gold', style: 'width:100%;margin-bottom:8px', onclick: () => { G.stars -= 50; G.rolls += 25; saveProfile(); goHud(S); toast('فتحت صندوق النجوم: +25 🎲'); list(); }}, '⭐ افتح صندوق النجوم (50 ⭐ = 25 🎲)') : '',
+        h('p', {class: 'hint', style: 'text-align:center;margin:4px 0'}, 'البطاقات تجيك من حدث اليوم والمهمات ومكافأة الدخول وجوائز المجموعات. النادرة (5⭐) بس بالظرف الأزرق. الألبوم كامل: 1000 🎲 و20000 كشتة. المكررة تصير نجوم ⭐'),
+        G.stars >= 50 ? h('button', {type: 'button', class: 'btn gold', style: 'width:100%;margin-bottom:8px', onclick: () => { G.stars -= 50; G.rolls += 40; saveProfile(); goHud(S); toast('فتحت صندوق النجوم: +25 🎲'); list(); }}, '⭐ افتح صندوق النجوم (50 ⭐ = 40 🎲)') : '',
         h('div', {class: 'gosets'}, ...GO_SETS.map((st, si) => { const n = st.c.filter((c, i) => G.alb[`${si}_${i}`]).length;
           return h('button', {type: 'button', class: 'goset' + (G.setDone[si] ? ' done' : ''), onclick: () => one(si)}, h('img', {src: st.c[0].img, alt: ''}), h('b', {}, st.n), h('small', {}, `${n}/9`)); })));
     };
     const one = si => {
       body.innerHTML = '';
-      body.append(h('div', {class: 'goalbh'}, h('button', {type: 'button', class: 'btn', onclick: list}, '→'), h('b', {}, GO_SETS[si].n), h('small', {}, G.setDone[si] ? '✔ كاملة' : `جائزتها: ${30 + si * 10} 🎲`)),
+      body.append(h('div', {class: 'goalbh'}, h('button', {type: 'button', class: 'btn', onclick: list}, '→'), h('b', {}, GO_SETS[si].n), h('small', {}, G.setDone[si] ? '✔ كاملة' : `جائزتها: ${60 + si * 25} 🎲 + ${GO_PACK[si >= 8 ? 'b' : si >= 4 ? 'p' : 'o'].n}`)),
         h('div', {class: 'gocards grid'}, ...GO_SETS[si].c.map((c, i) => { const e = goCardEl(si, i, !!G.alb[`${si}_${i}`]); if (G.alb[`${si}_${i}`] > 1) e.append(h('em', {class: 'cnt'}, '×' + G.alb[`${si}_${i}`])); return e; })));
     };
-    s.append(body, h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'سكّر'));
+    s.append(body, h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'رجوع'));
     list();
   });
 }
@@ -16576,7 +16601,7 @@ const GO_LOGIN = [{r: 20}, {r: 25, p: 'o'}, {r: 30}, {r: 30, p: 'p'}, {r: 40}, {
 const GO_TASKS = [['go', 'مر بالانطلاق', 3], ['roll', 'ارمي الزهر', 40], ['hammer', 'اهدم', 2], ['shovel', 'اسرق', 2], ['build', 'ابني طوابق', 3], ['luck', 'اسحب حظك', 3], ['shield', 'اجمع دروع', 2]];
 const GO_EVS = [['hammer', 'يوم الهدّامين 🔨', 'كل هدم يعطيك 4 نقاط'], ['shovel', 'يوم الحرامية ⛏️', 'كل سرقة تعطيك 4 نقاط'], ['go', 'سباق الانطلاق 🏁', 'كل مرة تمر بالانطلاق 3 نقاط'], ['luck', 'يوم الحظ ❓', 'كل كارت حظ 3 نقاط'], ['p', 'جولة بغداد 🏙️', 'كل منطقة تنزل بيها نقطة']];
 const GO_EVP = {hammer: 4, shovel: 4, go: 3, luck: 3, p: 1};
-const GO_EVM = [[10, {r: 10}], [25, {p: 'g'}], [45, {r: 25}], [70, {p: 'o'}], [100, {r: 50, p: 'p'}]];
+const GO_EVM = [[10, {r: 15, p: 'g'}], [25, {r: 25}], [45, {p: 'o'}], [70, {r: 40, p: 'p'}], [100, {r: 80, p: 'b'}]];
 function goDay() {
   const G = goP(), t = goToday();
   if (!G.day || G.day.d !== t) {
@@ -16621,7 +16646,7 @@ function goTasks(S) {
       const E = GO_EVS[D.ev];
       s.append(h('div', {class: 'goevbox', style: `background-image:linear-gradient(#0006,#000c),url("${GO_IMG('bg_event')}")`}, h('b', {}, `⭐ حدث اليوم: ${E[1]}`), h('small', {}, E[2]),
         h('div', {class: 'goevm'}, ...GO_EVM.map(([p, R], k) => h('span', {class: k < D.evg ? 'got' : ''}, h('b', {}, p), h('small', {}, R.p ? '🎁' : `${R.r}🎲`)))), h('small', {}, `نقاطك: ${D.evp}`)));
-      s.append(h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'سكّر'));
+      s.append(h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'رجوع'));
       const b = mgEl.querySelector('.gotb-tasks'); if (b) b.classList.toggle('dot', goTasksReady());
     };
     draw();
@@ -16645,7 +16670,7 @@ function goShop(S) {
   modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🎲 سوق النرد'), h('p', {class: 'hint', style: 'text-align:center'}, `كشتاتك: ${(PROFILE.coins || 0).toLocaleString('en')} 🪙`),
     h('div', {class: 'goshop'}, ...GO_SHOP.map(([n, p]) => h('div', {class: 'goshopi'}, h('img', {src: GO_IMG('dice'), alt: ''}), h('b', {}, `${n} رمية`),
       h('button', {type: 'button', class: 'btn gold', disabled: (PROFILE.coins || 0) < p, onclick: () => { PROFILE.coins -= p; G.rolls += n; saveProfile(); goHud(S); try { SFX.play('bank', .6); } catch (e) {} close(); toast(`+${n} 🎲`); }}, `${p.toLocaleString('en')} 🪙`)))),
-    h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'سكّر')));
+    h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'رجوع')));
 }
 // my progress goes up so my friends see how far I got (city, floors built)
 const goLevel = G => G.city * 20 + G.lv.reduce((a, x) => a + x, 0) + 1;
@@ -16656,7 +16681,7 @@ function goFriends(S) {
     s.classList.add('gosh'); s.style.backgroundImage = `linear-gradient(#0008,#000a),url("${GO_IMG('bg_friends')}")`;
     const body = h('div', {class: 'frlist'}, h('p', {class: 'hint'}, '⏳ جاي يجيب أصدقائك…'));
     s.append(h('h3', {style: 'text-align:center'}, '👥 أصدقائك بمونوبولي GO'), body,
-      h('p', {class: 'hint', style: 'text-align:center'}, 'الهدم والسرقة على مدن أصدقائك يجي ويا الأونلاين.'), h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'سكّر'));
+      h('p', {class: 'hint', style: 'text-align:center'}, 'الهدم والسرقة على مدن أصدقائك يجي ويا الأونلاين.'), h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
     try {
       await netInit(); await new Promise(r => setTimeout(r, 600));
       const F = Object.entries((typeof RS !== 'undefined' && RS.fr) || {}), G = goP();
@@ -16676,7 +16701,7 @@ function goDecor(plane) {
   const add = (k, x, y, sz) => items.push(h('img', {class: 'godec', src: GO_IMG('d_' + k), alt: '', style: `left:${x}px;top:${y}px;width:${sz}px`}));
   plane.append(h('i', {class: 'goroad', style: `left:${-150}px;top:${-150}px;width:${W + 300}px;height:${W + 300}px`}));
   const ring = (d, step, fn) => { for (let t = -d; t <= W + d; t += step) { fn(t, -d); fn(t, W + d); fn(-d, t); fn(W + d, t); } };
-  ring(70, 74, (x, y) => add(Math.random() < .55 ? 'palm' : Math.random() < .5 ? 'tree' : 'lamp', x + R(-8, 8), y + R(-8, 8), R(44, 58)));
+  ring(70, 74, (x, y) => { const k = Math.random() < .55 ? 'palm' : Math.random() < .7 ? 'tree' : 'lamp'; add(k, x + R(-8, 8), y + R(-8, 8), k === 'lamp' ? 18 : R(40, 52)); });
   ring(225, 100, (x, y) => add(['house', 'house', 'palm', 'tree', 'bush', 'fountain'][Math.floor(Math.random() * 6)], x + R(-14, 14), y + R(-14, 14), R(70, 96)));
   for (let k = 0; k < 12; k++) { const side = k % 4, t = R(0, W); const p = [[t, -150], [t, W + 150], [-150, t], [W + 150, t]][side]; add(k % 3 ? 'taxi' : 'bus', p[0], p[1], k % 3 ? 62 : 80); }
   for (let k = 0; k < 12; k++) add(['tree', 'palm', 'fountain', 'bush'][k % 4], GO_CELL + R(30, W - 2 * GO_CELL - 30), GO_CELL + R(30, W - 2 * GO_CELL - 30), R(44, 64));
