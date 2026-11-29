@@ -16831,6 +16831,7 @@ window.__goBot = () => { const S = MGS; if (!S || S.k !== 'mono') return false;
   if (S.view === 'go' && !S.goBusy) { const G = goP(); if (G.rolls <= 0) G.rolls = 20; goRoll(S); }
   return true; };
 window.__goCash = v => { goP().cash += v; };
+window.__goSt = () => [MGS.goBusy, MGS.goAuto, MGS.view, goP().jail];
 window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); const t = new DOMMatrix(getComputedStyle(d.el).transform); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(t.e + parseFloat(d.el.style.width) / 2), Math.round(t.f + parseFloat(d.el.style.width) * 1.05)]}; }); };
 window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
