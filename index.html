@@ -2114,12 +2114,12 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .mocardimg{display:block;width:90px;margin:0 auto 6px;border-radius:8px}
 @keyframes moIn{from{opacity:0;transform:translate(-50%,-40%)}}
 /* 9.1 مونوبولي GO كشتة */
-.gotile.cn{padding:0}.gotile img.gocn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gotile.cn b{position:absolute;bottom:2px;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px}
+.gotile.cn{padding:0;background:#3a2410}.gotile img.gocn{position:absolute;left:0;top:0;width:100%;height:78%;object-fit:contain}.gotile.cn b{position:absolute;bottom:0;left:0;right:0;height:22%;display:flex;align-items:center;justify-content:center;background:#7a1d2e;color:#ffe08a;font-size:12px}
 .goisl.shielded::before{content:'';position:absolute;left:8%;right:8%;top:30%;bottom:6%;border-radius:50% 50% 46% 46%;background:radial-gradient(ellipse at 50% 40%,rgba(255,236,140,.25),rgba(255,200,40,.55) 70%,rgba(255,215,0,.9));box-shadow:0 0 30px 10px #ffd54a,inset 0 0 40px #fff8;z-index:5;animation:goDome .5s ease-out}
 .goisl.shielded::after{content:'🛡️';position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:70px;z-index:6;filter:drop-shadow(0 0 12px #ffd54a)}
 @keyframes goDome{from{transform:scale(.3);opacity:0}}
 
-.godicep{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.92);color:#333;border:none;border-radius:20px;padding:3px 8px 3px 4px;font-size:17px;box-shadow:0 2px 6px #0004}.godicep img{width:30px}.godicep i{font-style:normal;background:#2e9b4b;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-weight:900}
+.godicep div{display:flex;flex-direction:column;line-height:1.05;align-items:center}.godicep small{font-size:10px;color:#2e7d32;font-weight:800}.godicep{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.92);color:#333;border:none;border-radius:20px;padding:3px 8px 3px 4px;font-size:17px;box-shadow:0 2px 6px #0004}.godicep img{width:30px}.godicep i{font-style:normal;background:#2e9b4b;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-weight:900}
 .goev{position:absolute;top:62px;right:8px;z-index:6;background:linear-gradient(#ffd54a,#f0a020);border:3px solid #fff;border-radius:14px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;color:#5a2a00;box-shadow:0 3px 8px #0005}.goev small{font-size:10px;font-weight:800}.goev b{font-size:14px}
 .gomult{position:absolute!important;bottom:146px;left:50%;transform:translateX(-50%);width:auto!important;min-width:70px;padding:3px 16px!important;z-index:7;border-radius:22px!important;background:linear-gradient(#ffe066,#f0a020)!important;color:#5a2a00!important;box-shadow:0 3px 0 #a05a00,0 4px 10px #0005!important}.gomult b{font-size:22px;font-weight:900}.gomult::after{content:'المضاعف';display:block;font-size:9px;font-weight:800;margin-top:-3px}
 .gotb{display:flex;align-items:flex-end;justify-content:space-around;align-self:stretch;background:linear-gradient(#f7ecd0,#e8d6a8);border-top:3px solid #fff;box-shadow:0 -4px 12px #0003;padding:6px 4px 10px;z-index:5;position:relative;height:96px;box-sizing:border-box}
@@ -2153,7 +2153,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .gocash{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);color:#1b5e20;border-radius:20px;padding:3px 12px 3px 4px;font-size:18px;box-shadow:0 2px 6px #0004}.gocash img{width:34px}
 .goshs{display:flex;gap:2px;margin-inline-start:auto}.goshs img{width:26px;filter:grayscale(1) opacity(.35)}.goshs img.on{filter:none}
 .gocn{font-size:20px;margin-inline-start:auto;text-shadow:0 2px 3px #0008}
-.gocam{flex:1;position:relative;overflow:hidden;perspective:1100px;perspective-origin:50% 35%;align-self:stretch;min-height:0}
+.gocam{flex:1;position:relative;overflow:hidden;touch-action:none;perspective:1100px;perspective-origin:50% 35%;align-self:stretch;min-height:0}
 .goplane{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;background:#9ed36b;border-radius:10px;box-shadow:0 0 0 10px #f3e6c4,0 30px 60px #0005}
 .gotile{position:absolute;box-sizing:border-box;background:#fffdf3;border:1px solid #d9c9a0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#3a2410;overflow:hidden;padding:2px;direction:rtl}
 .gotile b{font-size:11px;line-height:1.1;font-weight:900}.gotile small{font-size:10px;color:#2e7d32;font-weight:800}
@@ -9920,7 +9920,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.2.0';
+const APP_VERSION = '9.2.1';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16280,7 +16280,7 @@ function goDraw(S) {
     h('div', {class: 'gohud'},
       h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: () => mgLeave()}, '✕'),
       h('div', {class: 'gocash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))),
-      h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('b', {class: 'godn'}, G.rolls), h('i', {}, '+')),
+      h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
       h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
       h('button', {type: 'button', class: 'mgq', 'aria-label': 'القوانين', onclick: () => mgRules('mono')}, '؟')),
     h('button', {type: 'button', class: 'goev', onclick: () => goTasks(S)}, h('small', {}, GO_EVS[D.ev][1]), h('b', {}, `${D.evp}/${GO_EVM[GO_EVM.length - 1][0]}`)),
@@ -16289,13 +16289,24 @@ function goDraw(S) {
     h('div', {class: 'gotb'},
       h('button', {type: 'button', class: 'gotbi', onclick: () => goFriends(S)}, h('span', {}, '👥'), h('small', {}, 'الأصدقاء')),
       h('button', {type: 'button', class: 'gotbi', onclick: () => goAlbum(S)}, h('span', {}, '📒'), h('small', {}, 'البطاقات')),
-      h('div', {class: 'gotbmid'}, goGoBtn(S), h('small', {class: 'gorolls'})),
+      h('div', {class: 'gotbmid'}, goGoBtn(S)),
       h('button', {type: 'button', class: 'gotbi', onclick: () => goCity(S)}, h('img', {src: GO_IMG(`c${goCi(G) + 1}_1`), alt: ''}), h('small', {}, 'البناء')),
       h('button', {type: 'button', class: 'gotbi gotb-tasks' + (goTasksReady() ? ' dot' : ''), onclick: () => goTasks(S)}, h('span', {}, '📋'), h('small', {}, 'المهمات'))));
   S.go = {plane, tok, cam, dice};
   goCam(S, G.pos, true); goHud(S);
   clearInterval(S.goIv); S.goIv = setInterval(() => { if (!mgAlive(S) || S.view !== 'go') return clearInterval(S.goIv); goHud(S); }, 1000);
   new ResizeObserver(() => goCam(S, goP().pos, true)).observe(cam);
+  // move the board with a finger, zoom with two (or the mouse wheel); the next roll brings the camera back to the piece
+  const pts = new Map(); let base = null;
+  const snap = () => { const a = [...pts.values()]; return a.length > 1 ? {d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), z: S.goZ, p: S.goPan.slice(), c: [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]} : {c: a[0], p: S.goPan.slice(), z: S.goZ}; };
+  cam.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); base = snap(); try { cam.setPointerCapture(e.pointerId); } catch (x) {} });
+  cam.addEventListener('pointermove', e => { if (!pts.has(e.pointerId) || !base) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const a = [...pts.values()];
+    if (a.length > 1 && base.d) { const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); S.goZ = Math.min(2.2, Math.max(.35, base.z * d / base.d)); }
+    else if (a.length === 1) S.goPan = [base.p[0] + a[0][0] - base.c[0], base.p[1] + a[0][1] - base.c[1]];
+    goCam(S, goP().pos, true); });
+  const end = e => { pts.delete(e.pointerId); base = pts.size ? snap() : null; };
+  cam.addEventListener('pointerup', end); cam.addEventListener('pointercancel', end);
+  cam.addEventListener('wheel', e => { e.preventDefault(); S.goZ = Math.min(2.2, Math.max(.35, S.goZ * (e.deltaY < 0 ? 1.1 : .9))); goCam(S, goP().pos, true); }, {passive: false});
 }
 // GO: a tap rolls once; keep it pressed and it keeps rolling (stops when you lift your finger, or the rolls run out)
 function goGoBtn(S) {
@@ -16311,7 +16322,7 @@ function goVal(G, i) { const k = goPlain(i); return Math.round((20 + k * 7) * go
 function goHud(S) {
   const G = goP(), r = mgEl.querySelector('.gorolls'), c = mgEl.querySelector('.gocash b'), m = mgEl.querySelector('.gomult b');
   const dn = mgEl.querySelector('.godn'); if (dn) dn.textContent = G.rolls;
-  if (r) r.textContent = `${G.rolls}/${GO_ROLL_MAX}` + (G.rolls < GO_ROLL_MAX ? ` · ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : '');
+  if (r) r.textContent = (G.rolls < GO_ROLL_MAX ? `+1 بعد ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : 'كامل');
   if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
   mgEl.querySelectorAll('.goshs img').forEach((e, k) => e.classList.toggle('on', k < G.sh));
 }
@@ -16319,10 +16330,11 @@ function goHud(S) {
 function goCam(S, i, now) {
   const g = S.go; if (!g) return;
   const [r, c] = goRC(i), x = (c + .5) * GO_CELL, y = (r + .5) * GO_CELL, w = g.cam.clientWidth, hh = g.cam.clientHeight;
-  const z = Math.min(1.25, Math.max(.9, w / 340));
-  g.plane.style.transition = now ? 'none' : 'transform .32s ease-out';
-  g.plane.style.transform = `translate(${w / 2}px,${hh * .62}px) scale(${z}) rotateX(52deg) rotateZ(-38deg) translate(${-x}px,${-y}px)`;
-  g.tok.style.transition = now ? 'none' : 'left .2s ease-in-out,top .2s ease-in-out';
+  S.goZ = S.goZ || 1; S.goPan = S.goPan || [0, 0];
+  const z = Math.min(1.25, Math.max(.9, w / 340)) * S.goZ;
+  g.plane.style.transition = now ? 'none' : 'transform .42s ease-in-out';
+  g.plane.style.transform = `translate(${w / 2 + S.goPan[0]}px,${hh * .62 + S.goPan[1]}px) scale(${z}) rotateX(52deg) rotateZ(-38deg) translate(${-x}px,${-y}px)`;
+  g.tok.style.transition = now ? 'none' : 'left .36s ease-in-out,top .36s ease-in-out';
   g.tok.style.left = x + 'px'; g.tok.style.top = y + 'px';
 }
 function goTalk(S, t, ms = 2600) {
@@ -16336,13 +16348,13 @@ async function goRoll(S) {
   const G = goP(); if (S.goBusy) return;
   if (G.rolls < G.mult) { if (G.rolls <= 0) return goTalk(S, `خلصت الرميات 🎲 ترجع وحدة كل 3 دقايق`, 3000); G.mult = 1; }
   S.goBusy = true; const pid = S.pid = (S.pid || 0) + 1, alive = () => mgAlive(S) && S.pid === pid;
-  goTask(S, 'roll'); G.rolls -= G.mult; if (G.rolls < GO_ROLL_MAX && G.rolls + G.mult >= GO_ROLL_MAX) G.at = Date.now();
+  S.goPan = [0, 0]; goCam(S, G.pos); goTask(S, 'roll'); G.rolls -= G.mult; if (G.rolls < GO_ROLL_MAX && G.rolls + G.mult >= GO_ROLL_MAX) G.at = Date.now();
   try { SFX.play('dice', .6); } catch (e) {}
   let a = 1, b = 1;
-  for (let k = 0; k < 7; k++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); const d = S.go.dice; d.innerHTML = ''; d.append(moDie(a), moDie(b)); d.classList.add('roll'); await arcWait(60); }
-  S.go.dice.classList.remove('roll'); goHud(S);
+  for (let k = 0; k < 7; k++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); const d = S.go.dice; d.innerHTML = ''; d.append(moDie(a), moDie(b)); d.classList.add('roll'); await arcWait(90); }
+  S.go.dice.classList.remove('roll'); await arcWait(250); goHud(S);
   for (let k = 0; k < a + b; k++) {
-    if (!alive()) return; G.pos = (G.pos + 1) % 28; goCam(S, G.pos); await arcWait(230);
+    if (!alive()) return; G.pos = (G.pos + 1) % 28; goCam(S, G.pos); try { SFX.play('click', .25); } catch (e) {} await arcWait(430);
     if (G.pos === 0) goTask(S, 'go');
     if (G.pos === 0 && k < a + b - 1) { const v = Math.round(100 * goCF(G)) * G.mult; G.cash += v; goFloat(S, `+${goFmt(v)} 💵`); try { SFX.play('coin', .4); } catch (e) {} goHud(S); }
   }
