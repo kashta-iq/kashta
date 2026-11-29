@@ -2114,6 +2114,17 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .mocardimg{display:block;width:90px;margin:0 auto 6px;border-radius:8px}
 @keyframes moIn{from{opacity:0;transform:translate(-50%,-40%)}}
 /* 9.1 مونوبولي GO كشتة */
+.gocard.big{width:170px;margin:0 auto}.gocard.big b{font-size:15px}
+
+.gojail{background:#c62828;color:#fff;border-radius:12px;padding:2px 8px;font-weight:800;font-size:13px}.gojail:empty{display:none}
+
+.gotbmid .gogo.auto img{filter:hue-rotate(110deg) saturate(1.3) drop-shadow(0 0 12px #3f3)!important;animation:goPulse .9s infinite}.gotbmid .gogo.auto b{text-shadow:0 2px 0 #1b5e20,0 0 6px #000!important}
+@keyframes goPulse{50%{transform:scale(1.05)}}
+
+.godecl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.godec2{position:absolute;left:0;top:0;height:auto;will-change:transform}
+.gocam .gotok{z-index:3}
+
 .goevtok{position:absolute;width:40px;transform-origin:50% 100%;transform:translate(-50%,-80%) rotateZ(38deg) rotateX(-52deg);z-index:2;pointer-events:none;animation:goBob 1.4s ease-in-out infinite}
 @keyframes goBob{50%{margin-top:-8px}}
 .goev{flex-direction:row!important;gap:4px;align-items:center}.goev img{width:30px}.goev b{font-size:15px}.goev small{font-size:10px;display:block}
@@ -9942,7 +9953,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.3.2';
+const APP_VERSION = '9.4.0';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16256,7 +16267,7 @@ function goP() {
   return G;
 }
 const goCF = G => Math.pow(1.7, G.city);   // everything grows city by city
-const goCost = (G, i, k) => Math.round(200 * goCF(G) * (1 + k * .5) * (1 + i * .15) / 10) * 10;   // landmark i, level k → k+1
+const goCost = (G, i, k) => Math.round(1200 * Math.pow(2.3, G.city) * (1 + k * .7) * (1 + i * .25) / 50) * 50;   // a city costs far more than the board pays; each city costs more than the last   // landmark i, level k → k+1
 const goFmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n.toLocaleString('en');
 const goCityOf = G => GO_CITY[G.city % GO_CITY.length];
 const goCi = G => G.city % GO_CITY.length;
@@ -16265,7 +16276,7 @@ const goPlain = i => (GO_T.slice(0, i + 1).filter(t => t === 'p').length) - 1;
 function goStart(S) {
   S.view = 'go'; const G = goP();
   if (!G.seen) { goTokPick(S, () => { G.seen = 1; saveProfile(); goDraw(S); goSync(); setTimeout(() => goLogin(S), 5200); goTalk(S, 'هلا بيك! دوس على GO وارمي الزهر (إذا تبقى دايس يرمي ورا بعض)، اجمع فلوس، وابني معالم بغداد 🏙️', 5000); }); return; }
-  goDraw(S); goSync(); if (!goLogin(S)) goBotsHit(S); else setTimeout(() => goBotsHit(S), 1500);
+  goDraw(S); goSync(); if (!goLogin(S)) goBotsHit(S); else setTimeout(() => goBotsHit(S), 1500); setTimeout(() => goInbox(S), 2500);
 }
 function goTokPick(S, then) {
   mgEl.innerHTML = ''; mgEl.style.background = `center/cover url("${GO_IMG('island')}")`;
@@ -16292,7 +16303,7 @@ function goDraw(S) {
     plane.append(cell);
   });
   plane.append(h('div', {class: 'gomid', style: `left:${GO_CELL}px;top:${GO_CELL}px;width:${W - 2 * GO_CELL}px;height:${W - 2 * GO_CELL}px`}, h('div', {}, 'مونوبولي', h('br'), h('span', {}, 'GO كشتة'))));
-  goDecor(plane);
+  goDecor(plane, S);
   const tok = h('img', {class: 'gotok', src: MO_IMG('t' + G.tok), alt: ''});
   plane.append(tok);
   const cam = h('div', {class: 'gocam'}, plane);
@@ -16302,7 +16313,7 @@ function goDraw(S) {
     h('div', {class: 'gohud'},
       h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: () => mgLeave()}, '✕'),
       h('div', {class: 'gocash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))),
-      h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
+      h('span', {class: 'gojail'}, ''), h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
       h('button', {type: 'button', class: 'mgq', 'aria-label': 'القوانين', onclick: () => mgRules('mono')}, '؟')),
     h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
     h('button', {type: 'button', class: 'goev', onclick: () => goEvSheet(S)}),
@@ -16314,7 +16325,7 @@ function goDraw(S) {
       h('div', {class: 'gotbmid'}, goGoBtn(S)),
       h('button', {type: 'button', class: 'gotbi', onclick: () => goCity(S)}, h('img', {src: GO_IMG('tb_build'), alt: ''}), h('small', {}, 'البناء')),
       h('button', {type: 'button', class: 'gotbi gotb-tasks' + (goTasksReady() ? ' dot' : ''), onclick: () => goTasks(S)}, h('img', {src: GO_IMG('tb_tasks'), alt: ''}), h('small', {}, 'المهمات'))));
-  S.go = {plane, tok, cam, dice}; goEvTiles(S); goEvBadge(S);
+  S.go = {plane, tok, cam, dice}; const ovl = h('div', {class: 'godecl'}, ...S.goDec.map(d => d.el)); cam.append(ovl); goEvTiles(S); goEvBadge(S); requestAnimationFrame(() => goCam(S, G.pos, true));
   goCam(S, G.pos, true); goHud(S);
   clearInterval(S.goIv); S.goIv = setInterval(() => { if (!mgAlive(S) || S.view !== 'go') return clearInterval(S.goIv); goHud(S); }, 1000);
   new ResizeObserver(() => goCam(S, goP().pos, true)).observe(cam);
@@ -16325,7 +16336,7 @@ function goDraw(S) {
   cam.addEventListener('pointermove', e => { if (!pts.has(e.pointerId) || !base) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const a = [...pts.values()];
     if (a.length > 1 && base.d) { const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); S.goZ = Math.min(2.2, Math.max(.35, base.z * d / base.d)); }
     else if (a.length === 1) S.goPan = [base.p[0] + a[0][0] - base.c[0], base.p[1] + a[0][1] - base.c[1]];
-    goCam(S, goP().pos, true); });
+    (S.goCamAt ? goCamXY(S, ...S.goCamAt) : goCam(S, goP().pos, true)); });
   const end = e => { pts.delete(e.pointerId); base = pts.size ? snap() : null; };
   cam.addEventListener('pointerup', end); cam.addEventListener('pointercancel', end);
   cam.addEventListener('wheel', e => { e.preventDefault(); S.goZ = Math.min(2.2, Math.max(.35, S.goZ * (e.deltaY < 0 ? 1.1 : .9))); goCam(S, goP().pos, true); }, {passive: false});
@@ -16333,10 +16344,11 @@ function goDraw(S) {
 // GO: a tap rolls once; keep it pressed and it keeps rolling (stops when you lift your finger, or the rolls run out)
 function goGoBtn(S) {
   const b = h('button', {type: 'button', class: 'gogo'}, h('img', {src: GO_IMG('tb_roll'), alt: ''}), h('b', {}, 'دوس'));
-  const loop = async () => { while (S.goHold && mgAlive(S) && S.view === 'go') { if (!S.goBusy) { if (goP().rolls <= 0) { S.goHold = false; await goRoll(S); break; } await goRoll(S); } await arcWait(120); } b.classList.remove('hold'); };
-  b.addEventListener('pointerdown', e => { e.preventDefault(); if (S.goHold) return; S.goHold = true; b.classList.add('hold'); loop(); });
-  const up = () => { S.goHold = false; b.classList.remove('hold'); };
-  b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  let tm = null, longp = false;
+  const auto = async () => { b.classList.add('auto'); b.querySelector('b').textContent = 'تلقائي'; while (S.goAuto && mgAlive(S) && S.view === 'go') { if (!S.goBusy && !document.querySelector('.ov:not([hidden])')) { if (goP().rolls <= 0) { S.goAuto = false; await goRoll(S); break; } await goRoll(S); } await arcWait(150); } S.goAuto = false; b.classList.remove('auto'); b.querySelector('b').textContent = 'دوس'; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); longp = false; if (S.goAuto) { S.goAuto = false; longp = true; return; } b.classList.add('hold'); tm = setTimeout(() => { longp = true; S.goAuto = true; auto(); }, 650); });
+  const up = () => { clearTimeout(tm); b.classList.remove('hold'); if (!longp && !S.goAuto) goRoll(S); longp = true; };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => { clearTimeout(tm); b.classList.remove('hold'); longp = true; });
   b.addEventListener('contextmenu', e => e.preventDefault());
   return b;
 }
@@ -16355,7 +16367,9 @@ function goHop(S, a, b) {
 function goCamXY(S, x, y) {
   const g = S.go; const w = g.cam.clientWidth, hh = g.cam.clientHeight; S.goZ = S.goZ || 1; S.goPan = S.goPan || [0, 0];
   const z = Math.min(1.25, Math.max(.9, w / 340)) * S.goZ;
+  g.plane.style.transition = 'none';
   g.plane.style.transform = `translate3d(${w / 2 + S.goPan[0]}px,${hh * .62 + S.goPan[1]}px,0) scale(${z}) rotateX(52deg) rotateZ(-38deg) translate(${-x}px,${-y}px)`;
+  S.goCamAt = [x, y]; goProject(S);
 }
 function goVal(G, i) { const k = goPlain(i); return Math.round((20 + k * 7) * goCF(G) / 5) * 5; }
 function goHud(S) {
@@ -16365,6 +16379,7 @@ function goHud(S) {
   if (r) r.textContent = (G.rolls < GO_ROLL_MAX ? `+1 بعد ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : 'كامل');
   if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
   mgEl.querySelectorAll('.goshs img').forEach((e, k) => e.classList.toggle('on', k < G.sh));
+  const jl = mgEl.querySelector('.gojail'); if (jl) jl.textContent = G.jail ? '🔒 محبوس' : '';
 }
 // the camera: close, tilted, following my piece
 function goCam(S, i, now) {
@@ -16372,10 +16387,8 @@ function goCam(S, i, now) {
   const [r, c] = goRC(i), x = (c + .5) * GO_CELL, y = (r + .5) * GO_CELL, w = g.cam.clientWidth, hh = g.cam.clientHeight;
   S.goZ = S.goZ || 1; S.goPan = S.goPan || [0, 0];
   const z = Math.min(1.25, Math.max(.9, w / 340)) * S.goZ;
-  g.plane.style.transition = now ? 'none' : 'transform .42s ease-in-out';
-  g.plane.style.transform = `translate(${w / 2 + S.goPan[0]}px,${hh * .62 + S.goPan[1]}px) scale(${z}) rotateX(52deg) rotateZ(-38deg) translate(${-x}px,${-y}px)`;
-  g.tok.style.transition = now ? 'none' : 'left .36s ease-in-out,top .36s ease-in-out';
-  g.tok.style.left = x + 'px'; g.tok.style.top = y + 'px';
+  g.tok.style.transition = 'none'; g.tok.style.left = x + 'px'; g.tok.style.top = y + 'px';
+  goCamXY(S, x, y);
 }
 function goTalk(S, t, ms = 2600) {
   mgEl.querySelectorAll('.gotalk').forEach(e => e.remove());
@@ -16391,8 +16404,10 @@ async function goRoll(S) {
   S.goPan = [0, 0]; goCam(S, G.pos); goTask(S, 'roll'); G.rolls -= G.mult; if (G.rolls < GO_ROLL_MAX && G.rolls + G.mult >= GO_ROLL_MAX) G.at = Date.now();
   try { SFX.play('dice', .6); } catch (e) {}
   let a = 1, b = 1;
+  const jailed = !!G.jail;
   for (let k = 0; k < 7; k++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); const d = S.go.dice; d.innerHTML = ''; d.append(moDie(a), moDie(b)); d.classList.add('roll'); await arcWait(90); }
   S.go.dice.classList.remove('roll'); await arcWait(250); goHud(S);
+  if (jailed) { if (a === 6 && b === 6) { G.jail = 0; goTalk(S, '🎉 جبت 6 و 6! طلعت من السجن', 2400); try { SFX.play('win', .6); } catch (e) {} } else { goTalk(S, `🔒 بعدك محبوس (${a} و ${b})، تحتاج 6 و 6`, 1600); saveProfile(); S.goBusy = false; return; } }
   for (let k = 0; k < a + b; k++) {
     if (!alive()) return; const from = G.pos; G.pos = (G.pos + 1) % 28; await goHop(S, from, G.pos); try { SFX.play('click', .2); } catch (e) {}
     if (G.pos === 0) goTask(S, 'go');
@@ -16412,7 +16427,7 @@ async function goLand(S, dbl) {
   if (t === 'go') return gain(Math.round(200 * cf) * m, 'نزلت على الانطلاق: دبل الفلوس! 💰');
   if (t === 'bank') { return gain(Math.round(150 * cf) * m, 'الصندوق مليان 💰'); }
   if (t === 'rest') return gain(Math.round(60 * cf) * m, 'استراحة بالكهوة ☕');
-  if (t === 'jail') return goTalk(S, 'وصلت السجن… بس زيارة، مو محبوس 😅', 1500);
+  if (t === 'jail') { G.jail = 1; try { SFX.play('lose', .5); } catch (e) {} goTalk(S, '🔒 انحبست! ما تطلع إلا تجيب 6 و 6', 2600); return goHud(S); }
   if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf) * m); G.cash -= v; goFloat(S, `-${goFmt(v)}`, 'neg'); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
   if (t === 'shield') { const add = Math.min(m, 3 - G.sh), extra = m - add; G.sh += add; try { SFX.play('gift', .5); } catch (e) {}
     if (extra) return gain(Math.round(150 * cf) * extra, add ? `+${add} درع 🛡️ والزايد صار فلوس 💵` : 'الدروع كاملة، صارت فلوس 💵');
@@ -16433,6 +16448,7 @@ async function goLuck(S) {
   ];
   const [t, f] = C[Math.floor(Math.random() * C.length)], res = f();
   try { SFX.play('gift', .5); } catch (e) {}
+  if (S.goAuto) { goTalk(S, `حظك: ${t} ${res}`, 2200); goHud(S); return; }
   await modal((s, close) => s.append(h('img', {class: 'mocardimg', src: MO_IMG('back_luck'), alt: ''}), h('h3', {style: 'text-align:center'}, 'حظك ❓'), h('p', {style: 'text-align:center;font-size:18px'}, t), h('p', {style: 'text-align:center;font-size:22px;font-weight:900;color:#ffe08a'}, res),
     h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'تمام')));
   goHud(S);
@@ -16580,6 +16596,42 @@ function goCardEl(si, i, show) {
   const c = GO_SETS[si].c[i], st = goStarsOf(si, i);
   return h('div', {class: 'gocard r' + st + (show ? '' : ' lock') + (c.boss ? ' boss' : ''), style: `background-image:url("${GO_IMG('fr' + st)}")`}, h('div', {class: 'gocin'}, show ? h('img', {src: c.img, alt: ''}) : h('i', {}, '?')), h('b', {}, c.n));
 }
+// one card: see it big; give a spare one to a friend, or ask the friends for one I miss
+function goFrList() { try { rsStart(); } catch (e) {} return Object.entries((typeof RS !== 'undefined' && RS.fr) || {}).map(([u, x]) => ({u, n: (x && x.n) || 'صديق', av: (x && x.av) || avatarURL('m', 1)})); }
+function goCardSheet(S, si, i, back) {
+  const G = goAlb(), id = `${si}_${i}`, n = G.alb[id] || 0, c = GO_SETS[si].c[i];
+  modal((s, close) => {
+    const big = goCardEl(si, i, n > 0); big.classList.add('big');
+    s.append(big, h('p', {style: 'text-align:center;font-weight:800'}, n ? `عندك ${n}` + (n > 1 ? ` (${n - 1} زايدة)` : '') : 'ما عندك هاي البطاقة'));
+    const F = goFrList(), box = h('div', {class: 'frlist'});
+    const pick = (label, fn) => { box.innerHTML = ''; if (!F.length) return box.append(h('p', {class: 'hint', style: 'text-align:center'}, 'بعد ما عندك أصدقاء باللعبة.'));
+      F.forEach(f => box.append(h('div', {class: 'fr'}, h('span', {class: 'fp'}, h('img', {src: f.av, alt: ''})), h('div', {}, h('b', {}, f.n)), h('button', {type: 'button', class: 'btn gold', onclick: async e => { e.target.disabled = true; await fn(f); }}, label)))); };
+    if (n > 1) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اهدي 🎁', async f => {
+      try { await netInit(); if ((G.alb[id] || 0) < 2) return toast('ما عندك زايدة'); await FBX.push(fbr(`rooms/0000/mgog/${f.u}`), {si, i, from: PROFILE.name || 'صديق', at: Date.now()}); G.alb[id]--; saveProfile(); toast(`وصلت البطاقة لـ${f.n} 🎁`); close(); back && back(); } catch (x) { toast('ما وصلت (النت؟)'); } })}, '🎁 اهدي بطاقة لصديق'));
+    if (!n) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اطلب 🙏', async f => {
+      try { await netInit(); await FBX.push(fbr(`rooms/0000/mgor/${f.u}`), {si, i, from: FB.uid, n: PROFILE.name || 'صديق', at: Date.now()}); toast(`انرسل الطلب لـ${f.n}`); } catch (x) { toast('ما انرسل (النت؟)'); } })}, '🙏 اطلب البطاقة من أصدقائك'));
+    s.append(box, h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:6px', onclick: () => close()}, 'رجوع'));
+  });
+}
+// gifts that came while I was away, and friends asking me for a card
+async function goInbox(S) {
+  try {
+    await netInit(); const G = goAlb();
+    const gr = fbr(`rooms/0000/mgog/${FB.uid}`), gv = (await FBX.get(gr)).val() || {};
+    const got = Object.values(gv).filter(x => GO_SETS[x.si] && GO_SETS[x.si].c[x.i]);
+    if (got.length) { await FBX.remove(gr); got.forEach(x => { G.alb[`${x.si}_${x.i}`] = (G.alb[`${x.si}_${x.i}`] || 0) + 1; }); saveProfile();
+      await modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🎁 وصلتك هدايا'), h('div', {class: 'gocards'}, ...got.map(x => { const e = goCardEl(x.si, x.i, true); e.append(h('em', {class: 'new'}, x.from)); return e; })),
+        h('button', {type: 'button', class: 'btn gold', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'تسلم إيدهم'))); }
+    const rr = fbr(`rooms/0000/mgor/${FB.uid}`), rv = (await FBX.get(rr)).val() || {};
+    for (const [k, x] of Object.entries(rv)) {
+      await FBX.remove(fbr(`rooms/0000/mgor/${FB.uid}/${k}`));
+      const id = `${x.si}_${x.i}`; if (!GO_SETS[x.si] || (G.alb[id] || 0) < 2 || Date.now() - x.at > 3 * 864e5) continue;
+      const ok = await modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, `🙏 ${x.n} يطلب منك بطاقة`), goCardEl(x.si, x.i, true), h('p', {style: 'text-align:center'}, `عندك ${G.alb[id]}`),
+        h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => close(true)}, 'اهديها 🎁'), h('button', {type: 'button', class: 'btn', onclick: () => close(false)}, 'لا'))));
+      if (ok) { await FBX.push(fbr(`rooms/0000/mgog/${x.from}`), {si: x.si, i: x.i, from: PROFILE.name || 'صديق', at: Date.now()}); G.alb[id]--; saveProfile(); toast(`وصلت لـ${x.n} 🎁`); }
+    }
+  } catch (e) {}
+}
 function goAlbum(S) {
   const G = goAlb();
   modal((s, close) => {
@@ -16597,7 +16649,7 @@ function goAlbum(S) {
     const one = si => {
       body.innerHTML = '';
       body.append(h('div', {class: 'goalbh'}, h('button', {type: 'button', class: 'btn', onclick: list}, '→'), h('b', {}, GO_SETS[si].n), h('small', {}, G.setDone[si] ? '✔ كاملة' : `جائزتها: ${60 + si * 25} 🎲 + ${GO_PACK[si >= 8 ? 'b' : si >= 4 ? 'p' : 'o'].n}`)),
-        h('div', {class: 'gocards grid'}, ...GO_SETS[si].c.map((c, i) => { const e = goCardEl(si, i, !!G.alb[`${si}_${i}`]); if (G.alb[`${si}_${i}`] > 1) e.append(h('em', {class: 'cnt'}, '×' + G.alb[`${si}_${i}`])); return e; })));
+        h('div', {class: 'gocards grid'}, ...GO_SETS[si].c.map((c, i) => { const e = goCardEl(si, i, !!G.alb[`${si}_${i}`]); e.onclick = () => goCardSheet(S, si, i, () => one(si)); if (G.alb[`${si}_${i}`] > 1) e.append(h('em', {class: 'cnt'}, '×' + G.alb[`${si}_${i}`])); return e; })));
     };
     s.append(body, h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'رجوع'));
     list();
@@ -16619,7 +16671,7 @@ function goDay() {
   return G.day;
 }
 const GO_EV_ON = 24 * 3600e3, GO_EV_CYC = 32 * 3600e3, GO_EV_T0 = Date.UTC(2026, 10, 1, 6);
-const GO_EVR = [[50, {r: 20}], [75, {p: 'g'}], [100, {r: 30}], [150, {p: 'g'}], [200, {r: 50}], [275, {p: 'o'}], [350, {r: 75}], [450, {p: 'o'}], [575, {r: 120}], [700, {r: 150, p: 'p'}], [850, {r: 200, p: 'p'}], [1000, {p: 'b'}]];
+const GO_EVR = [[50, {r: 20}], [100, {s: 1}], [175, {p: 'g'}], [250, {r: 35}], [350, {s: 2}], [500, {p: 'g', r: 25}], [650, {r: 50}], [800, {p: 'o'}], [1000, {s: 3, r: 40}], [1250, {r: 80}], [1500, {p: 'o'}], [1800, {r: 100, s: 2}], [2200, {p: 'p'}], [2600, {r: 150}], [3000, {s: 3, p: 'o'}], [3500, {r: 200}], [4000, {p: 'p', r: 100}], [4500, {r: 300, s: 3}], [5000, {p: 'b', r: 300}]];
 function goEv() {
   const G = goP(), n = Date.now() - GO_EV_T0, id = Math.floor(n / GO_EV_CYC), on = n % GO_EV_CYC < GO_EV_ON;
   if (!G.ev || G.ev.id !== id) G.ev = {id, pts: 0, got: 0, tk: []};
@@ -16649,6 +16701,7 @@ function goGive(S, R) {
   const G = goP(), out = [];
   if (R.r) { G.rolls += R.r; out.push(`+${R.r} 🎲`); }
   if (R.c) { const v = Math.round(R.c * goCF(G)); G.cash += v; out.push(`+${goFmt(v)} 💵`); }
+  if (R.s) { const a = Math.min(R.s, 3 - G.sh); G.sh += a; const v = Math.round(150 * goCF(G)) * (R.s - a); G.cash += v; out.push(`+${R.s} 🛡️`); }
   if (R.k) { PROFILE.coins += R.k; out.push(`+${R.k} كشتة 🪙`); }
   saveProfile(); goHud(S);
   if (R.p) setTimeout(() => goOpenPack(S, R.p), 400);
@@ -16671,7 +16724,7 @@ function goEvSheet(S) {
       h('p', {style: 'text-align:center'}, E.on ? `ينتهي بعد ${goHM(E.left)}` : `الحدث مرتاح، يرجع بعد ${goHM(E.left)}`),
       h('p', {class: 'hint', style: 'text-align:center;color:#fff'}, 'اجمع الرموز ⭐ اللي على المناطق: كل ما توكف على رمز تاخذ 1 (مضروب بالمضاعف). الهدم يعطي 10، والهدم المصدود 5، والسرقة 10، وكلها تنضرب بالمضاعف.'),
       h('div', {class: 'goevlist'}, ...GO_EVR.map(([p, R], k) => h('div', {class: 'goevr' + (k < E.got ? ' got' : k === E.got ? ' now' : '')}, h('b', {}, `${p} ⭐`),
-        h('span', {}, [R.r ? `${R.r} 🎲` : '', R.p ? GO_PACK[R.p].n + (R.p === 'b' ? ' (نادرة)' : '') : ''].filter(Boolean).join(' + ')), k < E.got ? h('i', {}, '✔') : ''))),
+        h('span', {}, [R.r ? `${R.r} 🎲` : '', R.s ? `${R.s} 🛡️` : '', R.p ? GO_PACK[R.p].n + (R.p === 'b' ? ' (نادرة)' : '') : ''].filter(Boolean).join(' + ')), k < E.got ? h('i', {}, '✔') : ''))),
       h('p', {style: 'text-align:center;font-weight:900;font-size:18px'}, `رموزك: ${E.pts}`), h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
   });
 }
@@ -16737,16 +16790,31 @@ function goFriends(S) {
   });
 }
 // the green around the board: streets, trees, cars, houses (standing up like the pieces)
-function goDecor(plane) {
-  const W = GO_CELL * GO_N, items = [], R = (a, b) => a + Math.random() * (b - a);
-  const add = (k, x, y, sz) => items.push(h('img', {class: 'godec', src: GO_IMG('d_' + k), alt: '', style: `left:${x}px;top:${y}px;width:${sz}px`}));
+function goDecor(plane, S) {
+  const W = GO_CELL * GO_N, R = (a, b) => a + Math.random() * (b - a), D = [];
+  // the camera looks from the bottom-left corner: on those two sides (in front of the board) only low things, so nothing stands over the squares
+  const front = (x, y) => y > W - 1 || x < 1;
+  const add = (k, x, y, sz) => { if (front(x, y)) { if (['house', 'tree', 'palm', 'bus', 'fountain'].includes(k)) { k = k === 'bus' ? 'taxi' : Math.random() < .6 ? 'bush' : 'lamp'; } sz = k === 'lamp' ? 14 : Math.min(sz, 38); } D.push({k, x, y, w: sz}); };
   plane.append(h('i', {class: 'goroad', style: `left:${-185}px;top:${-185}px;width:${W + 370}px;height:${W + 370}px`}));
   const ring = (d, step, fn) => { for (let t = -d; t <= W + d; t += step) { fn(t, -d); fn(t, W + d); fn(-d, t); fn(W + d, t); } };
   ring(115, 80, (x, y) => { const k = Math.random() < .55 ? 'palm' : Math.random() < .7 ? 'tree' : 'lamp'; add(k, x + R(-8, 8), y + R(-8, 8), k === 'lamp' ? 18 : R(40, 52)); });
   ring(250, 100, (x, y) => add(['house', 'house', 'palm', 'tree', 'bush', 'fountain'][Math.floor(Math.random() * 6)], x + R(-14, 14), y + R(-14, 14), R(70, 96)));
   for (let k = 0; k < 12; k++) { const side = k % 4, t = R(0, W); const p = [[t, -185], [t, W + 185], [-185, t], [W + 185, t]][side]; add(k % 3 ? 'taxi' : 'bus', p[0], p[1], k % 3 ? 62 : 80); }
   for (let k = 0; k < 5; k++) add(['fountain', 'bush', 'bush', 'fountain', 'bush'][k], GO_CELL * 2.3 + R(0, W - 4.6 * GO_CELL), GO_CELL * 2.6 + R(0, W - 4.6 * GO_CELL), R(34, 44));
-  items.sort((a, b) => parseFloat(a.style.top) + parseFloat(a.style.left) - parseFloat(b.style.top) - parseFloat(b.style.left)).forEach(e => plane.append(e));
+  S.goDec = D.map(d => Object.assign(d, {el: h('img', {class: 'godec2', src: GO_IMG('d_' + d.k), alt: ''})}));
+}
+// where a point of the board lands on the screen (the same maths the browser does for the tilted board)
+function goProject(S) {
+  const g = S.go; if (!g || !S.goDec) return;
+  const M = new DOMMatrix(getComputedStyle(g.plane).transform === 'none' ? undefined : g.plane.style.transform);
+  const W = g.cam.clientWidth, H = g.cam.clientHeight, ox = W / 2, oy = H * .35, d = 1100, sc = M.a ? Math.hypot(M.m11, M.m12, M.m13) : 1;
+  const P = (x, y) => { const p = M.transformPoint(new DOMPoint(x, y, 0)); const f = d / (d - p.z); return [ox + (p.x - ox) * f, oy + (p.y - oy) * f, f]; };
+  for (const D of S.goDec) {
+    const [X, Y, f] = P(D.x, D.y), w = D.w * sc * f;
+    if (f > 1.3 || f <= 0 || X < -150 || X > W + 150 || Y < -60 || Y > H + 260) { if (D.on) { D.el.style.display = 'none'; D.on = false; } continue; }
+    if (!D.on) { D.el.style.display = ''; D.on = true; }
+    D.el.style.transform = `translate3d(${X - w / 2}px,${Y - w * 1.05}px,0)`; D.el.style.width = w + 'px'; D.el.style.zIndex = Math.round(Y);
+  }
 }
 
 // for the self-test
@@ -16756,6 +16824,8 @@ window.__goBot = () => { const S = MGS; if (!S || S.k !== 'mono') return false;
   if (S.view === 'go' && !S.goBusy) { const G = goP(); if (G.rolls <= 0) G.rolls = 20; goRoll(S); }
   return true; };
 window.__goCash = v => { goP().cash += v; };
+window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); const t = new DOMMatrix(getComputedStyle(d.el).transform); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(t.e + parseFloat(d.el.style.width) / 2), Math.round(t.f + parseFloat(d.el.style.width) * 1.05)]}; }); };
+window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
 window.__go = () => { const G = PROFILE.mgo; return G && {cash: G.cash, rolls: G.rolls, pos: G.pos, city: G.city, lv: G.lv, sh: G.sh}; };
 
