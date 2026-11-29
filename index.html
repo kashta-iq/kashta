@@ -5266,6 +5266,7 @@ function say(seat, i, fromNet) {
 function openReplies() {
   if (!G) return;
   modal((s, close) => {
+    setTimeout(() => s.append(repBtn(close)));
     const send = i => { close(); if (Date.now() - lastSay < 1200) return; lastSay = Date.now(); say(ME.id, i); };
     const body = h('div'); let tab = 'stk';
     const tabs = h('div', {class: 'tabs'});
@@ -7276,6 +7277,7 @@ function twBotSay(stkIdx) {
 }
 function twReplies() {
   modal((s, close) => {
+    setTimeout(() => s.append(repBtn(close)));
     const send = i => { close(); if (Date.now() - lastSay < 1200) return; lastSay = Date.now(); twSay(0, i); };
     const body = h('div'); let tab = 'stk'; const tabs = h('div', {class: 'tabs'});
     const draw = () => {
@@ -8108,6 +8110,7 @@ let dmSayAt = 0;
 function dmBotSay(p, idx) { if (Math.random() > .55 || Date.now() - dmSayAt < 4000) return; dmSayAt = Date.now(); const i = idx[Math.floor(Math.random() * idx.length)]; setTimeout(() => dmSay(p, Math.random() < .6 ? 100 + i : 2), 400); }
 function dmReplies() {
   modal((s, close) => {
+    setTimeout(() => s.append(repBtn(close)));
     const send = i => { close(); if (Date.now() - lastSay < 1200) return; lastSay = Date.now(); dmSay(0, i); };
     const body = h('div'); let tab = 'stk'; const tabs = h('div', {class: 'tabs'});
     const draw = () => { tabs.innerHTML = ''; body.innerHTML = '';
@@ -9548,6 +9551,7 @@ let khSayAt = 0;
 function khBotSay(p, idx) { if (Math.random() > .55 || Date.now() - khSayAt < 4000) return; khSayAt = Date.now(); const i = idx[Math.floor(Math.random() * idx.length)]; setTimeout(() => khSay(p, Math.random() < .6 ? 100 + i : 2), 400); }
 function khReplies() {
   modal((s, close) => {
+    setTimeout(() => s.append(repBtn(close)));
     const send = i => { close(); if (Date.now() - lastSay < 1200) return; lastSay = Date.now(); khSay(0, i); };
     const body = h('div'); let tab = 'stk'; const tabs = h('div', {class: 'tabs'});
     const draw = () => { tabs.innerHTML = ''; body.innerHTML = '';
@@ -9774,12 +9778,15 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
 const APP_VERSION = '8.7.10';
 const ERRKEY = 'kashta_errlog';
+const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
+try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
 const errLog = () => { try { return JSON.parse(localStorage.getItem(ERRKEY) || '[]'); } catch (e) { return []; } };
 function logError(kind, msg, stack) {
   try {
     const a = errLog(); const g = typeof curGameKey === 'function' ? curGameKey() : '';
     a.push({at: Date.now(), kind, g, msg: String(msg).slice(0, 300), st: String(stack || '').split('\n').slice(0, 4).join(' | ').slice(0, 400)});
     localStorage.setItem(ERRKEY, JSON.stringify(a.slice(-30)));
+    try { window.__tr && __tr('err', kind + ': ' + String(msg).slice(0, 150)); } catch (e) {}
     if (kind !== 'warn' && window.__errPush) window.__errPush(a[a.length - 1]);   // 8.7.5 the errors reach us too (to fix what only happens on a phone)
   } catch (e) {}
 }
@@ -9868,6 +9875,7 @@ if (!PROFILE.v34) { PROFILE.v34 = 1;   // the steps changed again (+100, then +2
 function syncName() { const i = $('#pname'); if (i) i.value = PROFILE.name || 'أنا'; }
 syncName();
 function toast(msg, ms = 2200) {
+  try { __tr('toast', String(msg).slice(0, 80)); } catch (e) {}
   if (window.__sfxMute && Date.now() - LAST_TAP > 900) return;   // nothing from the game reaches a player who stepped out
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = h('div', {class: 'toast', role: 'status'}, msg); document.body.append(t); setTimeout(() => t.remove(), ms);
@@ -10154,6 +10162,7 @@ function drawTabs() {
   }
 }
 function goTab(k) {
+  try { __tr('tab', k); } catch (e) {}
   TAB = k; drawTabs();
   document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== k);
   ({home: drawHome, games: drawGames, settings: drawSettings, clubs: drawClubs, challenges: drawChallenges, store: drawStore})[k]();
@@ -10922,7 +10931,7 @@ function drawSettings() {
     prof.classList.add('cvimg'); prof.style.setProperty('--cvi', `url("${skImg(CV.img)}")`); prof.style.background = '#12060f';
     prof.prepend(h('div', {class: 'cvbg'}), h('div', {class: 'cvtop'}));
   }
-  pg.append(h('div', {class: 'phead'}, h('h2', {}, 'الإعدادات'), h('button', {type: 'button', class: 'btn ghost', onclick: () => goTab('home')}, '→ الرئيسية')), prof);   // 8.0: the settings are not on the bar any more (they open from the profile)
+  pg.append(h('div', {class: 'phead'}, h('h2', {}, 'الإعدادات'), h('button', {type: 'button', class: 'btn ghost', onclick: () => goTab('home')}, '→ الرئيسية')), prof, repBtn(null));   // 8.0: the settings are not on the bar any more (they open from the profile)
   // possessions
   pg.append(h('div', {class: 'sec', id: 'possSec'}, 'ممتلكاتي'));
   const tabs = h('div', {class: 'tabs'});
@@ -13244,6 +13253,7 @@ const mgWait = (S, ms) => new Promise(res => { MG_WQ.push({S, at: Date.now() + m
 const mgPick = a => a[Math.floor(Math.random() * a.length)];
 const mgShuffle = (a, r = Math.random) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function mgLaunch(k, o = {}) {
+  try { __tr('launch', {k, m: o.mode, net: !!o.net}); } catch (e) {}
   const M = MG[k]; if (!M) return;
   afkReset(); haltOthers(k); MG_ID++;
   const MORE = mgShuffle(['حيدر', 'مصطفى', 'كرار', 'عباس', 'حسين', 'أبو جاسم', 'فاطمة', 'زينب', 'علي', 'محمد', 'جعفر', 'أبو حسن', 'رقية', 'منتظر', 'باقر', 'أبو سيف', 'ياسر', 'مريم', 'سيف', 'أمير']);
@@ -13333,7 +13343,7 @@ function mgRules(k) {
   const M = MG[k]; if (!M || !M.rules) return;
   modal((s, close) => {
     s.append(h('h3', {style: 'text-align:center'}, 'قوانين ' + M.name), h('div', {class: 'mgrules'}, ...M.rules.map(t => h('p', {}, '• ' + t))),
-      h('button', {type: 'button', class: 'btn primary', style: 'width:100%', onclick: () => close()}, 'فهمت'));
+      h('button', {type: 'button', class: 'btn primary', style: 'width:100%', onclick: () => close()}, 'فهمت'), repBtn(close));
   });
 }
 // a short message in the middle of the table
@@ -13566,7 +13576,7 @@ function mgTurn(S, i, human, bot) {
   N.chain = p.catch(() => {});
   return p;
 }
-window.__tr = (n, x) => { if (!window.__trace) return; const T = typeof TG !== 'undefined' && TG; (window.__TR = window.__TR || []).push((Date.now() % 100000) + ' ' + n + ' ' + JSON.stringify(x === undefined ? '' : x) + (T ? ` cur${T.cur} ph${T.phase} tk${T.turnTok} st${T.s ? T.s.bar.join('/') + ':' + T.s.off.join('/') : ''}` : '')); if (window.__TR.length > 300) window.__TR.shift(); };
+window.__tr = (n, x) => { try { KLOG.push((Date.now() % 1e6) + ' ' + n + ' ' + JSON.stringify(x === undefined ? '' : x).slice(0, 220)); if (KLOG.length > 300) KLOG.shift(); } catch (e) {} if (!window.__trace) return; const T = typeof TG !== 'undefined' && TG; (window.__TR = window.__TR || []).push((Date.now() % 100000) + ' ' + n + ' ' + JSON.stringify(x === undefined ? '' : x) + (T ? ` cur${T.cur} ph${T.phase} tk${T.turnTok} st${T.s ? T.s.bar.join('/') + ':' + T.s.off.join('/') : ''}` : '')); if (window.__TR.length > 300) window.__TR.shift(); };
 function mgTurn1(S, N, i, human, bot) {
   __tr('turn', {i, no: N.no});
   if (N.dead()) return new Promise(() => {});
@@ -14008,6 +14018,7 @@ function netSayListen(N) {
 // the quick replies window for the new games (stickers + words)
 function mgReplies(S) {
   modal((s, close) => {
+    setTimeout(() => s.append(repBtn(close)));
     const send = i => { close(); mgStk(S, S.me, i); };
     const body = h('div'); let tab = 'stk'; const tabs = h('div', {class: 'tabs'});
     const draw = () => { tabs.innerHTML = ''; body.innerHTML = '';
@@ -14471,6 +14482,33 @@ setInterval(() => { try {
 let ERRN = 0;
 window.__errPush = x => { try { if (ERRN >= 25 || !FB || !FB.uid || /Fetch API|ERR_FILE|NotAllowedError|play\(\) request/.test(x.msg)) return; ERRN++;
   FBX.push(fbr(`rooms/0000/err/${FB.uid}`), Object.assign({v: APP_VERSION, n: (PROFILE.name || '').slice(0, 30), ua: navigator.userAgent.slice(0, 120)}, x)); } catch (e) {} };
+
+// 8.8 «بلّغ عن مشكلة»: what the phone saw lately (the log above, the errors, the toasts, the game's state) goes to the database for Claude to read
+function repSnap() {
+  const o = {};
+  try { if (typeof MGS !== 'undefined' && MGS) o.mg = {k: MGS.k, cur: MGS.cur, over: !!MGS.over, me: MGS.me, seats: (MGS.P || MGS.players || []).map(p => p && {n: p.name || p.n, r: !!p.remote, a: !!p.auto, l: !!p.left})}; } catch (e) {}
+  try { if (typeof TG !== 'undefined' && TG) o.tw = {cur: TG.cur, ph: TG.phase, tk: TG.turnTok, bar: TG.s && TG.s.bar, off: TG.s && TG.s.off}; } catch (e) {}
+  try { if (typeof KG !== 'undefined' && KG) o.kh = {cur: KG.cur, ts: KG.ts, bot: !!KG.botRun, round: KG.round}; } catch (e) {}
+  try { if (typeof NETR !== 'undefined' && NETR) o.net = {code: NETR.code, host: NETR.host, gid: NETR.gid}; } catch (e) {}
+  try { o.scr = (document.querySelector('.ov:not([hidden]) h3') || {}).textContent || ''; o.vis = document.visibilityState; o.online = navigator.onLine; } catch (e) {}
+  return o;
+}
+function repProblem(close0) {
+  if (close0) close0();
+  modal((s, close) => {
+    const ta = h('textarea', {rows: 4, maxlength: 400, placeholder: 'شنو صار؟ (اختياري) مثلاً: علكت بعد الجولة الثانية', style: 'width:100%;border-radius:10px;padding:8px;font:inherit'});
+    s.append(h('h3', {style: 'text-align:center'}, '🛠️ بلّغ عن مشكلة'), h('p', {class: 'hint', style: 'text-align:center'}, 'ينحفظ تقرير باللي صار باللعبة هسه حتى ينصلح.'), ta,
+      h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: async e => {
+        e.target.disabled = true;
+        const r = {at: Date.now(), v: APP_VERSION, n: (PROFILE.name || '').slice(0, 30), note: ta.value.trim().slice(0, 400), ua: navigator.userAgent.slice(0, 140), state: repSnap(), log: KLOG.slice(-200), err: errLog().slice(-10)};
+        try { if (!FB || !FB.uid) throw 0; await FBX.push(fbr(`rooms/0000/rep/${FB.uid}`), JSON.parse(JSON.stringify(r))); close(); toast('وصل التقرير ✅ شكراً', 2500); }
+        catch (x) { try { const a = JSON.parse(localStorage.getItem('kashta_rep') || '[]'); a.push(r); localStorage.setItem('kashta_rep', JSON.stringify(a.slice(-3))); } catch (y) {} close(); toast('ما كدرت أرسله هسه (النت؟) — انحفظ ويندز وحده', 3000); }
+      }}, 'ارسل التقرير'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'إلغاء')));
+  });
+}
+const repBtn = close => h('button', {type: 'button', class: 'btn ghost', style: 'width:100%;margin-top:10px;font-size:13px', onclick: () => repProblem(close)}, '🛠️ بلّغ عن مشكلة');
+// a saved report that could not go (no net) goes the next time
+setTimeout(async () => { try { const a = JSON.parse(localStorage.getItem('kashta_rep') || '[]'); if (!a.length || !FB || !FB.uid) return; for (const r of a) await FBX.push(fbr(`rooms/0000/rep/${FB.uid}`), r); localStorage.removeItem('kashta_rep'); } catch (e) {} }, 20000);
 
 // ---------- 8.1 أونو و«أونو لا ترحم» ----------
 // one round: the first to empty his hand wins. «اسحب» cards stack (one of the same or a bigger draw on top).

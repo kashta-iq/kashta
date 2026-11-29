@@ -31,3 +31,9 @@ Branch `pending` = main + everything below. Merge into main only when he says "�
 - Win gives a few كشتات by stars (about 10–30).
 - Style: cartoon pieces, luxurious frames/backgrounds.
 - Every 10 levels a boss = one of the friends (bosses/boss1..5.jpg, cartoon armour portraits).
+
+## Boss names (bosses/boss1..5.jpg, in this order)
+1 كاظم العكيلي · 2 علي فليح · 3 محمد طاهر · 4 حسين الحمراني · 5 حكم البهادلي
+
+## Reports
+«بلّغ عن مشكلة» (8.8) pushes to rooms/0000/rep/<uid>. Read with _tools/reports.sh.
