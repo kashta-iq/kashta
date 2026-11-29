@@ -2122,7 +2122,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 @keyframes goPulse{50%{transform:scale(1.05)}}
 
 .godecl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.godec2{position:absolute;left:0;top:0;height:auto;will-change:transform}
+.godec2{position:absolute;left:0;top:0;height:auto;will-change:transform;transform-origin:0 0;display:none;backface-visibility:hidden}
 .gocam .gotok{z-index:3}
 
 .goevtok{position:absolute;width:40px;transform-origin:50% 100%;transform:translate(-50%,-80%) rotateZ(38deg) rotateX(-52deg);z-index:2;pointer-events:none;animation:goBob 1.4s ease-in-out infinite}
@@ -2154,7 +2154,10 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 
 .godicep div{display:flex;flex-direction:column;line-height:1.05;align-items:center}.godicep small{font-size:10px;color:#2e7d32;font-weight:800}.godicep{position:absolute;top:62px;left:8px;z-index:6;border:3px solid #fff!important;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.92);color:#333;border:none;border-radius:20px;padding:3px 8px 3px 4px;font-size:17px;box-shadow:0 2px 6px #0004}.godicep img{width:30px}.godicep i{font-style:normal;background:#2e9b4b;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-weight:900}
 .goev{position:absolute;top:62px;right:8px;z-index:6;background:linear-gradient(#ffd54a,#f0a020);border:3px solid #fff;border-radius:14px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;color:#5a2a00;box-shadow:0 3px 8px #0005}.goev small{font-size:10px;font-weight:800}.goev b{font-size:14px}
-.gomult{position:absolute!important;bottom:146px;left:50%;transform:translateX(-50%);width:auto!important;min-width:70px;padding:3px 16px!important;z-index:7;border-radius:22px!important;background:linear-gradient(#ffe066,#f0a020)!important;color:#5a2a00!important;box-shadow:0 3px 0 #a05a00,0 4px 10px #0005!important}.gomult b{font-size:22px;font-weight:900}.gomult::after{content:'المضاعف';display:block;font-size:9px;font-weight:800;margin-top:-3px}
+.gomult{position:absolute!important;bottom:146px;left:50%;transform:translateX(-50%);width:auto!important;min-width:70px;padding:3px 16px!important;z-index:7;border-radius:22px!important;background:linear-gradient(#ffe066,#f0a020)!important;color:#5a2a00!important;box-shadow:0 3px 0 #a05a00,0 4px 10px #0005!important}.gomult b{font-size:22px;font-weight:900}.gomult.boost{border:3px solid transparent!important;background:linear-gradient(#ffe066,#f0a020) padding-box,conic-gradient(from var(--ga,0deg),#ff3b3b,#ffb300,#3bd16f,#28a7ff,#a64bff,#ff3b3b) border-box!important;animation:gorb 1.6s linear infinite;box-shadow:0 0 14px #ff5ef7aa,0 3px 0 #a05a00!important}
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes gorb{to{--ga:360deg}}
+.gomult.boost::after{content:'المضاعف ' attr(data-t)}
+.gomult::after{content:'المضاعف';display:block;font-size:9px;font-weight:800;margin-top:-3px}
 .gotb{display:flex;align-items:flex-end;justify-content:space-around;align-self:stretch;background:linear-gradient(#f7ecd0,#e8d6a8);border-top:3px solid #fff;box-shadow:0 -4px 12px #0003;padding:6px 4px 10px;z-index:5;position:relative;height:96px;box-sizing:border-box}
 .gotbi{position:relative;flex:1;background:none;border:none;color:#5a3a10;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0}.gotbi span{font-size:30px;line-height:1}.gotbi img{width:40px;height:34px;object-fit:contain}.gotbi small{font-size:11px;font-weight:800}
 .gotbi.dot::after{content:'!';position:absolute;top:-4px;right:18%;background:#e0201a;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;font-weight:900;line-height:18px}
@@ -9953,7 +9956,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.1';
+const APP_VERSION = '9.4.2';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16251,7 +16254,9 @@ const GO_CITY = [
   {n: 'أربيل', lm: ['قلعة أربيل', 'الشلال', 'القيصرية', 'المنارة', 'القرية الجبلية']},
   {n: 'الموصل', lm: ['الحدباء', 'الجسر العتيق', 'البيت الموصلي', 'الطاحونة', 'الكنيسة']},
 ];
-const GO_ROLL_MAX = 50, GO_ROLL_MS = 3 * 60000, GO_MULTS = [1, 2, 3, 5, 10];
+const GO_ROLL_MAX = 50, GO_ROLL_MS = 3 * 60000, GO_MULTS = [1, 2, 3, 5, 10], GO_BOOST_MS = 15 * 60000;
+// the event's ⚡ reward: for a quarter of an hour the multiplier also goes to ×50 and ×100 (if he wants)
+const goBoost = G => (G.boost || 0) > Date.now(), goMults = G => goBoost(G) ? GO_MULTS.concat([50, 100]) : GO_MULTS;
 // the board: 28 squares on an 8×8 ring; 0 = الانطلاق
 const GO_T = ['go', 'p', 'p', 'luck', 'p', 'hammer', 'p', 'jail', 'p', 'p', 'shield', 'p', 'shovel', 'p', 'rest', 'p', 'luck', 'p', 'p', 'hammer', 'p', 'bank', 'p', 'shovel', 'p', 'tax', 'p', 'p'];
 const GO_PN = ['الفضل', 'باب الشيخ', 'الشورجة', 'الأعظمية', 'الكاظمية', 'الشعلة', 'الجهاد', 'البياع', 'الدورة', 'الكرادة', 'زيونة', 'اليرموك', 'المنصور', 'الرشيد', 'المتنبي', 'الجادرية', 'العرصات'];
@@ -16318,7 +16323,7 @@ function goDraw(S) {
     h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
     h('button', {type: 'button', class: 'goev', onclick: () => goEvSheet(S)}),
     cam, dice,
-    h('button', {type: 'button', class: 'gomult', onclick: () => { const i = GO_MULTS.indexOf(G.mult); let n = GO_MULTS[(i + 1) % GO_MULTS.length]; if (n > G.rolls) n = 1; G.mult = n; saveProfile(); goHud(S); }}, h('b', {}, '×' + G.mult)),
+    h('button', {type: 'button', class: 'gomult', onclick: () => { const L = goMults(G), i = L.indexOf(G.mult); let n = L[(i + 1) % L.length]; if (n > G.rolls) n = 1; G.mult = n; saveProfile(); goHud(S); }}, h('b', {}, '×' + G.mult)),
     h('div', {class: 'gotb'},
       h('button', {type: 'button', class: 'gotbi', onclick: () => goFriends(S)}, h('img', {src: GO_IMG('tb_friends'), alt: ''}), h('small', {}, 'الأصدقاء')),
       h('button', {type: 'button', class: 'gotbi', onclick: () => goAlbum(S)}, h('img', {src: GO_IMG('tb_album'), alt: ''}), h('small', {}, 'البطاقات')),
@@ -16384,7 +16389,9 @@ function goHud(S) {
   const dn = mgEl.querySelector('.godn'); if (dn) dn.textContent = G.rolls;
   if (Date.now() % 30000 < 1000) goEvBadge(S);
   if (r) r.textContent = (G.rolls < GO_ROLL_MAX ? `+1 بعد ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : 'كامل');
+  if (G.mult > 10 && !goBoost(G)) { G.mult = 1; saveProfile(); }
   if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
+  const mb = mgEl.querySelector('.gomult'); if (mb) { const on = goBoost(G), l = (G.boost || 0) - Date.now(); mb.classList.toggle('boost', on); mb.dataset.t = on ? `⚡ ${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, '0')}` : ''; }
   mgEl.querySelectorAll('.goshs img').forEach((e, k) => e.classList.toggle('on', k < G.sh));
   const jl = mgEl.querySelector('.gojail'); if (jl) jl.textContent = G.jail ? '🔒 محبوس · اطلع بـ5000' : '';
 }
@@ -16678,7 +16685,7 @@ function goDay() {
   return G.day;
 }
 const GO_EV_ON = 24 * 3600e3, GO_EV_CYC = 32 * 3600e3, GO_EV_T0 = Date.UTC(2026, 10, 1, 6);
-const GO_EVR = [[50, {r: 20}], [100, {s: 1}], [175, {p: 'g'}], [250, {r: 35}], [350, {s: 2}], [500, {p: 'g', r: 25}], [650, {r: 50}], [800, {p: 'o'}], [1000, {s: 3, r: 40}], [1250, {r: 80}], [1500, {p: 'o'}], [1800, {r: 100, s: 2}], [2200, {p: 'p'}], [2600, {r: 150}], [3000, {s: 3, p: 'o'}], [3500, {r: 200}], [4000, {p: 'p', r: 100}], [4500, {r: 300, s: 3}], [5000, {p: 'b', r: 300}]];
+const GO_EVR = [[50, {r: 20}], [100, {s: 1}], [175, {p: 'g'}], [250, {r: 35, m: 1}], [350, {s: 2}], [500, {p: 'g', r: 25}], [650, {r: 50}], [800, {p: 'o', m: 1}], [1000, {s: 3, r: 40}], [1250, {r: 80}], [1500, {p: 'o', m: 1}], [1800, {r: 100, s: 2}], [2200, {p: 'p'}], [2600, {r: 150, m: 1}], [3000, {s: 3, p: 'o'}], [3500, {r: 200}], [4000, {p: 'p', r: 100, m: 1}], [4500, {r: 300, s: 3}], [5000, {p: 'b', r: 300}]];
 function goEv() {
   const G = goP(), n = Date.now() - GO_EV_T0, id = Math.floor(n / GO_EV_CYC), on = n % GO_EV_CYC < GO_EV_ON;
   if (!G.ev || G.ev.id !== id) G.ev = {id, pts: 0, got: 0, tk: []};
@@ -16710,6 +16717,7 @@ function goGive(S, R) {
   if (R.c) { const v = Math.round(R.c * goCF(G)); G.cash += v; out.push(`+${goFmt(v)} 💵`); }
   if (R.s) { const a = Math.min(R.s, 3 - G.sh); G.sh += a; const v = Math.round(150 * goCF(G)) * (R.s - a); G.cash += v; out.push(`+${R.s} 🛡️`); }
   if (R.k) { PROFILE.coins += R.k; out.push(`+${R.k} كشتة 🪙`); }
+  if (R.m) { G.boost = Math.max(Date.now(), G.boost || 0) + GO_BOOST_MS; out.push('⚡ مضاعف ×50 و×100 لربع ساعة'); }
   saveProfile(); goHud(S);
   if (R.p) setTimeout(() => goOpenPack(S, R.p), 400);
   return out.concat(R.p ? [GO_PACK[R.p].n + ' 🎁'] : []).join(' · ');
@@ -16731,7 +16739,7 @@ function goEvSheet(S) {
       h('p', {style: 'text-align:center'}, E.on ? `ينتهي بعد ${goHM(E.left)}` : `الحدث مرتاح، يرجع بعد ${goHM(E.left)}`),
       h('p', {class: 'hint', style: 'text-align:center;color:#fff'}, 'اجمع الرموز ⭐ اللي على المناطق: كل ما توكف على رمز تاخذ 1 (مضروب بالمضاعف). الهدم يعطي 10، والهدم المصدود 5، والسرقة 10، وكلها تنضرب بالمضاعف.'),
       h('div', {class: 'goevlist'}, ...GO_EVR.map(([p, R], k) => h('div', {class: 'goevr' + (k < E.got ? ' got' : k === E.got ? ' now' : '')}, h('b', {}, `${p} ⭐`),
-        h('span', {}, [R.r ? `${R.r} 🎲` : '', R.s ? `${R.s} 🛡️` : '', R.p ? GO_PACK[R.p].n + (R.p === 'b' ? ' (نادرة)' : '') : ''].filter(Boolean).join(' + ')), k < E.got ? h('i', {}, '✔') : ''))),
+        h('span', {}, [R.r ? `${R.r} 🎲` : '', R.s ? `${R.s} 🛡️` : '', R.p ? GO_PACK[R.p].n + (R.p === 'b' ? ' (نادرة)' : '') : '', R.m ? '⚡ ×50/×100 ربع ساعة' : ''].filter(Boolean).join(' + ')), k < E.got ? h('i', {}, '✔') : ''))),
       h('p', {style: 'text-align:center;font-weight:900;font-size:18px'}, `رموزك: ${E.pts}`), h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
   });
 }
@@ -16808,19 +16816,20 @@ function goDecor(plane, S) {
   ring(250, 100, (x, y) => add(['house', 'house', 'palm', 'tree', 'bush', 'fountain'][Math.floor(Math.random() * 6)], x + R(-14, 14), y + R(-14, 14), R(70, 96)));
   for (let k = 0; k < 12; k++) { const side = k % 4, t = R(0, W); const p = [[t, -185], [t, W + 185], [-185, t], [W + 185, t]][side]; add(k % 3 ? 'taxi' : 'bus', p[0], p[1], k % 3 ? 62 : 80); }
   for (let k = 0; k < 5; k++) add(['fountain', 'bush', 'bush', 'fountain', 'bush'][k], GO_CELL * 2.3 + R(0, W - 4.6 * GO_CELL), GO_CELL * 2.6 + R(0, W - 4.6 * GO_CELL), R(34, 44));
-  S.goDec = D.map(d => Object.assign(d, {el: h('img', {class: 'godec2', src: GO_IMG('d_' + d.k), alt: ''})}));
+  S.goDec = D.map(d => Object.assign(d, {on: false, el: h('img', {class: 'godec2', src: GO_IMG('d_' + d.k), alt: '', style: `width:${Math.round(d.w)}px`})}));
 }
 // where a point of the board lands on the screen (the same maths the browser does for the tilted board)
 function goProject(S) {
   const g = S.go; if (!g || !S.goDec) return;
-  const M = new DOMMatrix(getComputedStyle(g.plane).transform === 'none' ? undefined : g.plane.style.transform);
+  const M = new DOMMatrix(g.plane.style.transform || undefined);
   const W = g.cam.clientWidth, H = g.cam.clientHeight, ox = W / 2, oy = H * .35, d = 1100, sc = M.a ? Math.hypot(M.m11, M.m12, M.m13) : 1;
   const P = (x, y) => { const p = M.transformPoint(new DOMPoint(x, y, 0)); const f = d / (d - p.z); return [ox + (p.x - ox) * f, oy + (p.y - oy) * f, f]; };
   for (const D of S.goDec) {
     const [X, Y, f] = P(D.x, D.y), w = D.w * sc * f;
     if (f > 1.3 || f <= 0 || X < -150 || X > W + 150 || Y < -60 || Y > H + 260) { if (D.on) { D.el.style.display = 'none'; D.on = false; } continue; }
-    if (!D.on) { D.el.style.display = ''; D.on = true; }
-    D.el.style.transform = `translate3d(${X - w / 2}px,${Y - w * 1.05}px,0)`; D.el.style.width = w + 'px'; D.el.style.zIndex = Math.round(Y);
+    if (!D.on) { D.el.style.display = 'block'; D.on = true; }
+    const s = w / Math.round(D.w); D.el.style.transform = `translate3d(${(X - w / 2).toFixed(1)}px,${(Y - w * 1.05).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    const zi = Math.round(Y / 4); if (D.zi !== zi) { D.zi = zi; D.el.style.zIndex = zi; }
   }
 }
 
@@ -16831,10 +16840,12 @@ window.__goBot = () => { const S = MGS; if (!S || S.k !== 'mono') return false;
   if (S.view === 'go' && !S.goBusy) { const G = goP(); if (G.rolls <= 0) G.rolls = 20; goRoll(S); }
   return true; };
 window.__goCash = v => { goP().cash += v; };
+window.__goBoostT = () => { goGive(MGS, {m: 1}); return goMults(goP()); };
 window.__goSt = () => [MGS.goBusy, MGS.goAuto, MGS.view, goP().jail];
-window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); const t = new DOMMatrix(getComputedStyle(d.el).transform); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(t.e + parseFloat(d.el.style.width) / 2), Math.round(t.f + parseFloat(d.el.style.width) * 1.05)]}; }); };
+window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); const t = new DOMMatrix(getComputedStyle(d.el).transform); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(t.e + parseFloat(d.el.style.width) * t.a / 2), Math.round(t.f + parseFloat(d.el.style.width) * t.a * 1.05)]}; }); };
 window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
+window.__goCamTo = i => { goCam(MGS, i); return MGS.goDec.filter(d => d.on).map(d => [d.k, d.x|0, d.y|0, Math.round(new DOMMatrix(d.el.style.transform).e), Math.round(new DOMMatrix(d.el.style.transform).f), parseFloat(d.el.style.width)|0]); };
 window.__go = () => { const G = PROFILE.mgo; return G && {cash: G.cash, rolls: G.rolls, pos: G.pos, city: G.city, lv: G.lv, sh: G.sh}; };
 
 MG.mono = {name: 'مونوبولي GO كشتة', solo: true, players: () => 1, fixed: () => 1, start: goStart,
