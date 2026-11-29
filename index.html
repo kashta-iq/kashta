@@ -2116,7 +2116,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 /* 9.1 مونوبولي GO كشتة */
 .gocard.big{width:170px;margin:0 auto}.gocard.big b{font-size:15px}
 
-.gojail{background:#c62828;color:#fff;border-radius:12px;padding:2px 8px;font-weight:800;font-size:13px}.gojail:empty{display:none}
+.gojail{background:#c62828;color:#fff;border:2px solid #fff;border-radius:12px;padding:2px 8px;font-weight:800;font-size:12px}.gojail:empty{display:none}
 
 .gotbmid .gogo.auto img{filter:hue-rotate(110deg) saturate(1.3) drop-shadow(0 0 12px #3f3)!important;animation:goPulse .9s infinite}.gotbmid .gogo.auto b{text-shadow:0 2px 0 #1b5e20,0 0 6px #000!important}
 @keyframes goPulse{50%{transform:scale(1.05)}}
@@ -9953,7 +9953,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.0';
+const APP_VERSION = '9.4.1';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16313,7 +16313,7 @@ function goDraw(S) {
     h('div', {class: 'gohud'},
       h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: () => mgLeave()}, '✕'),
       h('div', {class: 'gocash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))),
-      h('span', {class: 'gojail'}, ''), h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
+      h('button', {type: 'button', class: 'gojail', onclick: () => goBail(S)}, ''), h('div', {class: 'goshs'}, ...[0, 1, 2].map(k => h('img', {src: GO_IMG('shield'), alt: '', class: k < G.sh ? 'on' : ''}))),
       h('button', {type: 'button', class: 'mgq', 'aria-label': 'القوانين', onclick: () => mgRules('mono')}, '؟')),
     h('button', {type: 'button', class: 'godicep', onclick: () => goShop(S)}, h('img', {src: GO_IMG('dice'), alt: ''}), h('div', {}, h('b', {class: 'godn'}, G.rolls), h('small', {class: 'gorolls'})), h('i', {}, '+')),
     h('button', {type: 'button', class: 'goev', onclick: () => goEvSheet(S)}),
@@ -16342,6 +16342,13 @@ function goDraw(S) {
   cam.addEventListener('wheel', e => { e.preventDefault(); S.goZ = Math.min(2.2, Math.max(.35, S.goZ * (e.deltaY < 0 ? 1.1 : .9))); goCam(S, goP().pos, true); }, {passive: false});
 }
 // GO: a tap rolls once; keep it pressed and it keeps rolling (stops when you lift your finger, or the rolls run out)
+function goBail(S) {
+  const G = goP(); if (!G.jail) return;
+  modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🔒 انت بالسجن'), h('p', {style: 'text-align:center'}, 'تطلع إذا جبت 6 و 6، أو تدفع 5000 وتطلع هسه.'),
+    h('div', {class: 'btnrow', style: 'justify-content:center'},
+      h('button', {type: 'button', class: 'btn gold', disabled: G.cash < 5000, onclick: () => { G.cash -= 5000; G.jail = 0; saveProfile(); goHud(S); close(); goTalk(S, '🔓 دفعت 5000 وطلعت من السجن', 2000); try { SFX.play('coin', .6); } catch (e) {} }}, G.cash < 5000 ? 'ما عندك 5000' : 'ادفع 5000 💵'),
+      h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع'))));
+}
 function goGoBtn(S) {
   const b = h('button', {type: 'button', class: 'gogo'}, h('img', {src: GO_IMG('tb_roll'), alt: ''}), h('b', {}, 'دوس'));
   let tm = null, longp = false;
@@ -16379,7 +16386,7 @@ function goHud(S) {
   if (r) r.textContent = (G.rolls < GO_ROLL_MAX ? `+1 بعد ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : 'كامل');
   if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
   mgEl.querySelectorAll('.goshs img').forEach((e, k) => e.classList.toggle('on', k < G.sh));
-  const jl = mgEl.querySelector('.gojail'); if (jl) jl.textContent = G.jail ? '🔒 محبوس' : '';
+  const jl = mgEl.querySelector('.gojail'); if (jl) jl.textContent = G.jail ? '🔒 محبوس · اطلع بـ5000' : '';
 }
 // the camera: close, tilted, following my piece
 function goCam(S, i, now) {
@@ -16427,7 +16434,7 @@ async function goLand(S, dbl) {
   if (t === 'go') return gain(Math.round(200 * cf) * m, 'نزلت على الانطلاق: دبل الفلوس! 💰');
   if (t === 'bank') { return gain(Math.round(150 * cf) * m, 'الصندوق مليان 💰'); }
   if (t === 'rest') return gain(Math.round(60 * cf) * m, 'استراحة بالكهوة ☕');
-  if (t === 'jail') { G.jail = 1; try { SFX.play('lose', .5); } catch (e) {} goTalk(S, '🔒 انحبست! ما تطلع إلا تجيب 6 و 6', 2600); return goHud(S); }
+  if (t === 'jail') { G.jail = 1; try { SFX.play('lose', .5); } catch (e) {} goTalk(S, '🔒 انحبست! تطلع بـ6 و 6 أو تدفع 5000 (اضغط محبوس فوق)', 3000); goHud(S); if (!S.goAuto) setTimeout(() => goBail(S), 900); return; }
   if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf) * m); G.cash -= v; goFloat(S, `-${goFmt(v)}`, 'neg'); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
   if (t === 'shield') { const add = Math.min(m, 3 - G.sh), extra = m - add; G.sh += add; try { SFX.play('gift', .5); } catch (e) {}
     if (extra) return gain(Math.round(150 * cf) * extra, add ? `+${add} درع 🛡️ والزايد صار فلوس 💵` : 'الدروع كاملة، صارت فلوس 💵');
