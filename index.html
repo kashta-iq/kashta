@@ -2058,10 +2058,23 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .ldpick button{width:38px;height:38px;border-radius:50%;border:2px solid #0d4d24;background:#2fbf63;color:#fff;font:900 20px/1 Tahoma,sans-serif;cursor:pointer}
 .lddw .lddq .mgdf{width:22px;height:22px;padding:3px;border-radius:5px}.lddw .lddq .mgdf i{width:4px;height:4px}
 
+/* 8.8.1 the unread club messages */
+.tbdot{position:absolute;top:16%;min-width:20px;height:20px;border-radius:10px;background:#e0201a;color:#fff;font-weight:800;font-size:12px;line-height:20px;text-align:center;padding:0 5px;pointer-events:none;z-index:6;box-shadow:0 0 0 2px #fff3,0 2px 4px #0008;font-style:normal}
 /* 8.8 زلابية ودعبلة */
+.arcmap{flex:1;overflow:auto;position:relative;align-self:stretch;width:100%;min-height:0}
+.arcroad{position:relative;width:100%}
+.arcnode{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:3px solid #e8be64;background:radial-gradient(circle at 35% 30%,#a8283f,#4a0a18);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px #000a;padding:0;z-index:1}
+.arcnode b{font-size:20px;line-height:1;text-shadow:0 2px 3px #000;position:relative;z-index:1}
+.arcnode small{position:absolute;bottom:-16px;font-size:13px;color:#ffd23a;text-shadow:0 1px 2px #000;letter-spacing:-1px;white-space:nowrap}
+.arcnode.lock{background:radial-gradient(circle at 35% 30%,#666,#2a2a2a);border-color:#8a7a5a}.arcnode.lock b{opacity:.75}
+.arcnode.cur{animation:arcPulse 1.2s infinite;border-color:#fff3b0;width:64px;height:64px}
+.arcnode.boss{width:76px;height:76px;border-color:#ff9d2e;border-width:4px}.arcnode.boss img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}.arcnode.boss b{position:absolute;bottom:-6px;background:#ff9d2e;border-radius:10px;padding:1px 7px;font-size:14px}
+.arcnode.boss.lock img{filter:grayscale(1) brightness(.6)}
+.arcnode em{position:absolute;top:-20px;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap;background:rgba(0,0,0,.6);border-radius:8px;padding:1px 6px}
+.arcsum{margin:6px 10px 0}
+
 .arctop{position:relative;z-index:3}
 .arclife,.arccoin{font-weight:800;font-size:13px;background:rgba(0,0,0,.45);border:1px solid #e8be6466;border-radius:20px;padding:3px 9px;margin-inline-start:4px;white-space:nowrap}
-.arcmap{flex:1;overflow:auto;padding:8px 10px 30px;display:flex;flex-direction:column;gap:8px}
 .arcacts{display:flex;gap:8px}.arcacts .btn{flex:1}
 .arcsum{text-align:center;font-weight:800;background:rgba(0,0,0,.45);border-radius:12px;padding:6px}
 .arcgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
@@ -2079,7 +2092,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .zlboss{width:46px;height:46px;border-radius:50%;border:3px solid #ff9d2e;object-fit:cover}
 .zlgoal{display:flex;align-items:center;gap:6px;font-size:18px}.zlgoal img{width:34px;height:34px}.zlsc{opacity:.7;font-size:13px}
 .zlmv{font-weight:900;font-size:18px;color:#ffe08a}
-.zlwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:6px}
+.zlwrap{align-self:stretch;flex:1;display:flex;align-items:center;justify-content:center;padding:6px}
 .zlboard{position:relative;width:min(96vw,62vh,520px);aspect-ratio:1;background:rgba(30,10,4,.72);border:3px solid #e8be64;border-radius:14px;box-shadow:0 8px 24px #000a;touch-action:none;overflow:hidden}
 .zlcell{position:absolute;width:12.5%;height:12.5%;border:1px solid rgba(232,190,100,.12)}.zlcell.jel{background:radial-gradient(circle,#c8741fcc,#8a4a0c99);border-radius:6px}
 .zlp{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .19s ease-in;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -2092,7 +2105,7 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .zlp.sp-c img{filter:hue-rotate(0deg) drop-shadow(0 0 8px #f0f);animation:zlRain 1.5s linear infinite}
 @keyframes zlRain{to{filter:hue-rotate(360deg) drop-shadow(0 0 8px #0ff)}}
 .dbhud{text-align:center;font-size:20px;font-weight:900;background:rgba(0,0,0,.5);margin:4px 10px 0;border-radius:12px;padding:3px}.dbhud small{font-size:13px;font-weight:700;opacity:.85}
-.dbwrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+.dbwrap{align-self:stretch;width:100%;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
 .dbcv{touch-action:none;display:block}
 .mg-zalabia,.mg-da3bala{display:flex;flex-direction:column}
 /* ===================== TAWLA board ===================== */
@@ -6746,8 +6759,9 @@ const MGTBL = {   // the tables of أونو و21 وسوليتير
 };
 const LDB = {   // 8.8 the لودو board (its holes sit a little differently on each picture: [row, col] centres in board squares)
   classic: {name: 'لوحة كشتة', price: 0},
-  gold: {name: 'لوحة الذهب المنقوش', price: 3000, img: 'gold'},
-  marble: {name: 'لوحة المرمر والجواهر', price: 3500, img: 'marble', holes: {g: [[1.98, 1.94], [1.97, 3.95], [3.97, 1.94], [3.96, 3.98]], y: [[1.94, 10.66], [1.97, 12.69], [3.98, 10.67], [4.06, 12.73]], r: [[10.89, 1.77], [10.89, 3.82], [12.95, 1.76], [12.94, 3.82]], b: [[10.86, 10.87], [10.89, 12.87], [12.86, 10.87], [12.95, 12.89]]}},
+  // place: where the picture sits on the 15×15 squares [x, y, w, h] (measured from its grid lines); holes: [row, col] centres
+  gold: {name: 'لوحة الذهب المنقوش', price: 3000, img: 'gold', place: [-.21, -.165, 15.35, 15.35], holes: {g: [[2.08, 1.98], [2.08, 3.95], [4.04, 1.99], [4.03, 3.95]], y: [[2, 10.86], [2, 12.82], [3.97, 10.86], [3.97, 12.81]], r: [[11.02, 1.98], [11.02, 3.92], [12.96, 1.98], [12.96, 3.92]], b: [[11.02, 10.95], [11, 12.89], [12.95, 10.95], [12.95, 12.89]]}},
+  marble: {name: 'لوحة المرمر والجواهر', price: 3500, img: 'marble', place: [-.242, -.318, 15.515, 15.515], holes: {g: [[2.09, 2.13], [2.08, 4.15], [4.09, 2.14], [4.1, 4.15]], y: [[2.06, 10.78], [2.06, 12.8], [4.09, 10.78], [4.09, 12.79]], r: [[10.93, 1.95], [10.93, 3.97], [12.92, 1.95], [12.92, 3.97]], b: [[10.88, 10.96], [10.91, 12.99], [12.89, 10.95], [12.91, 12.99]]}},
 };
 const ldbNow = () => LDB[(typeof PROFILE !== 'undefined' && PROFILE.eq && PROFILE.eq.ldb) || 'classic'] || LDB.classic;
 const ldbSrc = b => b.img ? (ngI('lb_' + b.img) || `cards/lb/${b.img}.webp`) : ngImg('ludo_board');
@@ -9821,7 +9835,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '8.8.0';
+const APP_VERSION = '8.8.1';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -10075,8 +10089,8 @@ const GAMES = [
   {k: 'ludo', name: 'لودو', tag: 'طلّع قطعك بالستة ووصّلها للنص، واكتل قطع خصمك. بيها زوجي.', modes: ['tutorial', 'normal', 'team', 'quick'], ready: true, mg: true, ic: '🎲'},
   {k: 'snakes', name: 'حية ودرج', tag: 'الدرج يصعدك والحية تنزلك، ولازم توصل 100 بالضبط.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🪜'},
   {k: 'w21', name: 'ورق 21', tag: 'اجمع 21 أو أقرب لها بدون ما تعبرها، أول واحد ياخذ 5 جولات يفوز.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🂡'},
-  {k: 'zalabia', name: 'زلابية', tag: 'طابق 3 حلويات عراقية: 60 مرحلة، زعماء من الشلة، وتحدي مباشر ويا أصدقائك.', modes: ['normal'], ready: true, mg: true, ic: '🍯', arcade: true},
-  {k: 'da3bala', name: 'دعبلة', tag: 'أسد بابل يرمي الكرات قبل ما توصل للحفرة: 60 مرحلة بأماكن عراقية، وتحدي مباشر.', modes: ['normal'], ready: true, mg: true, ic: '🦁', arcade: true},
+  {k: 'zalabia', name: 'زلابية', tag: 'طابق 3 حلويات عراقية: 60 مرحلة وزعماء من الشلة.', modes: ['normal'], ready: true, mg: true, ic: '🍯', arcade: true},
+  {k: 'da3bala', name: 'دعبلة', tag: 'أسد بابل يرمي الكرات قبل ما توصل للحفرة: 60 مرحلة وزعماء من الشلة.', modes: ['normal'], ready: true, mg: true, ic: '🦁', arcade: true},
   {k: 'solitaire', name: 'سوليتير', tag: 'رتّب الورق من الآص للشايب قبل ما يخلص الوقت، لعبة فردية.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🃏'},
   {k: 'mheibes', name: 'محيبس', tag: 'فريق ضد فريق (من 1 لـ10): اعرف بيا إيد مخبّى المحبس، ولحد 21.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '💍'},
   {k: 'billiard', name: 'بليارد', tag: 'كرة الثمانية: دخّل كراتك والسودة آخر وحدة. لاعبين، جولة وحدة.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🎱'},
@@ -10202,6 +10216,7 @@ function drawTabs() {
     const [cx, w] = POS[k];
     bar.append(h('button', {type: 'button', class: 'tz' + (k === 'home' ? ' home' : '') + (TAB === k ? ' on' : ''), 'aria-label': label, style: `left:${cx - w / 2}%;width:${w}%`, onclick: () => goTab(k)}));
   }
+  if (typeof RC_UNREAD !== 'undefined' && RC_UNREAD > 0) bar.append(h('i', {class: 'tbdot', style: 'left:73%'}, RC_UNREAD > 99 ? '99+' : String(RC_UNREAD)));
   return;
   for (const [k, label] of TABS) {
     const b = h('button', {type: 'button', class: (k === 'home' ? 'home ' : '') + (TAB === k ? 'on' : ''), 'aria-label': label, onclick: () => goTab(k)});
@@ -10211,6 +10226,7 @@ function drawTabs() {
 }
 function goTab(k) {
   try { __tr('tab', k); } catch (e) {}
+  if (k === 'clubs' && typeof RC_UNREAD !== 'undefined') { RC_UNREAD = 0; try { const C = Object.values((RC.data || {}).chat || {}); PROFILE.rcSeen = C.reduce((a, m) => Math.max(a, m.t || 0), PROFILE.rcSeen || 0); saveProfile(); } catch (e) {} }
   TAB = k; drawTabs();
   document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== k);
   ({home: drawHome, games: drawGames, settings: drawSettings, clubs: drawClubs, challenges: drawChallenges, store: drawStore})[k]();
@@ -13797,7 +13813,7 @@ async function rcWatch() {
   RC.offs.push(FBX.onValue(fbr('rooms/' + code), s => {
     const v = s.val();
     if (!v || v.g !== 'club' || !(v.members || {})[FB.uid]) { if (RC.code === code) { rcStop(); PROFILE.rclub = null; saveProfile(); toast('النادي انحذف أو انطلعت منه'); } }
-    else { RC.data = v; const M = Object.values(v.members || {}), sig = M.length + ':' + M.reduce((a, m) => a + (m.xp || 0), 0); if (RC.sig !== sig) { RC.sig = sig; try { FBX.update(fbr(`rooms/0000/clubs/${code}`), {name: v.name, em: v.em || '🛡️', n: M.length, xp: M.reduce((a, m) => a + (m.xp || 0), 0), at: Date.now()}); } catch (e) {} } }
+    else { RC.data = v; try { rcUnread(v); } catch (e) {} const M = Object.values(v.members || {}), sig = M.length + ':' + M.reduce((a, m) => a + (m.xp || 0), 0); if (RC.sig !== sig) { RC.sig = sig; try { FBX.update(fbr(`rooms/0000/clubs/${code}`), {name: v.name, em: v.em || '🛡️', n: M.length, xp: M.reduce((a, m) => a + (m.xp || 0), 0), at: Date.now()}); } catch (e) {} } }
     if (RC.setDraw) try { RC.setDraw(); } catch (e) {}
     if (RC.upd && RC.upd.isConnected && RC.upd._u) RC.upd._u();   // the club room is open: only its parts change (what you type stays)
     else if (RC.page && RC.page.isConnected) drawClubs();
@@ -13805,6 +13821,16 @@ async function rcWatch() {
   }));
 }
 setTimeout(() => { if (PROFILE.rclub) rcWatch(); }, 3000);
+// 8.8.1 a red number on «الأندية» when the others wrote in my club's chat (gone when I open the clubs page)
+var RC_UNREAD = 0;
+function rcUnread(v) {
+  if (!v || !FB) return; const C = Object.values(v.chat || {}).filter(m => m && m.u !== FB.uid), seen = PROFILE.rcSeen || 0;
+  const was = RC_UNREAD;
+  if (TAB === 'clubs' && document.visibilityState === 'visible' && !inGame0()) { const last = C.reduce((a, m) => Math.max(a, m.t || 0), seen); if (last > seen) { PROFILE.rcSeen = last; saveProfile(); } RC_UNREAD = 0; }
+  else RC_UNREAD = C.filter(m => (m.t || 0) > seen).length;
+  if (RC_UNREAD !== was) drawTabs();
+}
+const inGame0 = () => { try { return inGame(); } catch (e) { return false; } };
 // club points: every game counts (a win 40, a loss 15) for me and for the club
 function rcScore(won) { const code = PROFILE.rclub; if (!code || !FB) return; try { FBX.runTransaction(fbr(`rooms/${code}/members/${FB.uid}/xp`), x => (x || 0) + (won ? 40 : 15)); } catch (e) {} }
 function rcSend(m, stk) { m = String(m || '').trim().slice(0, 200); if ((!m && stk == null) || !RC.code || !FB) return; FBX.push(fbr(`rooms/${RC.code}/chat`), Object.assign({u: FB.uid, n: PROFILE.name || 'لاعب', m: m || '', t: Date.now()}, stk != null ? {s: stk} : {})); }
@@ -15060,7 +15086,7 @@ function ldBoardSvg(S) {
   // each triangle faces its colour's lane: green comes from the left, yellow from the top, blue from the right, red from the bottom
   const TT = {g: '6,6 6,9 7.5,7.5', y: '6,6 9,6 7.5,7.5', b: '9,6 9,9 7.5,7.5', r: '6,9 9,9 7.5,7.5'};
   LD_SIDE.forEach(s => { g += `<polygon points="${TT[s.col]}" fill="${s.hex}" stroke="#e8c47a" stroke-width=".06"/>`; });
-  const pic = ldbSrc(ldbNow()); if (pic) return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><image href="${pic}" x="-.333" y="-.333" width="15.633" height="15.667" preserveAspectRatio="none"/></svg>`;
+  const B = ldbNow(), pic = ldbSrc(B), [ix, iy, iw, ih] = B.place || [-.333, -.333, 15.633, 15.667]; if (pic) return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><image href="${pic}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/></svg>`;
   return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ldw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b2a14"/><stop offset="1" stop-color="#3a1208"/></linearGradient></defs><rect x="-.3" y="-.3" width="15.6" height="15.6" rx=".5" fill="url(#ldw)" stroke="#e8c47a" stroke-width=".12"/>${g}</svg>`;
 }
 let LD_SVG = null;
@@ -15480,7 +15506,6 @@ const arcWait = ms => new Promise(r => setTimeout(r, window.__arcFast ? 0 : ms))
 // ---------- the map ----------
 function arcStart(S) {
   S.g = S.k; S.A = arcP(S.k); arcMap(S);
-  if (S.o.duel) setTimeout(() => arcDuelJoin(S, S.o.duel), 200);
 }
 function arcTopBar(S, title, back) {
   const L = lives();
@@ -15490,27 +15515,31 @@ function arcTopBar(S, title, back) {
     h('div', {class: 'mgex'}, h('span', {class: 'arclife', onclick: () => L.n < LIFE_MAX ? arcRefill(() => arcMap(S)) : toast('الأرواح كاملة ❤️')}, `❤️ ${L.n}`),
       h('span', {class: 'arccoin'}, `🪙 ${(PROFILE.coins || 0).toLocaleString('en')}`)));
 }
+const ARC_PLAIN = k => { const t = TABLES[k] || TABLES.sand; return `radial-gradient(ellipse at 50% 38%, ${t.room2}, ${t.room} 78%)`; };
+const DB_BGK = lv => lv <= 15 ? 'sand' : lv <= 30 ? 'felt' : lv <= 45 ? 'turq' : 'tigris';
+function arcBg(S, lv) {   // زلابية: the sweets shop; دعبلة: the game's own plain colours (a new one every 15 levels)
+  if (S.g === 'zalabia') { mgEl.style.background = ''; mgEl.style.backgroundImage = `url("${ARC_IMG('bg_shop')}")`; mgEl.style.backgroundSize = 'cover'; }
+  else { mgEl.style.backgroundImage = ''; mgEl.style.background = ARC_PLAIN(DB_BGK(lv || S.A.lv)); }
+}
 function arcMap(S) {
   if (!mgAlive(S)) return; S.view = 'map'; clearInterval(S.liv);
   const A = S.A, g = S.g;
-  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG(g === 'zalabia' ? 'bg_shop' : 'bg_babylon')}")`; mgEl.style.backgroundSize = 'cover';
-  const grid = h('div', {class: 'arcgrid'});
+  mgEl.innerHTML = ''; arcBg(S, Math.min(A.lv, ARC_N));
+  // the road: level 1 at the bottom, winding up
+  const STEP = 92, H = ARC_N * STEP + 140, pos = lv => [50 + 30 * Math.sin(lv * .85), H - 70 - (lv - 1) * STEP];
+  const road = h('div', {class: 'arcroad', style: `height:${H}px`});
+  let d = ''; for (let lv = 1; lv <= ARC_N; lv++) { const [x, y] = pos(lv); if (lv === 1) d = `M${x} ${y}`; else { const [px, py] = pos(lv - 1); d += ` C${px} ${py - STEP / 2} ${x} ${y + STEP / 2} ${x} ${y}`; } }
+  road.innerHTML = `<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="${d}" fill="none" stroke="rgba(30,12,4,.55)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:34px"/><path d="${d}" fill="none" stroke="#e8be64" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px;opacity:.75"/></svg>`;
   for (let lv = 1; lv <= ARC_N; lv++) {
-    const st = A.st[lv] || 0, open = lv <= A.lv, b = arcBoss(lv);
-    grid.append(h('button', {type: 'button', class: 'arclv' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
-      b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, open ? String(lv) : '🔒'), h('small', {}, open && st ? '★'.repeat(st) + '☆'.repeat(3 - st) : '')));
+    const st = A.st[lv] || 0, open = lv <= A.lv, b = arcBoss(lv), [x, y] = pos(lv);
+    road.append(h('button', {type: 'button', class: 'arcnode' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), style: `left:${x}%;top:${y}px`, onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
+      b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, String(lv)), open && st ? h('small', {}, '★'.repeat(st) + '☆'.repeat(3 - st)) : '', b ? h('em', {}, ARC_BOSS[b - 1]) : ''));
   }
   const lifeEl = h('small', {class: 'arclifet'});
-  mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()),
-    h('div', {class: 'arcmap'},
-      h('div', {class: 'arcacts'},
-        h('button', {type: 'button', class: 'btn gold', onclick: () => arcBoard(S)}, '🏆 جدول الشلة'),
-        h('button', {type: 'button', class: 'btn primary', onclick: () => arcDuelMenu(S)}, '⚔️ تحدي مباشر')),
-      h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${ARC_N * 3}`, lifeEl),
-      grid));
+  mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()), h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${ARC_N * 3}`, lifeEl), h('div', {class: 'arcmap'}, road));
   const tick = () => { lifeEl.textContent = lives().n < LIFE_MAX ? ` · روح جديدة بعد ${lifeLeft()}` : ''; };
   tick(); S.liv = setInterval(() => { if (!mgAlive(S) || S.view !== 'map') return clearInterval(S.liv); tick(); }, 1000);
-  const cur = grid.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 50);
+  const cur = road.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 50);
 }
 function arcIntro(S, lv) {
   if (lives().n <= 0) return arcRefill(() => arcIntro(S, lv));
@@ -15546,7 +15575,7 @@ function arcDone(S, won, score, L) {
     A.st[lv] = Math.max(old, st); A.best[lv] = Math.max(A.best[lv] || 0, score);
     if (lv === A.lv && lv < ARC_N) A.lv = lv + 1;
     if (coins) PROFILE.coins += coins;
-    saveProfile(); arcBoardPush(S.g);
+    saveProfile();
   } else loseLife();
   try { SFX.play(won ? 'win' : 'lose', .7); } catch (e) {}
   const b = arcBoss(lv);
@@ -15701,7 +15730,7 @@ function zlStart(S, L) {
   const nc = () => Math.floor(rnd() * L.cols);
   for (let i = 0; i < ZL_N * ZL_N; i++) { let c; do { c = nc(); } while (zlWould3(Z, i, c)); Z.b.push({c, sp: null, id: Z.nid++}); }
   if (!zlHasMove(Z)) zlShuffle(Z);
-  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG('bg_shop')}")`; mgEl.style.backgroundSize = 'cover';
+  mgEl.innerHTML = ''; arcBg(S, S.lv);
   const b = arcBoss(S.lv);
   Z.el = h('div', {class: 'zlboard'});
   mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `المرحلة ${S.lv}`, () => arcQuit(S)),
@@ -15779,13 +15808,13 @@ function zlShuffle(Z) {
 async function zlSwap(S, a, b) {
   const Z = S.Z, pid = S.pid; if (Z.busy) return; Z.busy = true;
   const A = Z.b[a], B = Z.b[b];
-  Z.b[a] = B; Z.b[b] = A; zlDraw(S); try { SFX.play('click', .4); } catch (e) {}
+  Z.b[a] = B; Z.b[b] = A; zlDraw(S);
   await arcWait(170); if (S.pid !== pid) return;
   let special = null;
   if (A.sp === 'c' || B.sp === 'c') special = [a, b];
   else if (A.sp && B.sp) special = [a, b];
   const runs = zlRuns(Z);
-  if (!runs.length && !special) { Z.b[a] = A; Z.b[b] = B; zlDraw(S); await arcWait(170); Z.busy = false; try { SFX.play('no', .4); } catch (e) {} return; }
+  if (!runs.length && !special) { Z.b[a] = A; Z.b[b] = B; zlDraw(S); await arcWait(170); Z.busy = false; return; }
   if (!Z.L.timed) Z.moves--;
   await zlResolve(S, special, [a, b]);
   if (S.pid !== pid) return;
@@ -15871,7 +15900,7 @@ window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over
 const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
 function dbLevel(lv, duel) {
   const boss = arcBoss(lv);
-  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 28 + lv + (boss ? 14 : 0), speed: 24 + lv * .45 + (boss ? 5 : 0), path: (lv - 1) % 6, seed: lv * 52361};
+  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 30 + Math.round(lv * .8) + (boss ? 12 : 0), speed: 58 + lv * .6 + (boss ? 12 : 0), path: (lv - 1) % 6, seed: lv * 52361};
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
@@ -15883,7 +15912,7 @@ function dbPathPts(k) {
   else if (k === 1) { const rows = [[60, 260], [940, 260], [940, 560], [100, 560], [100, 1180], [900, 1180], [900, 1420], [300, 1420]]; dbPoly(P, rows); }   // the zig-zag
   else if (k === 2) { dbPoly(P, [[80, 160], [80, 1480], [920, 1480], [920, 220], [220, 220], [220, 1320], [780, 1320], [780, 400], [380, 400]]); }   // the box in a box (like the picture)
   else if (k === 3) { for (let t = 0; t <= 1; t += .002) { const y = 150 + t * 1350, x = cx + 400 * Math.sin(t * Math.PI * 4.2); P.push([x, y]); } }   // the river
-  else if (k === 4) { for (let t = 0; t <= 1; t += .002) { const a = -Math.PI / 2 + t * Math.PI * 2 * 1.45, r = 460 - t * 170; P.push([cx + r * Math.cos(a), cy + r * 1.55 * Math.sin(a)]); } }   // the oval
+  else if (k === 4) { for (let t = 0; t <= 1; t += .002) { const a = -Math.PI / 2 + t * Math.PI * 2 * 1.4, r = 460 - t * 220; P.push([cx + r * Math.cos(a), cy + r * 1.55 * Math.sin(a)]); } }   // the oval
   else { dbPoly(P, [[940, 120], [60, 120], [60, 420], [940, 420], [940, 1300], [60, 1300], [60, 1500], [700, 1500]]); }   // the snake
   return P;
 }
@@ -15899,22 +15928,22 @@ function dbAt(D, s) {   // the point at a distance (s < 0: still in the tunnel a
   let lo = 0, hi = T.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m].s <= s) lo = m; else hi = m; }
   const a = T[lo], b = T[hi], f = (s - a.s) / (b.s - a.s || 1); return {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f};
 }
-const DB_R = 38, DB_D = 76;   // a ball's radius and size in the box
+const DB_R = 46, DB_D = 92;   // a ball's radius and size in the box
 function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
   const D = S.D = {L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
   // the lion sits where the track is farthest away
-  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .15 + Math.abs(y - 900) * .1; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
+  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .1 + Math.abs(y - 900) * .06; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
   S.over2 = false;
   D.col = () => { const pres = [...new Set(D.chain.map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
   for (let i = 0; i < Math.min(L.count, 22); i++) D.chain.push({c: D.spawn(), s: -i * DB_D}), D.left--;
-  D.rush = 1400;
+  D.rush = 1800;
   D.ammo = [D.col(), D.col()];
-  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG(DB_BG(S.lv))}")`; mgEl.style.backgroundSize = 'cover';
+  mgEl.innerHTML = ''; arcBg(S, S.lv);
   const cv = h('canvas', {class: 'dbcv'});
   const b = arcBoss(S.lv);
   mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `المرحلة ${S.lv}`, () => arcQuit(S)), S.duel ? h('div', {class: 'arcduel'}) : '', h('div', {class: 'dbhud'}, h('b', {class: 'dbsc'}, '0'), h('small', {class: 'dbleft'})), h('div', {class: 'dbwrap'}, cv));
@@ -15924,7 +15953,7 @@ function dbStart(S, L) {
   const fit = () => { const w = cv.parentElement.clientWidth, hgt = cv.parentElement.clientHeight; const sc = Math.min(w / 1000, hgt / 1600); cv.width = Math.round(1000 * sc * devicePixelRatio); cv.height = Math.round(1600 * sc * devicePixelRatio); cv.style.width = 1000 * sc + 'px'; cv.style.height = 1600 * sc + 'px'; D.sc = sc * devicePixelRatio; D.css = sc; };
   D.fit = fit; fit(); requestAnimationFrame(fit); setTimeout(fit, 300); try { new ResizeObserver(fit).observe(cv.parentElement); } catch (e) {}
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / D.css, (e.clientY - r.top) / D.css]; };
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); if (Math.hypot(x - D.sx, y - D.sy) < 95) { D.ammo.reverse(); try { SFX.play('click', .4); } catch (er) {} return; } D.aim = true; D.ang = Math.atan2(y - D.sy, x - D.sx); });
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); if (Math.hypot(x - D.sx, y - D.sy) < 130) { D.ammo.reverse(); return; } D.aim = true; D.ang = Math.atan2(y - D.sy, x - D.sx); });
   cv.addEventListener('pointermove', e => { if (!D.aim) return; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); });
   cv.addEventListener('pointerup', e => { if (!D.aim) return; D.aim = false; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); dbShoot(S); });
   let last = performance.now();
@@ -15944,8 +15973,7 @@ function dbShoot(S) {
   // now and then a special shot: a date (pushes the chain back) or a bomb
   let nx = D.col(); if (D.nShots % 17 === 0) nx = -1; else if (D.nShots % 23 === 0) nx = -2;
   D.ammo.push(nx);
-  D.shots.push({x: D.sx + Math.cos(D.ang) * 70, y: D.sy + Math.sin(D.ang) * 70, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
-  try { SFX.play('tayfly', .35); } catch (e) {}
+  D.shots.push({x: D.sx + Math.cos(D.ang) * 120, y: D.sy + Math.sin(D.ang) * 120, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
 }
 function dbStep(S, dt) {
   const D = S.D, L = D.L; if (D.over) return;
@@ -15954,7 +15982,7 @@ function dbStep(S, dt) {
   // the speed: fast at the start, slower near the hole (the danger is to see it coming)
   const head = ch.length ? ch[0].s : 0, near = head / D.len;
   let v = (L.speed * (near > .8 ? .55 : 1)) * dt / 1000;
-  if (D.rush > 0) { D.rush -= dt; v = 260 * dt / 1000; }
+  if (D.rush > 0) { D.rush -= dt; v = 320 * dt / 1000; }
   if (D.back > 0) { D.back -= dt; v = -90 * dt / 1000; }
   if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
@@ -16035,9 +16063,9 @@ function dbDraw(S) {
   // the lion and his balls
   const L = D.img.lion;
   x.save(); x.translate(D.sx, D.sy); x.rotate(D.ang + Math.PI / 2);
-  if (L.complete) x.drawImage(L, -110, -125, 220, 220);
-  ball(D.ammo[0], 0, -100, DB_R); x.restore();
-  ball(D.ammo[1], D.sx, D.sy + 18, DB_R * .62);
+  if (L.complete) x.drawImage(L, -150, -170, 300, 300);
+  ball(D.ammo[0], 0, -135, DB_R); x.restore();
+  ball(D.ammo[1], D.sx, D.sy + 30, DB_R * .62);
   if (D.aim) { x.setLineDash([12, 14]); x.strokeStyle = 'rgba(255,240,200,.6)'; x.lineWidth = 4; x.beginPath(); x.moveTo(D.sx + Math.cos(D.ang) * 120, D.sy + Math.sin(D.ang) * 120); x.lineTo(D.sx + Math.cos(D.ang) * 900, D.sy + Math.sin(D.ang) * 900); x.stroke(); x.setLineDash([]); }
 }
 // for the self-test: aim at the nearest ball of my colour (or swap) and shoot
@@ -16056,10 +16084,10 @@ window.__arc = () => MGS && (MGS.Z || MGS.D) ? {k: MGS.k, lv: MGS.lv, over: !!MG
 
 MG.zalabia = {name: 'زلابية', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
   rules: ['بدّل حلاوتين جنب بعض (اسحب أو اضغط وحدة وبعدين اللي يمها) حتى تصير 3 أو أكثر من نفس النوع بخط.', '4 بخط تطلّع حلاوة مخططة تمسح صف أو عمود، وشكل L أو T تطلّع حلاوة تنفجر حواليها، و5 بخط تطلّع زلابية الألوان: بدّلها ويا أي نوع وتمسح كل هذا النوع.',
-    'كل مرحلة إلها هدف (نقاط، أو تجمع نوع معين، أو تنظف الدبس 🍯) بعدد حركات. الحركات الباقية تصير نقاط.', 'الخسارة تاخذ روح ❤️ (5 أرواح، ترجع وحدة كل 20 دقيقة). كل 10 مراحل زعيم من الشلة.', 'النجوم تعطي كشتات، وتحدي مباشر ويا صديقك على نفس اللوحة بدقيقتين.']};
+    'كل مرحلة إلها هدف (نقاط، أو تجمع نوع معين، أو تنظف الدبس 🍯) بعدد حركات. الحركات الباقية تصير نقاط.', 'الخسارة تاخذ روح ❤️ (5 أرواح، ترجع وحدة كل 20 دقيقة). كل 10 مراحل زعيم من الشلة.', 'النجوم تعطي كشتات، وأول مرة تغلب الزعيم تاخذ 50 كشتة زيادة.']};
 MG.da3bala = {name: 'دعبلة', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
   rules: ['الكرات تمشي بالسكة لحد الحفرة. اسحب إصبعك لتوجّه أسد بابل وشيل إصبعك حتى يرمي.', 'إذا صارت 3 أو أكثر من نفس اللون جنب بعض تنفجر. إذا انفجرت وصار نفس اللون على الطرفين، ترجع السلسلة وتنفجر مرة ثانية (دبل).',
-    'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا شوية، و💣 القنبلة تفجّر اللي حواليها.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'تحدي مباشر ويا صديقك: دقيقتين واللي يجمع أكثر يفوز.']};
+    'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا شوية، و💣 القنبلة تفجّر اللي حواليها.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'النجوم حسب النقاط، والدبل والثلاثية تضاعف النقاط.']};
 
 // ---------- 8.1 محيبس ----------
 // two teams (1 v 1 up to 10 v 10). The team with the ring hides it in one closed fist; the other team's «بات» opens the fists one by one:
