@@ -15476,8 +15476,8 @@ window.__solHintOnly = S => solHint(S);
 // ---------- 8.8 زلابية (طابق ثلاثة) و دعبلة (كرات بابل): ألعاب مراحل ----------
 // 60 مرحلة لكل لعبة، 5 أرواح، نجوم وكشتات، زعيم من الشلة كل 10 مراحل، جدول الشلة، وتحدي مباشر ويا صديق
 const ARC_IMG = k => ngI('ar_' + k) || `cards/ar/${k}.webp`;
-const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاهر', 'حسين الحمراني', 'حكم البهادلي', 'علي الهلالي'];
-const ARC_N = 60, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
+const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاهر', 'حسين الحمراني', 'حكم البهادلي', 'علي الهلالي', 'ستموني', 'ياسر بهاء', 'علي الشرقي', 'سيد حمزة', 'علي المالكي'];   // a new boss = 10 more levels
+const ARC_N = ARC_BOSS.length * 10, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
 const ARC_NAME = {zalabia: 'زلابية', da3bala: 'دعبلة'};
 const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;   // 1..6 on levels 10, 20 … 60
 function arcP(g) { PROFILE.arc = PROFILE.arc || {}; const a = PROFILE.arc[g] = PROFILE.arc[g] || {}; a.lv = a.lv || 1; a.st = a.st || {}; a.best = a.best || {}; return a; }
@@ -15900,13 +15900,31 @@ window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over
 const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
 function dbLevel(lv, duel) {
   const boss = arcBoss(lv);
-  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 30 + Math.round(lv * .8) + (boss ? 12 : 0), speed: 105 + lv * 1.1 + (boss ? 20 : 0), path: (lv - 1) % 6, seed: lv * 52361};
+  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 30 + Math.round(lv * .8) + (boss ? 12 : 0), speed: 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0), path: DB_PATHS[(lv - 1) % DB_PATHS.length], seed: lv * 52361};
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
 }
 // the track, in a 1000×1600 box (the screen is fitted to it); the shooter sits at (500, 860)
+// the tracks: a few of my own and the ones drawn from the original game's screens (smoothed through their corner points)
+const DB_PATHS = [0, 'A', 1, 'B', 4, 'C', 2, 'D', 5, 'E', 'F', 'G'];
+const DB_PTS = {
+  A: [[70, 1560], [70, 300], [200, 130], [800, 130], [930, 300], [930, 1300], [800, 1460], [330, 1460], [215, 1330], [215, 440], [330, 285], [680, 285], [785, 430], [785, 760], [690, 860]],
+  B: [[930, 70], [930, 1380], [855, 1510], [780, 1380], [780, 470], [610, 255], [290, 255], [100, 460], [100, 1360], [180, 1505], [260, 1360], [260, 760], [340, 620]],
+  C: [[940, 90], [170, 90], [75, 180], [170, 270], [840, 270], [930, 390], [930, 1240], [840, 1350], [560, 1350], [480, 1250], [480, 700], [400, 560], [320, 700], [320, 1400], [420, 1500], [850, 1500]],
+  D: [[520, 1530], [850, 1500], [930, 1350], [930, 400], [800, 170], [300, 170], [80, 400], [80, 1250], [170, 1430], [300, 1400], [300, 520], [390, 390], [480, 520], [480, 1100], [580, 1260], [720, 1260]],
+  E: [[940, 120], [300, 120], [90, 300], [90, 1300], [250, 1500], [750, 1500], [930, 1300], [930, 500], [780, 300], [420, 300], [260, 460], [260, 1150], [380, 1330], [620, 1330]],
+};
+DB_PTS.F = DB_PTS.B.map(([x, y]) => [1000 - x, y]);   // the same ideas the other way round
+DB_PTS.G = DB_PTS.E.map(([x, y]) => [1000 - x, 1600 - y]);
+function dbSpline(V) {   // a smooth line through the points (Catmull-Rom)
+  const P = [], g = i => V[Math.max(0, Math.min(V.length - 1, i))];
+  for (let i = 0; i < V.length - 1; i++) { const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2), n = Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 4);
+    for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t, f = (a, b, c, d) => .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3); P.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]); } }
+  P.push(V[V.length - 1]); return P;
+}
 function dbPathPts(k) {
+  if (DB_PTS[k]) return dbSpline(DB_PTS[k]);
   const P = [], cx = 500, cy = 860;
   if (k === 0) { for (let t = 0; t <= 1; t += .002) { const a = t * Math.PI * 2 * 1.75 + Math.PI, r = 470 - t * 250; P.push([cx + r * Math.cos(a), cy + r * 1.45 * Math.sin(a)]); } }   // a spiral in
   else if (k === 1) { const rows = [[60, 260], [940, 260], [940, 560], [100, 560], [100, 1180], [900, 1180], [900, 1420], [300, 1420]]; dbPoly(P, rows); }   // the zig-zag
@@ -15934,7 +15952,7 @@ function dbStart(S, L) {
   const D = S.D = {L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
   // the lion sits where the track is farthest away
-  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .1 + Math.abs(y - 900) * .06; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
+  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .02 + Math.abs(y - 850) * .02; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
   S.over2 = false;
   D.col = () => { const pres = [...new Set(D.chain.map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
   // the first balls rush in, the rest come in at the level's pace
@@ -16023,6 +16041,11 @@ function dbHit(S, sh, i) {
     const at = ch[i].s; let n = 0; for (let k = ch.length - 1; k >= 0; k--) if (Math.abs(ch[k].s - at) <= DB_D * 2.6) { const p = dbAt(D, ch[k].s); D.fx.push({x: p.x, y: p.y, c: ch[k].c, t: 350}); ch.splice(k, 1); n++; }
     D.fx.push({x: sh.x, y: sh.y, boom: true, t: 500}); D.score += n * 15; try { SFX.play('hitchk', .7); } catch (e) {} dbHud(S); return;
   }
+  if (sh.c === -3) {   // the lightning: the ball it hits and the 4 around it go
+    const a = Math.max(0, i - 2), n = Math.min(ch.length, a + 5) - a;
+    for (let k = a; k < a + n; k++) { const p = dbAt(D, ch[k].s); D.fx.push({x: p.x, y: p.y, c: ch[k].c, t: 380}); }
+    ch.splice(a, n); D.fx.push({x: sh.x, y: sh.y, zap: true, t: 500}); D.score += n * 20; try { SFX.play('hitchk', .7); } catch (e) {} dbHud(S); return;
+  }
   if (sh.c === -1) { D.back = 2200; D.fx.push({x: sh.x, y: sh.y, date: true, t: 600}); mgSay('🌴 تمرة! السلسلة ترجع لورا', 1100); try { SFX.play('gift', .6); } catch (e) {} return; }
   // in front of or behind the ball it hit
   const p = dbAt(D, ch[i].s), p2 = dbAt(D, ch[i].s + 4), tx = p2.x - p.x, ty = p2.y - p.y, front = (sh.x - p.x) * tx + (sh.y - p.y) * ty > 0;
@@ -16042,6 +16065,7 @@ function dbMatch(S, i, chain) {   // the run of one colour around ball i (touchi
   ch.splice(a, n);
   const mult = Math.max(1, D.combo + 1); D.score += n * 10 * mult;
   if (mult >= 2) mgSay(['', '', 'دبل 🔥', 'ثلاثية 💥', 'ما ينلحك 🦁'][Math.min(4, mult)], 900);
+  if (chain && mult >= 2 && !D.ammo.includes(-3)) { D.ammo[1] = -3; setTimeout(() => mgSay('⚡ حصلت كرة الكهرباء! تفجّر 5 كرات', 1400), 700); }
   try { SFX.play(mult > 1 ? 'chk' : 'tile', .55); } catch (e) {}
   dbHud(S);
 }
@@ -16058,11 +16082,11 @@ function dbDraw(S) {
   x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
   if (D.boss && D.img['boss' + D.boss].complete) { x.save(); x.beginPath(); x.arc(e.x, e.y, 48, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - 48, e.y - 48, 96, 96); x.restore(); }
   // the balls
-  const ball = (c, px, py, r = DB_R) => { const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
+  const ball = (c, px, py, r = DB_R) => { if (c === -3) { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.7, '#cfe8ff'); gr.addColorStop(1, '#6aa8ff'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.font = `${r * 1.2}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⚡', px, py + 2); x.textBaseline = 'alphabetic'; return; } const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
   for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); ball(b.c, p.x, p.y); }
   for (const s of D.shots) ball(s.c, s.x, s.y);
   for (const f of D.fx) { const a = Math.max(0, f.t / 350); x.globalAlpha = Math.min(1, a);
-    if (f.boom || f.date) { x.font = '90px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : '🌴', f.x, f.y + 30); }
+    if (f.boom || f.date || f.zap) { x.font = '90px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : f.zap ? '⚡' : '🌴', f.x, f.y + 30); }
     else ball(f.c, f.x, f.y, DB_R * (1 + (1 - a) * .6)); x.globalAlpha = 1; }
   // the lion and his balls
   const L = D.img.lion;
@@ -16091,7 +16115,7 @@ MG.zalabia = {name: 'زلابية', solo: true, players: () => 1, fixed: () => 1
     'كل مرحلة إلها هدف (نقاط، أو تجمع نوع معين، أو تنظف الدبس 🍯) بعدد حركات. الحركات الباقية تصير نقاط.', 'الخسارة تاخذ روح ❤️ (5 أرواح، ترجع وحدة كل 20 دقيقة). كل 10 مراحل زعيم من الشلة.', 'النجوم تعطي كشتات، وأول مرة تغلب الزعيم تاخذ 50 كشتة زيادة.']};
 MG.da3bala = {name: 'دعبلة', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
   rules: ['الكرات تمشي بالسكة لحد الحفرة. اسحب إصبعك لتوجّه أسد بابل وشيل إصبعك حتى يرمي.', 'إذا صارت 3 أو أكثر من نفس اللون جنب بعض تنفجر. إذا انفجرت وصار نفس اللون على الطرفين، ترجع السلسلة وتنفجر مرة ثانية (دبل).',
-    'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا شوية، و💣 القنبلة تفجّر اللي حواليها.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'النجوم حسب النقاط، والدبل والثلاثية تضاعف النقاط.']};
+    'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا، و💣 القنبلة تفجّر اللي حواليها، و⚡ كرة الكهرباء (تاخذها من تفجّر مجموعتين ورا بعض) تفجّر 5 كرات لاصكة.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'النجوم حسب النقاط، والدبل والثلاثية تضاعف النقاط.']};
 
 // ---------- 8.1 محيبس ----------
 // two teams (1 v 1 up to 10 v 10). The team with the ring hides it in one closed fist; the other team's «بات» opens the fists one by one:
