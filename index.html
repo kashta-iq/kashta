@@ -2058,6 +2058,43 @@ body:not(.watching) .qb-shield,body:not(.watching) .qb-watchbar{display:none!imp
 .ldpick button{width:38px;height:38px;border-radius:50%;border:2px solid #0d4d24;background:#2fbf63;color:#fff;font:900 20px/1 Tahoma,sans-serif;cursor:pointer}
 .lddw .lddq .mgdf{width:22px;height:22px;padding:3px;border-radius:5px}.lddw .lddq .mgdf i{width:4px;height:4px}
 
+/* 8.8 زلابية ودعبلة */
+.arctop{position:relative;z-index:3}
+.arclife,.arccoin{font-weight:800;font-size:13px;background:rgba(0,0,0,.45);border:1px solid #e8be6466;border-radius:20px;padding:3px 9px;margin-inline-start:4px;white-space:nowrap}
+.arcmap{flex:1;overflow:auto;padding:8px 10px 30px;display:flex;flex-direction:column;gap:8px}
+.arcacts{display:flex;gap:8px}.arcacts .btn{flex:1}
+.arcsum{text-align:center;font-weight:800;background:rgba(0,0,0,.45);border-radius:12px;padding:6px}
+.arcgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.arclv{aspect-ratio:1;border-radius:50%;border:3px solid #e8be64;background:radial-gradient(circle at 35% 30%,#7a1d2e,#3a0812);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 3px 8px #0009;padding:0}
+.arclv b{font-size:19px;line-height:1;text-shadow:0 2px 3px #000;position:relative;z-index:1}.arclv small{font-size:10px;color:#ffe08a;position:relative;z-index:1;letter-spacing:-1px}
+.arclv.lock{filter:grayscale(.8) brightness(.6)}.arclv.cur{animation:arcPulse 1.2s infinite;border-color:#fff3b0}
+.arclv.boss{border-color:#ff9d2e;border-width:4px}.arclv.boss img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.55}
+@keyframes arcPulse{50%{box-shadow:0 0 0 6px #ffe08a66,0 3px 8px #0009}}
+.arcbossin{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}.arcbossin img{width:110px;height:110px;border-radius:50%;border:4px solid #ff9d2e;object-fit:cover}.arcbossin b{font-size:18px}
+.arcstars{display:flex;justify-content:center;gap:8px;font-size:44px;color:#555}.arcstars .on{color:#ffd23a;text-shadow:0 0 12px #ffb300}
+.arcjoin{display:flex;gap:8px;margin:10px 0}.arcjoin input{flex:1;border-radius:10px;padding:8px}
+.arcrk{width:30px;text-align:center;font-size:18px}.frlist .fr.me{background:rgba(232,190,100,.18);border-radius:10px}
+.arcduel{display:flex;justify-content:center;gap:14px;font-weight:800;background:rgba(0,0,0,.55);padding:5px;font-size:14px}
+.zlhud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:rgba(0,0,0,.5);margin:6px 10px;border-radius:14px;border:1px solid #e8be6466}
+.zlboss{width:46px;height:46px;border-radius:50%;border:3px solid #ff9d2e;object-fit:cover}
+.zlgoal{display:flex;align-items:center;gap:6px;font-size:18px}.zlgoal img{width:34px;height:34px}.zlsc{opacity:.7;font-size:13px}
+.zlmv{font-weight:900;font-size:18px;color:#ffe08a}
+.zlwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:6px}
+.zlboard{position:relative;width:min(96vw,62vh,520px);aspect-ratio:1;background:rgba(30,10,4,.72);border:3px solid #e8be64;border-radius:14px;box-shadow:0 8px 24px #000a;touch-action:none;overflow:hidden}
+.zlcell{position:absolute;width:12.5%;height:12.5%;border:1px solid rgba(232,190,100,.12)}.zlcell.jel{background:radial-gradient(circle,#c8741fcc,#8a4a0c99);border-radius:6px}
+.zlp{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .19s ease-in;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zlp img{width:86%;height:86%;filter:drop-shadow(0 2px 2px #0008)}
+.zlp.sel img{transform:scale(1.15);filter:drop-shadow(0 0 6px #fff)}
+.zlp.pop{transition:transform .19s,opacity .19s;opacity:0}.zlp.pop img{transform:scale(1.5)}
+.zlp.sp-h::after,.zlp.sp-v::after{content:'';position:absolute;inset:18%;border-radius:8px;background:repeating-linear-gradient(var(--a),#fff 0 3px,transparent 3px 8px);opacity:.75;mix-blend-mode:screen}
+.zlp.sp-h::after{--a:0deg}.zlp.sp-v::after{--a:90deg}
+.zlp.sp-b img{filter:drop-shadow(0 0 6px #ffcf3a) drop-shadow(0 0 3px #fff)}.zlp.sp-b::after{content:'💥';position:absolute;font-size:12px;bottom:4%;right:6%}
+.zlp.sp-c img{filter:hue-rotate(0deg) drop-shadow(0 0 8px #f0f);animation:zlRain 1.5s linear infinite}
+@keyframes zlRain{to{filter:hue-rotate(360deg) drop-shadow(0 0 8px #0ff)}}
+.dbhud{text-align:center;font-size:20px;font-weight:900;background:rgba(0,0,0,.5);margin:4px 10px 0;border-radius:12px;padding:3px}.dbhud small{font-size:13px;font-weight:700;opacity:.85}
+.dbwrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+.dbcv{touch-action:none;display:block}
+.mg-zalabia,.mg-da3bala{display:flex;flex-direction:column}
 /* ===================== TAWLA board ===================== */
 .tw{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:stretch;
   background:radial-gradient(60% 45% at 50% 45%,rgba(224,32,26,.18),transparent 70%),var(--room-pat, repeating-conic-gradient(from 45deg at 50% 50%,rgba(243,207,122,.045) 0 25%,transparent 0 50%) 0 0/34px 34px),linear-gradient(160deg,var(--room-2),var(--room) 55%,#120410);
@@ -10038,6 +10075,8 @@ const GAMES = [
   {k: 'ludo', name: 'لودو', tag: 'طلّع قطعك بالستة ووصّلها للنص، واكتل قطع خصمك. بيها زوجي.', modes: ['tutorial', 'normal', 'team', 'quick'], ready: true, mg: true, ic: '🎲'},
   {k: 'snakes', name: 'حية ودرج', tag: 'الدرج يصعدك والحية تنزلك، ولازم توصل 100 بالضبط.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🪜'},
   {k: 'w21', name: 'ورق 21', tag: 'اجمع 21 أو أقرب لها بدون ما تعبرها، أول واحد ياخذ 5 جولات يفوز.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🂡'},
+  {k: 'zalabia', name: 'زلابية', tag: 'طابق 3 حلويات عراقية: 60 مرحلة، زعماء من الشلة، وتحدي مباشر ويا أصدقائك.', modes: ['normal'], ready: true, mg: true, ic: '🍯', arcade: true},
+  {k: 'da3bala', name: 'دعبلة', tag: 'أسد بابل يرمي الكرات قبل ما توصل للحفرة: 60 مرحلة بأماكن عراقية، وتحدي مباشر.', modes: ['normal'], ready: true, mg: true, ic: '🦁', arcade: true},
   {k: 'solitaire', name: 'سوليتير', tag: 'رتّب الورق من الآص للشايب قبل ما يخلص الوقت، لعبة فردية.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🃏'},
   {k: 'mheibes', name: 'محيبس', tag: 'فريق ضد فريق (من 1 لـ10): اعرف بيا إيد مخبّى المحبس، ولحد 21.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '💍'},
   {k: 'billiard', name: 'بليارد', tag: 'كرة الثمانية: دخّل كراتك والسودة آخر وحدة. لاعبين، جولة وحدة.', modes: ['tutorial', 'normal', 'quick'], ready: true, mg: true, ic: '🎱'},
@@ -10051,7 +10090,7 @@ const FAM = {
 };
 // every game a player can pick on its own (each variant is a game): for challenges, leagues and club challenges
 const PLAYV = (() => { const out = []; for (const g of GAMES) { const f = FAM[g.k]; if (f) { for (const x of f.vars) if (!x.soon) out.push({...g, v: x.v, name: x.name, ic: x.ic, id: g.k + '.' + x.v}); } else out.push({...g, v: null, id: g.k}); } return out; })();
-const PLAYV_VS = PLAYV.filter(g => g.k !== 'solitaire' && g.k !== 'mafia' && g.k !== 'crossword');   // مافيا: a big table game (not a duel) — not in tournaments and online challenges   // 8.1 the games played against other players (سوليتير is one player against the clock: not in tournaments, leagues and online challenges)
+const PLAYV_VS = PLAYV.filter(g => g.k !== 'solitaire' && g.k !== 'mafia' && !g.arcade);   // مافيا: a big table game (not a duel) — not in tournaments and online challenges   // 8.1 the games played against other players (سوليتير is one player against the clock: not in tournaments, leagues and online challenges)
 const pvFind = id => PLAYV.find(x => x.id === id) || PLAYV.find(x => x.k === id) || PLAYV[0];
 const pvIcon = g => g && g.ic && !g.mg ? uiImg(g.ic) : gameIcon(g.k);   // 8.2 the new games' icon is their picture (their ic is only a sign)
 const uiImg = k => (typeof IMGSRC === 'function' && IMGSRC('ui/' + k)) || 'cards/ui/' + k + '.png';
@@ -10067,6 +10106,7 @@ function mmSpr(k) { const [x, y, w, hh] = MM_R[k];
 const MM_LBL = {tutorial: 'جولة تعليمية', normal: 'لعبة عادية', team: 'زوجي', quick: 'جولة سريعة'};
 // one window (6.9): how to play (big) + number of players (small) + the game's own choice + the mic + create room / play online
 function modesSheet(g, v) {
+  if (g && g.arcade) { mgLaunch(g.k, {mode: 'normal'}); return; }
   return modal((s, close) => {
     s.classList.add('msheet2', 'mmerge');
     PLAY_VAR = v || null;
@@ -10104,7 +10144,7 @@ function modesSheet(g, v) {
         h('div', {class: 'pnb'},
           h('button', {type: 'button', 'aria-label': 'أنشئ غرفة', onclick: () => go(false)}, h('img', {src: uiImg('bred'), alt: 'أنشئ غرفة'})),
           h('button', {type: 'button', 'aria-label': 'العب أونلاين', onclick: () => go(true)}, h('img', {src: uiImg('bblue'), alt: 'العب أونلاين'}))),
-        typeof netCreate === 'function' && g.k !== 'solitaire' && g.k !== 'crossword' ? h('button', {type: 'button', class: 'netbtn', onclick: () => { const c = fixed() || count; if (g.k !== 'tawla' && m !== 'team' && !fixed() && count >= 2 && !(typeof MG !== 'undefined' && MG[g.k] && MG[g.k].sizes)) PROFILE.set.count = count; saveProfile(); close(); netCreate(g, m, {count: c, v: PLAY_VAR || null, azt: azr ? azr.val() : 0}); }}, '👥 العب ويه ربعك (غرفة بكود)') : '')));
+        typeof netCreate === 'function' && g.k !== 'solitaire' && !g.arcade ? h('button', {type: 'button', class: 'netbtn', onclick: () => { const c = fixed() || count; if (g.k !== 'tawla' && m !== 'team' && !fixed() && count >= 2 && !(typeof MG !== 'undefined' && MG[g.k] && MG[g.k].sizes)) PROFILE.set.count = count; saveProfile(); close(); netCreate(g, m, {count: c, v: PLAY_VAR || null, azt: azr ? azr.val() : 0}); }}, '👥 العب ويه ربعك (غرفة بكود)') : '')));
   });
 }
 const MODE_INFO = {tutorial: ['🎓', 'جولة تعليمية'], normal: ['🃏', 'لعبة عادية'], team: ['🤝', 'زوجي ٢ ضد ٢'], quick: ['⚡', 'لعبة سريعة']};
@@ -12419,7 +12459,7 @@ function clubChCompose(opts) {
       body.innerHTML = '';
       const gv = pvFind(g);
       if (gv.k === 'tawla') { team = false; cnt = 2; } if (team) cnt = 4;
-      const fams = h('div', {class: 'ccfam'}, GAMES.filter(x => x.k !== 'solitaire' && x.k !== 'mafia' && x.k !== 'crossword').map(x => h('button', {type: 'button', class: x.k === fam ? 'on' : '', onclick: () => { fam = x.k; g = PLAYV.find(y => y.k === x.k).id; draw(); }},
+      const fams = h('div', {class: 'ccfam'}, GAMES.filter(x => x.k !== 'solitaire' && x.k !== 'mafia' && !x.arcade).map(x => h('button', {type: 'button', class: x.k === fam ? 'on' : '', onclick: () => { fam = x.k; g = PLAYV.find(y => y.k === x.k).id; draw(); }},
         h('img', {src: gameIcon(x.k), alt: ''}), h('b', {}, FAM[x.k] ? FAM[x.k].label || x.name : x.name))));
       const vars = PLAYV.filter(x => x.k === fam);
       const vs = vars.length > 1 ? h('div', {class: 'ccvar'}, vars.map(x => h('button', {type: 'button', class: x.id === g ? 'on' : '', onclick: () => { g = x.id; draw(); }}, x.ic ? h('img', {src: pvIcon(x), alt: ''}) : '', h('b', {}, x.name)))) : '';
@@ -14043,7 +14083,7 @@ function mgStk(S, a, i) {   // over a seat of the new games (mine above my pictu
 window.__mgStk = i => mgStk(MGS, MGS.me, i);
 
 // ---------- 8.6.4 invite a friend to my room (no code): it pops up on his phone ----------
-function rsInviteSheet(code, g, club) {
+function rsInviteSheet(code, g, club, pay) {
   rsStart();
   const gname = club ? `نادي ${club}` : (GAMES.find(x => x.k === g) || {name: g}).name;
   modal((s, close) => {
@@ -14056,7 +14096,7 @@ function rsInviteSheet(code, g, club) {
           h('div', {}, h('b', {}, x.n), h('small', {}, rsOnline(u) ? '🟢 متصل' : '⚪ مو متصل (توصله من يفتح اللعبة)')),
           h('button', {type: 'button', class: 'btn ' + (sent[u] ? '' : 'primary'), disabled: !!sent[u], onclick: async () => {
             sent[u] = 1; draw();
-            try { await FBX.push(fbr(`${HUB}/inv/${u}`), club ? {from: FB.uid, n: PROFILE.name || 'لاعب', av: rcSmallAv(), club: code, cname: club, at: Date.now()} : {from: FB.uid, n: PROFILE.name || 'لاعب', av: rcSmallAv(), code, g, gname, at: Date.now()}); toast(`انرسلت الدعوة لـ${x.n} ✅`); } catch (e) { sent[u] = 0; draw(); toast('ما وصلت، جرّب مرة ثانية'); }
+            try { await FBX.push(fbr(`${HUB}/inv/${u}`), pay ? Object.assign({from: FB.uid, n: PROFILE.name || 'لاعب', av: rcSmallAv(), gname, at: Date.now()}, pay) : club ? {from: FB.uid, n: PROFILE.name || 'لاعب', av: rcSmallAv(), club: code, cname: club, at: Date.now()} : {from: FB.uid, n: PROFILE.name || 'لاعب', av: rcSmallAv(), code, g, gname, at: Date.now()}); toast(`انرسلت الدعوة لـ${x.n} ✅`); } catch (e) { sent[u] = 0; draw(); toast('ما وصلت، جرّب مرة ثانية'); }
           }}, sent[u] ? '✓ انرسلت' : 'ادعو'))) : h('p', {class: 'hint'}, 'ماكو أصدقاء بعد. اضغط على صورة أي لاعب حقيقي وأضفه، أو دز الكود بالواتساب.')),
         h('button', {type: 'button', class: 'btn', onclick: () => { RS.redraw = null; close(); }}, 'رجوع'));
     };
@@ -14072,6 +14112,14 @@ async function rsInvited(key, x) {
     notify(`🏆 ${x.n} فتح ${x.gname} بالنادي: سجّل من النادي ⚙️ ← 🏆`, '🏆', 'clubs');
     if (!inGame()) modal((s, close) => s.append(h('div', {class: 'rprof'}, h('b', {}, `🏆 ${x.gname}`), h('small', {}, `${x.n} فتح دوري بالنادي، التسجيل مفتوح`)),
       h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); rcLeague(); }}, '🏆 شوف الدوري'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'بعدين'))));
+    return;
+  }
+  if (x && x.arc) {   // 8.8 a friend dares me in زلابية / دعبلة
+    FBX.remove(ref); if (Date.now() - (x.at || 0) > 1800e3) return;
+    if (inGame()) { RS.pend = [key, Object.assign({}, x, {at: Date.now()})]; return; }
+    try { SFX.play('chk', .6); } catch (e) {}
+    modal((s, close) => s.append(h('div', {class: 'rprof'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''}), h('b', {}, x.n), h('small', {}, `يتحداك بـ${ARC_NAME[x.arc.g] || ''} ⚔️`)),
+      h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); mgLaunch(x.arc.g, {mode: 'normal', duel: x.arc.code}); }}, 'اقبل التحدي ⚔️'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'لا شكراً'))));
     return;
   }
   if (x && x.club) {   // 8.7.8 a friend invites me to his club
@@ -14244,7 +14292,7 @@ window.__rcSet = t => rcSettings(t);
 // rooms/<club>/lg = {id, g, per, tables, fee, prizes, voice, az, by, at, end, st: join|play|done|cancel, reg/<uid>, teams: [[uid | 'bot:name']], res/<match>: 'a'|'b', rooms/<match>: code}
 const RLG = {};
 const rlgL = () => RC.data && RC.data.lg && RC.data.lg.id ? RC.data.lg : null;
-const rlgGames = () => PLAYV_VS.filter(g => g.k !== 'mafia' && g.k !== 'solitaire' && g.k !== 'crossword');
+const rlgGames = () => PLAYV_VS.filter(g => g.k !== 'mafia' && g.k !== 'solitaire' && !g.arcade);
 function rlgTeamsOf(L) {   // before the start: the registered players in order (pairs for زوجي), the empty places «بانتظار…»
   if (L.teams) return L.teams;
   const R = Object.entries(L.reg || {}).sort((a, b) => a[1].at - b[1].at).map(x => x[0]), t = [];
@@ -15397,6 +15445,615 @@ function solRender(S) {
 // for the self-test: one move of a simple player (the hint's move, or the stock)
 window.__solStep = S => { S.hint = null; solHint(S); const h = S.hint; if (!h || h === 'stock') { solStock(S); return 'stock'; } const [f, i] = h.split(':'); solTap(S, f === 'w' ? 'w' : +f, +i); return h; };
 window.__solHintOnly = S => solHint(S);
+
+// ---------- 8.8 زلابية (طابق ثلاثة) و دعبلة (كرات بابل): ألعاب مراحل ----------
+// 60 مرحلة لكل لعبة، 5 أرواح، نجوم وكشتات، زعيم من الشلة كل 10 مراحل، جدول الشلة، وتحدي مباشر ويا صديق
+const ARC_IMG = k => ngI('ar_' + k) || `cards/ar/${k}.webp`;
+const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاهر', 'حسين الحمراني', 'حكم البهادلي', 'علي الهلالي'];
+const ARC_N = 60, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
+const ARC_NAME = {zalabia: 'زلابية', da3bala: 'دعبلة'};
+const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;   // 1..6 on levels 10, 20 … 60
+function arcP(g) { PROFILE.arc = PROFILE.arc || {}; const a = PROFILE.arc[g] = PROFILE.arc[g] || {}; a.lv = a.lv || 1; a.st = a.st || {}; a.best = a.best || {}; return a; }
+const arcStars = g => Object.values(arcP(g).st).reduce((x, y) => x + y, 0);
+function lives() {
+  const L = PROFILE.lives = PROFILE.lives || {n: LIFE_MAX, at: Date.now()};
+  if (L.n >= LIFE_MAX) { L.at = Date.now(); return L; }
+  const k = Math.floor((Date.now() - L.at) / LIFE_MS);
+  if (k > 0) { L.n = Math.min(LIFE_MAX, L.n + k); L.at += k * LIFE_MS; if (L.n >= LIFE_MAX) L.at = Date.now(); }
+  return L;
+}
+function lifeLeft() { const L = lives(); if (L.n >= LIFE_MAX) return 'كاملة'; const ms = Math.max(0, LIFE_MS - (Date.now() - L.at)); return `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`; }
+function loseLife() { const L = lives(); if (L.n >= LIFE_MAX) L.at = Date.now(); L.n = Math.max(0, L.n - 1); saveProfile(); }
+function arcRefill(after) {
+  modal((s, close) => {
+    s.append(h('h3', {style: 'text-align:center'}, '❤️ خلصت الأرواح'), h('p', {style: 'text-align:center'}, `ترجع روح كل 20 دقيقة (الجاية بعد ${lifeLeft()})`),
+      h('div', {class: 'btnrow', style: 'justify-content:center'},
+        h('button', {type: 'button', class: 'btn gold', onclick: () => { if (PROFILE.coins < LIFE_COST) return toast('ما عندك كشتات كافية'); PROFILE.coins -= LIFE_COST; const L = lives(); L.n = LIFE_MAX; L.at = Date.now(); saveProfile(); try { SFX.play('bank', .6); } catch (e) {} close(); toast('❤️ رجعت كل الأرواح'); after && after(); }}, `املاها بـ${LIFE_COST} كشتة`),
+        h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'أنتظر')));
+  });
+}
+// a seeded random (the duel: the same pieces on both phones)
+function arcRng(seed) { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const arcWait = ms => new Promise(r => setTimeout(r, window.__arcFast ? 0 : ms));
+
+// ---------- the map ----------
+function arcStart(S) {
+  S.g = S.k; S.A = arcP(S.k); arcMap(S);
+  if (S.o.duel) setTimeout(() => arcDuelJoin(S, S.o.duel), 200);
+}
+function arcTopBar(S, title, back) {
+  const L = lives();
+  return h('div', {class: 'mgtop arctop'},
+    h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: back}, '✕'),
+    h('b', {class: 'mgtt'}, title),
+    h('div', {class: 'mgex'}, h('span', {class: 'arclife', onclick: () => L.n < LIFE_MAX ? arcRefill(() => arcMap(S)) : toast('الأرواح كاملة ❤️')}, `❤️ ${L.n}`),
+      h('span', {class: 'arccoin'}, `🪙 ${(PROFILE.coins || 0).toLocaleString('en')}`)));
+}
+function arcMap(S) {
+  if (!mgAlive(S)) return; S.view = 'map'; clearInterval(S.liv);
+  const A = S.A, g = S.g;
+  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG(g === 'zalabia' ? 'bg_shop' : 'bg_babylon')}")`; mgEl.style.backgroundSize = 'cover';
+  const grid = h('div', {class: 'arcgrid'});
+  for (let lv = 1; lv <= ARC_N; lv++) {
+    const st = A.st[lv] || 0, open = lv <= A.lv, b = arcBoss(lv);
+    grid.append(h('button', {type: 'button', class: 'arclv' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
+      b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, open ? String(lv) : '🔒'), h('small', {}, open && st ? '★'.repeat(st) + '☆'.repeat(3 - st) : '')));
+  }
+  const lifeEl = h('small', {class: 'arclifet'});
+  mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()),
+    h('div', {class: 'arcmap'},
+      h('div', {class: 'arcacts'},
+        h('button', {type: 'button', class: 'btn gold', onclick: () => arcBoard(S)}, '🏆 جدول الشلة'),
+        h('button', {type: 'button', class: 'btn primary', onclick: () => arcDuelMenu(S)}, '⚔️ تحدي مباشر')),
+      h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${ARC_N * 3}`, lifeEl),
+      grid));
+  const tick = () => { lifeEl.textContent = lives().n < LIFE_MAX ? ` · روح جديدة بعد ${lifeLeft()}` : ''; };
+  tick(); S.liv = setInterval(() => { if (!mgAlive(S) || S.view !== 'map') return clearInterval(S.liv); tick(); }, 1000);
+  const cur = grid.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 50);
+}
+function arcIntro(S, lv) {
+  if (lives().n <= 0) return arcRefill(() => arcIntro(S, lv));
+  const L = S.g === 'zalabia' ? zlLevel(lv) : dbLevel(lv), b = arcBoss(lv);
+  modal((s, close) => {
+    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, ARC_BOSS[b - 1]), h('small', {}, 'زعيم المرحلة: اغلبه إذا تكدر 😏')) : '',
+      h('h3', {style: 'text-align:center'}, `المرحلة ${lv}`), h('p', {style: 'text-align:center;font-size:17px'}, L.goalText),
+      h('p', {class: 'hint', style: 'text-align:center'}, '⭐ النجوم حسب النقاط · الخسارة تاخذ روح ❤️'),
+      h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); arcPlay(S, lv); }}, '▶ العب'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع')));
+  });
+}
+function arcPlay(S, lv, duel) {
+  S.view = 'play'; S.lv = lv; S.duel = duel || null; S.pid = (S.pid || 0) + 1;
+  (S.g === 'zalabia' ? zlStart : dbStart)(S, duel ? duel.L : (S.g === 'zalabia' ? zlLevel(lv) : dbLevel(lv)));
+}
+function arcQuit(S) {
+  if (S.over2) return arcMap(S);
+  modal((s, close) => {
+    s.append(h('h3', {style: 'text-align:center'}, 'تطلع من المرحلة؟'), h('p', {class: 'hint', style: 'text-align:center'}, S.duel ? 'إذا طلعت تخسر التحدي.' : 'إذا طلعت هسه تروح عليك روح ❤️'),
+      h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn primary', onclick: () => close()}, 'أكمل'),
+        h('button', {type: 'button', class: 'btn', onclick: () => { close(); S.pid++; S.over2 = true; if (S.duel) arcDuelEnd(S, true); else { loseLife(); arcMap(S); } }}, 'اطلع')));
+  });
+}
+// a level ended (not a duel)
+function arcDone(S, won, score, L) {
+  if (S.over2) return; S.over2 = true;
+  if (S.duel) return arcDuelEnd(S, false, score);
+  const A = S.A, lv = S.lv, st = won ? (score >= L.s3 ? 3 : score >= L.s2 ? 2 : 1) : 0, old = A.st[lv] || 0;
+  let coins = 0;
+  if (won) {
+    if (st > old) coins += (st - old) * 10;
+    if (!old && arcBoss(lv)) coins += 50;
+    A.st[lv] = Math.max(old, st); A.best[lv] = Math.max(A.best[lv] || 0, score);
+    if (lv === A.lv && lv < ARC_N) A.lv = lv + 1;
+    if (coins) PROFILE.coins += coins;
+    saveProfile(); arcBoardPush(S.g);
+  } else loseLife();
+  try { SFX.play(won ? 'win' : 'lose', .7); } catch (e) {}
+  const b = arcBoss(lv);
+  modal((s, close) => {
+    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, won ? `غلبت ${ARC_BOSS[b - 1]} 💪` : `${ARC_BOSS[b - 1]} غلبك 😂`)) : '',
+      h('h3', {style: 'font-size:28px;text-align:center'}, won ? 'فزت 🏆' : 'خسرت 💔'),
+      won ? h('div', {class: 'arcstars'}, ...[1, 2, 3].map(i => h('i', {class: i <= st ? 'on' : ''}, '★'))) : h('p', {style: 'text-align:center'}, L.failText || 'خلصت الحركات'),
+      h('p', {style: 'text-align:center'}, `النقاط: ${score.toLocaleString('en')}`),
+      coins ? h('p', {style: 'text-align:center;color:#ffe08a;font-weight:800'}, `+${coins} كشتة 🪙`) : '',
+      h('div', {class: 'btnrow', style: 'justify-content:center'},
+        won && lv < ARC_N ? h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); arcIntro(S, lv + 1); }}, 'المرحلة الجاية ▶') : '',
+        h('button', {type: 'button', class: 'btn primary', onclick: () => { close(); arcIntro(S, lv); }}, 'عيدها ↻'),
+        h('button', {type: 'button', class: 'btn', onclick: () => { close(); arcMap(S); }}, 'الخريطة')));
+  }, {dismiss: false});
+}
+// ---------- the friends' table ----------
+async function arcBoardPush(g) {
+  try { await netInit(); const A = arcP(g); await FBX.set(fbr(`rooms/0000/arc/${g}/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), st: arcStars(g), lv: A.lv, at: Date.now()}); } catch (e) {}
+}
+async function arcBoard(S) {
+  const g = S.g; arcBoardPush(g);
+  modal(async (s, close) => {
+    const body = h('div', {class: 'frlist'}, h('p', {class: 'hint'}, '⏳ جاي يجيب الجدول…'));
+    s.append(h('h3', {style: 'text-align:center'}, `🏆 جدول ${ARC_NAME[g]}`), body, h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
+    try {
+      await netInit(); const d = (await FBX.get(fbr(`rooms/0000/arc/${g}`))).val() || {};
+      const R = Object.entries(d).map(([u, x]) => Object.assign({u}, x)).sort((a, b) => (b.st - a.st) || (b.lv - a.lv)).slice(0, 50);
+      body.innerHTML = '';
+      if (!R.length) body.append(h('p', {class: 'hint'}, 'بعد محد لعب. كون انت الأول!'));
+      R.forEach((x, i) => body.append(h('div', {class: 'fr' + (x.u === FB.uid ? ' me' : '')}, h('b', {class: 'arcrk'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1)), h('span', {class: 'fp'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''})),
+        h('div', {}, h('b', {}, x.n || 'لاعب'), h('small', {}, `⭐ ${x.st || 0} · وصل المرحلة ${x.lv || 1}`)))));
+    } catch (e) { body.innerHTML = ''; body.append(h('p', {class: 'hint'}, 'ما كدرت أجيب الجدول (النت؟)')); }
+  });
+}
+
+// ---------- the live duel: the same level on both phones, 2 minutes, the higher score wins ----------
+const ARC_DUEL_MS = 120000;
+function arcDuelMenu(S) {
+  modal((s, close) => {
+    const inp = h('input', {type: 'tel', maxlength: 5, placeholder: 'كود التحدي', style: 'text-align:center;font-size:20px;letter-spacing:4px'});
+    s.append(h('h3', {style: 'text-align:center'}, '⚔️ تحدي مباشر'), h('p', {class: 'hint', style: 'text-align:center'}, 'نفس المرحلة على التلفونين، دقيقتين، اللي يجمع نقاط أكثر يفوز ويا 100 كشتة. التحدي ما ياخذ أرواح.'),
+      h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => { close(); arcDuelCreate(S); }}, '➕ سوّي تحدي وادعو صديق'),
+      h('div', {class: 'arcjoin'}, inp, h('button', {type: 'button', class: 'btn primary', onclick: () => { const c = inp.value.trim(); if (!/^\d{5}$/.test(c)) return toast('الكود 5 أرقام'); close(); arcDuelJoin(S, c); }}, 'ادخل')),
+      h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
+  });
+}
+async function arcDuelCreate(S) {
+  try { await netInit(); } catch (e) { return toast('ماكو نت'); }
+  const code = String(10000 + Math.floor(Math.random() * 90000)), seed = Math.floor(Math.random() * 2e9);
+  await FBX.set(fbr(`rooms/0000/arcd/${code}`), {g: S.g, seed, host: FB.uid, at: Date.now(), p: {[FB.uid]: {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), sc: 0}}});
+  arcDuelLobby(S, code, true);
+}
+async function arcDuelJoin(S, code) {
+  try { await netInit(); } catch (e) { return toast('ماكو نت'); }
+  const d = (await FBX.get(fbr(`rooms/0000/arcd/${code}`))).val();
+  if (!d || Date.now() - d.at > 3600e3) return toast('التحدي مو موجود أو خلص');
+  if (d.g !== S.g) return toast(`هذا تحدي ${ARC_NAME[d.g] || ''}`);
+  if (d.go && !(d.p || {})[FB.uid]) return toast('التحدي بدا بدونك');
+  await FBX.update(fbr(`rooms/0000/arcd/${code}/p/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), sc: 0});
+  arcDuelLobby(S, code, d.host === FB.uid);
+}
+function arcDuelLobby(S, code, host) {
+  const ref = fbr(`rooms/0000/arcd/${code}`);
+  let off = null, started = false;
+  modal((s, close) => {
+    const list = h('div', {class: 'frlist'}), btn = h('button', {type: 'button', class: 'btn gold', style: 'width:100%', disabled: true, onclick: () => FBX.update(ref, {go: Date.now() + 3500})}, '▶ ابدي التحدي');
+    s.append(h('h3', {style: 'text-align:center'}, `⚔️ تحدي ${ARC_NAME[S.g]}`), h('p', {style: 'text-align:center;font-size:26px;letter-spacing:6px;font-weight:900'}, code),
+      host ? h('button', {type: 'button', class: 'btn primary', style: 'width:100%', onclick: () => rsInviteSheet(code, S.g, null, {arc: {g: S.g, code}})}, '📨 ادعو صديق من أصدقائك') : '',
+      list, host ? btn : h('p', {class: 'hint', style: 'text-align:center'}, 'استنى صاحب التحدي يبدي…'),
+      h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => { off && off(); close(); if (host) FBX.remove(ref); else FBX.remove(fbr(`rooms/0000/arcd/${code}/p/${FB.uid}`)); }}, 'إلغاء'));
+    off = FBX.onValue(ref, snap => {
+      const d = snap.val(); if (!d) { off && off(); if (!started) { close(); toast('انلغى التحدي'); } return; }
+      const P = Object.entries(d.p || {});
+      list.innerHTML = ''; P.forEach(([u, x]) => list.append(h('div', {class: 'fr'}, h('span', {class: 'fp'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''})), h('div', {}, h('b', {}, x.n), h('small', {}, u === d.host ? '👑 صاحب التحدي' : '✅ جاهز')))));
+      btn.disabled = P.length < 2;
+      if (d.go && !started) { started = true; off && off(); close(); arcDuelRun(S, code, d); }
+    });
+  }, {dismiss: false});
+}
+function arcDuelRun(S, code, d) {
+  const lv = 5 + (d.seed % 20), L = S.g === 'zalabia' ? zlLevel(lv, true) : dbLevel(lv, true);
+  L.seed = d.seed; L.timed = ARC_DUEL_MS; L.goalText = 'جمّع أكثر نقاط بدقيقتين';
+  const D = {code, ref: fbr(`rooms/0000/arcd/${code}`), L, t0: d.go, opp: {}, last: 0};
+  D.off = FBX.onValue(fbr(`rooms/0000/arcd/${code}/p`), snap => { D.opp = snap.val() || {}; arcDuelShow(S); });
+  const wait = Math.max(0, d.go - Date.now());
+  mgSay(`⚔️ يبدي التحدي بعد ${Math.ceil(wait / 1000)}`, Math.max(800, wait));
+  setTimeout(() => { if (mgAlive(S)) { D.t0 = Date.now(); arcPlay(S, lv, D); } }, wait);
+}
+function arcDuelScore(S, sc) {   // my score goes up (at most twice a second)
+  const D = S.duel; if (!D) return; D.my = sc;
+  if (Date.now() - D.last > 500) { D.last = Date.now(); FBX.update(fbr(`rooms/0000/arcd/${D.code}/p/${FB.uid}`), {sc}).catch(() => {}); }
+  arcDuelShow(S);
+}
+function arcDuelShow(S) {
+  const D = S.duel, el = mgEl.querySelector('.arcduel'); if (!D || !el) return;
+  const R = Object.entries(D.opp).filter(([u]) => u !== FB.uid);
+  el.innerHTML = ''; el.append(h('span', {}, `انت: ${(D.my || 0).toLocaleString('en')}`), ...R.map(([u, x]) => h('span', {}, `${x.n}: ${(x.sc || 0).toLocaleString('en')}${x.fin ? ' ✔' : ''}`)));
+}
+async function arcDuelEnd(S, quit, score) {
+  const D = S.duel; if (!D || D.ended) return; D.ended = true;
+  const sc = quit ? 0 : (score || 0);
+  try { await FBX.update(fbr(`rooms/0000/arcd/${D.code}/p/${FB.uid}`), {sc, fin: true}); } catch (e) {}
+  if (quit) { D.off && D.off(); S.duel = null; return arcMap(S); }
+  modal((s, close) => {
+    const body = h('div', {class: 'frlist'});
+    s.append(h('h3', {style: 'text-align:center'}, '⚔️ نتيجة التحدي'), body,
+      h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => { D.off && D.off(); close(); S.duel = null; arcMap(S); }}, 'الخريطة'));
+    let paid = false;
+    const draw = () => {
+      const R = Object.entries(D.opp).map(([u, x]) => Object.assign({u}, x)).sort((a, b) => (b.sc || 0) - (a.sc || 0));
+      const all = R.every(x => x.fin) || Date.now() - D.t0 > ARC_DUEL_MS + 15000;
+      body.innerHTML = '';
+      const tie = R.length > 1 && (R[0].sc || 0) === (R[1].sc || 0);
+      R.forEach((x, i) => body.append(h('div', {class: 'fr' + (x.u === FB.uid ? ' me' : '')}, h('b', {class: 'arcrk'}, all && i === 0 && !tie ? '🏆' : String(i + 1)), h('span', {class: 'fp'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''})),
+        h('div', {}, h('b', {}, x.n), h('small', {}, `${(x.sc || 0).toLocaleString('en')} نقطة${x.fin ? '' : ' · بعده يلعب…'}`)))));
+      if (all && !paid) { paid = true; const win = R[0] && R[0].u === FB.uid && !tie, draw = tie && R.slice(0, 2).some(x => x.u === FB.uid);
+        body.append(h('p', {style: 'text-align:center;font-weight:900;font-size:18px'}, win ? 'فزت بالتحدي 🏆 +100 كشتة' : draw ? 'تعادل 🤝 +50 كشتة' : 'خسرت التحدي 💔'));
+        if (draw) { PROFILE.coins += 50; saveProfile(); }
+        if (win) { PROFILE.coins += 100; saveProfile(); try { SFX.play('win', .7); } catch (e) {} } else try { SFX.play('lose', .6); } catch (e) {}
+        if (D.ref && R[0] && R[0].u === FB.uid) setTimeout(() => FBX.remove(D.ref).catch(() => {}), 30000); }
+    };
+    const prev = D.off; D.off = FBX.onValue(fbr(`rooms/0000/arcd/${D.code}/p`), snap => { D.opp = snap.val() || D.opp; draw(); }); prev && prev();
+    const iv = setInterval(() => { if (!s.isConnected) return clearInterval(iv); draw(); }, 2000);
+  }, {dismiss: false});
+}
+
+// ====================================================================================
+// زلابية: لوحة 8×8، بدّل قطعتين، 3 أو أكثر تنفجر
+// ====================================================================================
+const ZL_N = 8;
+function zlLevel(lv, duel) {
+  const r = arcRng(lv * 7919), boss = arcBoss(lv);
+  const cols = lv <= 6 ? 5 : 6;
+  const kind = duel ? 'score' : boss ? (lv >= 30 ? 'jelly' : 'score') : (lv % 3 === 0 ? 'collect' : lv % 3 === 2 && lv > 4 ? 'jelly' : 'score');
+  const moves = boss ? 24 + Math.floor(lv / 10) : 20 + Math.floor(r() * 8);
+  const L = {lv, cols, moves, kind, seed: lv * 104729};
+  const r100 = v => Math.round(v / 100) * 100;   // the targets: tried with a quick player on every level (5 kinds of sweets score far more than 6)
+  if (kind === 'score') { L.target = r100(cols === 5 ? 3500 + lv * 100 : 2400 + lv * 20 + (boss ? 1200 : 0)); L.goalText = `اجمع ${L.target.toLocaleString('en')} نقطة بـ${moves} حركة`; L.s2 = r100(L.target * 1.6); L.s3 = r100(L.target * 2.3); }
+  if (kind === 'collect') { L.col = Math.floor(r() * cols); L.need = 12 + Math.floor(lv / 4); L.goalText = `جمّع ${L.need} من هاي الحلاوة بـ${moves} حركة`; L.s2 = 3500; L.s3 = 6000; }
+  if (kind === 'jelly') {   // the syrup cells: a diamond or a square in the middle
+    const J = [], k = boss ? 2 : Math.min(2, 1 + Math.floor(lv / 20)), sq = boss || lv % 2 === 0;
+    for (let y = 0; y < ZL_N; y++) for (let x = 0; x < ZL_N; x++) { const cx = Math.abs(x - 3.5), cy = Math.abs(y - 3.5); if ((sq ? Math.max(cx, cy) : cx + cy) <= k + .5) J.push(y * ZL_N + x); }
+    L.jelly = J; L.moves += 4; L.goalText = `نظّف كل الدبس 🍯 (${J.length} خانة) بـ${L.moves} حركة`; L.s2 = 3500; L.s3 = 6000;
+  }
+  L.failText = kind === 'score' ? 'ما وصلت للنقاط' : kind === 'collect' ? 'ما جمعت الكمية' : 'بقى دبس على اللوحة';
+  return L;
+}
+function zlStart(S, L) {
+  const pid = S.pid, rnd = arcRng(L.seed);
+  const Z = S.Z = {L, rnd, pid, b: [], score: 0, moves: L.moves, got: 0, jelly: new Set(L.jelly || []), busy: false, sel: -1, nid: 1, t0: Date.now()};
+  S.over2 = false;
+  const nc = () => Math.floor(rnd() * L.cols);
+  for (let i = 0; i < ZL_N * ZL_N; i++) { let c; do { c = nc(); } while (zlWould3(Z, i, c)); Z.b.push({c, sp: null, id: Z.nid++}); }
+  if (!zlHasMove(Z)) zlShuffle(Z);
+  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG('bg_shop')}")`; mgEl.style.backgroundSize = 'cover';
+  const b = arcBoss(S.lv);
+  Z.el = h('div', {class: 'zlboard'});
+  mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `المرحلة ${S.lv}`, () => arcQuit(S)),
+    S.duel ? h('div', {class: 'arcduel'}) : '',
+    h('div', {class: 'zlhud'}, b ? h('img', {class: 'zlboss', src: ARC_IMG('boss' + b), alt: ''}) : '', h('div', {class: 'zlgoal'}), h('div', {class: 'zlmv'})),
+    h('div', {class: 'zlwrap'}, Z.el));
+  Z.el.addEventListener('pointerdown', e => zlDown(S, e));
+  zlDraw(S); zlHud(S);
+  if (L.timed) { Z.iv = setInterval(() => { if (!mgAlive(S) || S.pid !== pid || S.over2) return clearInterval(Z.iv); zlHud(S); if (Date.now() - S.duel.t0 >= L.timed && !Z.busy) { clearInterval(Z.iv); arcDone(S, true, Z.score, L); } }, 250); }
+}
+function zlWould3(Z, i, c) { const x = i % ZL_N, y = Math.floor(i / ZL_N), at = (xx, yy) => Z.b[yy * ZL_N + xx] && Z.b[yy * ZL_N + xx].c;
+  return (x >= 2 && at(x - 1, y) === c && at(x - 2, y) === c) || (y >= 2 && at(x, y - 1) === c && at(x, y - 2) === c); }
+function zlHud(S) {
+  const Z = S.Z, L = Z.L, g = mgEl.querySelector('.zlgoal'), m = mgEl.querySelector('.zlmv'); if (!g) return;
+  g.innerHTML = '';
+  if (L.kind === 'score' || L.timed) g.append(h('b', {}, Z.score.toLocaleString('en')), h('small', {}, L.timed ? ' نقطة' : ` / ${L.target.toLocaleString('en')}`));
+  if (L.kind === 'collect' && !L.timed) g.append(h('img', {src: ARC_IMG('z' + (L.col + 1)), alt: ''}), h('b', {}, `${Math.min(Z.got, L.need)} / ${L.need}`));
+  if (L.kind === 'jelly' && !L.timed) g.append(h('b', {}, `🍯 ${Z.jelly.size}`), h('small', {}, ' باقي'));
+  if (L.kind !== 'score' && !L.timed) g.append(h('small', {class: 'zlsc'}, ` · ${Z.score.toLocaleString('en')}`));
+  m.textContent = L.timed ? `⏱ ${Math.max(0, Math.ceil((L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `${Z.moves} حركة`;
+  if (S.duel) arcDuelScore(S, Z.score);
+}
+function zlDraw(S) {
+  const Z = S.Z, el = Z.el, have = new Map([...el.querySelectorAll('.zlp')].map(e => [+e.dataset.id, e]));
+  if (!el.querySelector('.zlcell')) for (let i = 0; i < ZL_N * ZL_N; i++) el.append(h('i', {class: 'zlcell', style: `left:${(i % ZL_N) * 12.5}%;top:${Math.floor(i / ZL_N) * 12.5}%`}));
+  el.querySelectorAll('.zlcell').forEach((c, i) => c.classList.toggle('jel', Z.jelly.has(i)));
+  const seen = new Set();
+  Z.b.forEach((p, i) => {
+    if (!p) return; seen.add(p.id);
+    let e = have.get(p.id);
+    const x = i % ZL_N, y = Math.floor(i / ZL_N);
+    if (!e) { e = h('div', {class: 'zlp', 'data-id': p.id}, h('img', {src: ARC_IMG('z' + (p.c + 1)), alt: '', draggable: false})); const fy = p.fromY != null ? p.fromY : y; e.style.transform = `translate(${x * 100}%,${fy * 100}%)`; el.append(e); e.offsetWidth; }
+    e.className = 'zlp' + (p.sp ? ' sp-' + p.sp : '') + (Z.sel === i ? ' sel' : '');
+    e.style.transform = `translate(${x * 100}%,${y * 100}%)`; p.fromY = null;
+  });
+  have.forEach((e, id) => { if (!seen.has(id)) e.remove(); });
+}
+function zlDown(S, e) {
+  const Z = S.Z; if (!Z || Z.busy || S.over2) return; e.preventDefault();
+  const r = Z.el.getBoundingClientRect(), cell = (cx, cy) => { const x = Math.floor((cx - r.left) / r.width * ZL_N), y = Math.floor((cy - r.top) / r.height * ZL_N); return x < 0 || y < 0 || x >= ZL_N || y >= ZL_N ? -1 : y * ZL_N + x; };
+  const i = cell(e.clientX, e.clientY); if (i < 0) return;
+  const sx = e.clientX, sy = e.clientY; let done = false;
+  const mv = ev => { if (done) return; const dx = ev.clientX - sx, dy = ev.clientY - sy, d = r.width / ZL_N * .35;
+    if (Math.abs(dx) < d && Math.abs(dy) < d) return; done = true; up0();
+    const x = i % ZL_N, y = Math.floor(i / ZL_N), j = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? (x < ZL_N - 1 ? i + 1 : -1) : (x > 0 ? i - 1 : -1)) : (dy > 0 ? (y < ZL_N - 1 ? i + ZL_N : -1) : (y > 0 ? i - ZL_N : -1));
+    Z.sel = -1; if (j >= 0) zlSwap(S, i, j); else zlDraw(S); };
+  const up = () => { up0(); if (done) return;
+    if (Z.sel >= 0 && Z.sel !== i && zlAdj(Z.sel, i)) { const a = Z.sel; Z.sel = -1; zlSwap(S, a, i); }
+    else { Z.sel = Z.sel === i ? -1 : i; zlDraw(S); } };
+  const up0 = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
+const zlAdj = (a, b) => (Math.abs(a - b) === 1 && Math.floor(a / ZL_N) === Math.floor(b / ZL_N)) || Math.abs(a - b) === ZL_N;
+function zlRuns(Z) {   // every run of 3+: [{cells, dir}]
+  const R = [], b = Z.b;
+  for (let y = 0; y < ZL_N; y++) for (let x = 0; x < ZL_N;) { const p = b[y * ZL_N + x]; let k = x + 1; if (p && p.sp !== 'c') while (k < ZL_N && b[y * ZL_N + k] && b[y * ZL_N + k].sp !== 'c' && b[y * ZL_N + k].c === p.c) k++; if (k - x >= 3 && p && p.sp !== 'c') R.push({cells: Array.from({length: k - x}, (_, t) => y * ZL_N + x + t), dir: 'h'}); x = k; }
+  for (let x = 0; x < ZL_N; x++) for (let y = 0; y < ZL_N;) { const p = b[y * ZL_N + x]; let k = y + 1; if (p && p.sp !== 'c') while (k < ZL_N && b[k * ZL_N + x] && b[k * ZL_N + x].sp !== 'c' && b[k * ZL_N + x].c === p.c) k++; if (k - y >= 3 && p && p.sp !== 'c') R.push({cells: Array.from({length: k - y}, (_, t) => (y + t) * ZL_N + x), dir: 'v'}); y = k; }
+  return R;
+}
+function zlHasMove(Z) {
+  for (let i = 0; i < ZL_N * ZL_N; i++) for (const j of [i + 1, i + ZL_N]) {
+    if (j >= ZL_N * ZL_N || !zlAdj(i, j)) continue;
+    if ((Z.b[i] && Z.b[i].sp === 'c') || (Z.b[j] && Z.b[j].sp === 'c')) return true;
+    const t = Z.b[i]; Z.b[i] = Z.b[j]; Z.b[j] = t; const ok = zlRuns(Z).length > 0; Z.b[j] = Z.b[i]; Z.b[i] = t; if (ok) return true;
+  }
+  return false;
+}
+function zlShuffle(Z) {
+  for (let k = 0; k < 60; k++) {
+    const P = Z.b.slice(); for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(Z.rnd() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; }
+    Z.b = P; if (!zlRuns(Z).length && zlHasMove(Z)) return;
+  }
+  for (let i = 0; i < Z.b.length; i++) { let c; do { c = Math.floor(Z.rnd() * Z.L.cols); } while (zlWould3(Z, i, c)); Z.b[i] = {c, sp: null, id: Z.nid++}; }
+}
+async function zlSwap(S, a, b) {
+  const Z = S.Z, pid = S.pid; if (Z.busy) return; Z.busy = true;
+  const A = Z.b[a], B = Z.b[b];
+  Z.b[a] = B; Z.b[b] = A; zlDraw(S); try { SFX.play('click', .4); } catch (e) {}
+  await arcWait(170); if (S.pid !== pid) return;
+  let special = null;
+  if (A.sp === 'c' || B.sp === 'c') special = [a, b];
+  else if (A.sp && B.sp) special = [a, b];
+  const runs = zlRuns(Z);
+  if (!runs.length && !special) { Z.b[a] = A; Z.b[b] = B; zlDraw(S); await arcWait(170); Z.busy = false; try { SFX.play('no', .4); } catch (e) {} return; }
+  if (!Z.L.timed) Z.moves--;
+  await zlResolve(S, special, [a, b]);
+  if (S.pid !== pid) return;
+  Z.busy = false; zlHud(S); zlCheckEnd(S);
+}
+// clear what matched, fire the specials, drop, refill, again (a chain multiplies the points)
+async function zlResolve(S, special, swapAt) {
+  const Z = S.Z, pid = S.pid; let combo = 0;
+  for (;;) {
+    const kill = new Set(), make = [];
+    if (special) {
+      const [a, b] = special, A = Z.b[a], B = Z.b[b]; special = null;
+      if (A.sp === 'c' && B.sp === 'c') Z.b.forEach((p, i) => p && kill.add(i));
+      else if (A.sp === 'c' || B.sp === 'c') { const C = A.sp === 'c' ? A : B, O = A.sp === 'c' ? B : A, ci = A.sp === 'c' ? a : b; kill.add(ci);
+        Z.b.forEach((p, i) => { if (p && p.c === O.c) { if (O.sp && O.sp !== 'c') p.sp = O.sp; kill.add(i); } }); C.sp = null; }
+      else { kill.add(a); kill.add(b); if ((A.sp === 'b') !== (B.sp === 'b')) { const x = b % ZL_N, y = Math.floor(b / ZL_N); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < ZL_N && yy < ZL_N) { const k = yy * ZL_N + xx; kill.add(k); for (let t = 0; t < ZL_N; t++) { kill.add(yy * ZL_N + t); kill.add(t * ZL_N + xx); } } } } }
+    } else {
+      const runs = zlRuns(Z); if (!runs.length) break;
+      const cnt = new Map(); runs.forEach(r => r.cells.forEach(c => cnt.set(c, (cnt.get(c) || 0) + 1)));
+      runs.forEach(r => {
+        r.cells.forEach(c => kill.add(c));
+        const at = r.cells.find(c => swapAt && swapAt.includes(c)) ?? r.cells[Math.floor(r.cells.length / 2)];
+        const cross = r.cells.find(c => cnt.get(c) > 1);
+        if (r.cells.length >= 5) make.push([at, 'c', Z.b[at].c]);
+        else if (cross != null) make.push([cross, 'b', Z.b[cross].c]);
+        else if (r.cells.length === 4) make.push([at, r.dir === 'h' ? 'v' : 'h', Z.b[at].c]);
+      });
+    }
+    // the specials inside what goes, go off too
+    const q = [...kill];
+    while (q.length) { const i = q.pop(), p = Z.b[i]; if (!p || !p.sp || p.fired) continue; p.fired = true; const x = i % ZL_N, y = Math.floor(i / ZL_N), add = k => { if (!kill.has(k)) { kill.add(k); q.push(k); } };
+      if (p.sp === 'h') for (let t = 0; t < ZL_N; t++) add(y * ZL_N + t);
+      if (p.sp === 'v') for (let t = 0; t < ZL_N; t++) add(t * ZL_N + x);
+      if (p.sp === 'b') for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < ZL_N && yy < ZL_N) add(yy * ZL_N + xx); }
+      if (p.sp === 'c') { const c = Math.floor(Z.rnd() * Z.L.cols); Z.b.forEach((o, k) => o && o.c === c && add(k)); } }
+    make.forEach(([i]) => kill.delete(i));
+    if (!kill.size && !make.length) break;
+    combo++;
+    let n = 0; kill.forEach(i => { const p = Z.b[i]; if (!p) return; n++; if (p.c === Z.L.col) Z.got++; Z.jelly.delete(i);
+      const e = Z.el.querySelector(`.zlp[data-id="${p.id}"]`); if (e) e.classList.add('pop'); });
+    make.forEach(([i]) => Z.jelly.delete(i));
+    Z.score += n * 20 * combo + make.length * 60;
+    try { SFX.play(combo > 1 ? 'chk' : 'tile', .5); } catch (e) {}
+    if (combo >= 3) mgSay(['حلو! 😋', 'يا سلام 🍯', 'زلابية!! 🔥', 'ما ينلحك 💥'][Math.min(3, combo - 3)], 900);
+    zlHud(S);
+    await arcWait(200); if (S.pid !== pid) return;
+    kill.forEach(i => { Z.b[i] = null; });
+    make.forEach(([i, sp, c]) => { Z.b[i] = {c, sp, id: Z.nid++}; });
+    // drop
+    for (let x = 0; x < ZL_N; x++) {
+      let w = ZL_N - 1;
+      for (let y = ZL_N - 1; y >= 0; y--) { const p = Z.b[y * ZL_N + x]; if (p) { if (w !== y) { Z.b[w * ZL_N + x] = p; Z.b[y * ZL_N + x] = null; } w--; } }
+      for (let y = w, k = 1; y >= 0; y--, k++) Z.b[y * ZL_N + x] = {c: Math.floor(Z.rnd() * Z.L.cols), sp: null, id: Z.nid++, fromY: -k};
+    }
+    zlDraw(S); await arcWait(230); if (S.pid !== pid) return;
+    swapAt = null;
+  }
+  if (!zlHasMove(Z)) { mgSay('ماكو حركات، نخبط اللوحة 🔀', 1200); await arcWait(600); zlShuffle(Z); zlDraw(S); }
+}
+function zlCheckEnd(S) {
+  const Z = S.Z, L = Z.L, pid = S.pid; if (S.over2 || L.timed) return;
+  const arcDone0 = arcDone, arcDone1 = (...a) => { if (S.pid === pid) arcDone0(...a); };
+  // a score level is played to the last move; the others end when the goal is done (the moves left become points)
+  if (L.kind === 'score') { if (Z.moves <= 0) setTimeout(() => arcDone1(S, Z.score >= L.target, Z.score, L), 500); return; }
+  const won = L.kind === 'collect' ? Z.got >= L.need : Z.jelly.size === 0;
+  if (won) { const left = Z.moves; Z.score += left * 60; zlHud(S); if (left) mgSay(`+${left * 60} على الحركات الباقية ✨`, 1400); setTimeout(() => arcDone1(S, true, Z.score, L), left ? 1200 : 400); return; }
+  if (Z.moves <= 0) setTimeout(() => arcDone1(S, false, Z.score, L), 500);
+}
+// for the self-test: the best swap by a quick look ahead (the most cells cleared)
+window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over2) return false; let best = null, bs = -1;
+  for (let i = 0; i < ZL_N * ZL_N; i++) for (const j of [i + 1, i + ZL_N]) { if (j >= 64 || !zlAdj(i, j)) continue;
+    const t = Z.b[i]; Z.b[i] = Z.b[j]; Z.b[j] = t; const R = zlRuns(Z); let v = R.reduce((a, r) => a + r.cells.length * r.cells.length, 0); Z.b[j] = Z.b[i]; Z.b[i] = t;
+    if (Z.b[i].sp === 'c' || Z.b[j].sp === 'c') v = 40; else if (Z.b[i].sp && Z.b[j].sp) v = 30;
+    if (Z.L.kind === 'jelly') v += R.reduce((a, r) => a + r.cells.filter(c => Z.jelly.has(c)).length * 4, 0);
+    if (Z.L.kind === 'collect') v += R.reduce((a, r) => a + r.cells.filter(c => Z.b[c] && Z.b[c].c === Z.L.col).length * 3, 0);
+    v += j / 64;   // lower on the board: more falls after
+    if (v > bs) { bs = v; best = [i, j]; } }
+  if (best) zlSwap(S, best[0], best[1]); return true; };
+
+// ====================================================================================
+// دعبلة: سلسلة كرات تمشي بسكة لحد الحفرة، أسد بابل بالنص يرمي، 3 من نفس اللون تنفجر
+// ====================================================================================
+const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
+function dbLevel(lv, duel) {
+  const boss = arcBoss(lv);
+  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 40 + lv * 2 + (boss ? 20 : 0), speed: 26 + lv * .55 + (boss ? 6 : 0), path: (lv - 1) % 6, seed: lv * 52361};
+  L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
+  L.s2 = L.count * 14; L.s3 = L.count * 20; L.failText = 'الكرات وصلت للحفرة';
+  return L;
+}
+// the track, in a 1000×1600 box (the screen is fitted to it); the shooter sits at (500, 860)
+function dbPathPts(k) {
+  const P = [], cx = 500, cy = 860;
+  if (k === 0) { for (let t = 0; t <= 1; t += .002) { const a = t * Math.PI * 2 * 1.75 + Math.PI, r = 470 - t * 250; P.push([cx + r * Math.cos(a), cy + r * 1.45 * Math.sin(a)]); } }   // a spiral in
+  else if (k === 1) { const rows = [[60, 260], [940, 260], [940, 560], [100, 560], [100, 1180], [900, 1180], [900, 1420], [300, 1420]]; dbPoly(P, rows); }   // the zig-zag
+  else if (k === 2) { dbPoly(P, [[80, 160], [80, 1480], [920, 1480], [920, 220], [220, 220], [220, 1320], [780, 1320], [780, 400], [380, 400]]); }   // the box in a box (like the picture)
+  else if (k === 3) { for (let t = 0; t <= 1; t += .002) { const y = 150 + t * 1350, x = cx + 400 * Math.sin(t * Math.PI * 4.2); P.push([x, y]); } }   // the river
+  else if (k === 4) { for (let t = 0; t <= 1; t += .002) { const a = -Math.PI / 2 + t * Math.PI * 2 * 1.45, r = 460 - t * 170; P.push([cx + r * Math.cos(a), cy + r * 1.55 * Math.sin(a)]); } }   // the oval
+  else { dbPoly(P, [[940, 120], [60, 120], [60, 420], [940, 420], [940, 1300], [60, 1300], [60, 1500], [700, 1500]]); }   // the snake
+  return P;
+}
+function dbPoly(P, V) { for (let i = 0; i < V.length - 1; i++) { const [a, b] = [V[i], V[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4); for (let k = 0; k < n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } P.push(V[V.length - 1]); }
+function dbTrack(k) {   // points with their distance along the track
+  const P = dbPathPts(k), T = [{x: P[0][0], y: P[0][1], s: 0}];
+  for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d < .5) continue; T.push({x: P[i][0], y: P[i][1], s: T[T.length - 1].s + d}); }
+  return T;
+}
+function dbAt(D, s) {   // the point at a distance (s < 0: still in the tunnel at the start)
+  const T = D.T; if (s <= 0) return {x: T[0].x, y: T[0].y};
+  if (s >= D.len) return {x: T[T.length - 1].x, y: T[T.length - 1].y};
+  let lo = 0, hi = T.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m].s <= s) lo = m; else hi = m; }
+  const a = T[lo], b = T[hi], f = (s - a.s) / (b.s - a.s || 1); return {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f};
+}
+const DB_R = 38, DB_D = 76;   // a ball's radius and size in the box
+function dbStart(S, L) {
+  const pid = S.pid, rnd = arcRng(L.seed);
+  const D = S.D = {L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
+  D.len = D.T[D.T.length - 1].s;
+  // the lion sits where the track is farthest away
+  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .15 + Math.abs(y - 900) * .1; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
+  S.over2 = false;
+  D.col = () => { const pres = [...new Set(D.chain.map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
+  // the first balls rush in, the rest come in at the level's pace
+  let prev = -1;
+  D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
+  for (let i = 0; i < Math.min(L.count, 22); i++) D.chain.push({c: D.spawn(), s: -i * DB_D}), D.left--;
+  D.rush = 1400;
+  D.ammo = [D.col(), D.col()];
+  mgEl.innerHTML = ''; mgEl.style.backgroundImage = `url("${ARC_IMG(DB_BG(S.lv))}")`; mgEl.style.backgroundSize = 'cover';
+  const cv = h('canvas', {class: 'dbcv'});
+  const b = arcBoss(S.lv);
+  mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `المرحلة ${S.lv}`, () => arcQuit(S)), S.duel ? h('div', {class: 'arcduel'}) : '', h('div', {class: 'dbhud'}, h('b', {class: 'dbsc'}, '0'), h('small', {class: 'dbleft'})), h('div', {class: 'dbwrap'}, cv));
+  D.cv = cv; D.cx = cv.getContext('2d');
+  D.img = {}; ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'mdate', 'mbomb', 'lion'].concat(b ? ['boss' + b] : []).forEach(k => { const im = new Image(); im.src = ARC_IMG(k); D.img[k] = im; });
+  D.boss = b;
+  const fit = () => { const w = cv.parentElement.clientWidth, hgt = cv.parentElement.clientHeight; const sc = Math.min(w / 1000, hgt / 1600); cv.width = Math.round(1000 * sc * devicePixelRatio); cv.height = Math.round(1600 * sc * devicePixelRatio); cv.style.width = 1000 * sc + 'px'; cv.style.height = 1600 * sc + 'px'; D.sc = sc * devicePixelRatio; D.css = sc; };
+  D.fit = fit; fit(); requestAnimationFrame(fit); setTimeout(fit, 300); try { new ResizeObserver(fit).observe(cv.parentElement); } catch (e) {}
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / D.css, (e.clientY - r.top) / D.css]; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); if (Math.hypot(x - D.sx, y - D.sy) < 95) { D.ammo.reverse(); try { SFX.play('click', .4); } catch (er) {} return; } D.aim = true; D.ang = Math.atan2(y - D.sy, x - D.sx); });
+  cv.addEventListener('pointermove', e => { if (!D.aim) return; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); });
+  cv.addEventListener('pointerup', e => { if (!D.aim) return; D.aim = false; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); dbShoot(S); });
+  let last = performance.now();
+  const loop = now => { if (!mgAlive(S) || S.pid !== pid || S.view !== 'play') return; const dt = Math.min(50, now - last); last = now; dbStep(S, dt); dbDraw(S); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  dbHud(S);
+}
+function dbHud(S) {
+  const D = S.D; const sc = mgEl.querySelector('.dbsc'), lf = mgEl.querySelector('.dbleft'); if (!sc) return;
+  sc.textContent = D.score.toLocaleString('en');
+  lf.textContent = D.L.timed ? ` · ⏱ ${Math.max(0, Math.ceil((D.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : ` · باقي ${D.left + D.chain.length} كرة`;
+  if (S.duel) arcDuelScore(S, D.score);
+}
+function dbShoot(S) {
+  const D = S.D; if (D.over || Date.now() - D.lastShot < 230) return; D.lastShot = Date.now();
+  const c = D.ammo.shift(); D.nShots++;
+  // now and then a special shot: a date (pushes the chain back) or a bomb
+  let nx = D.col(); if (D.nShots % 17 === 0) nx = -1; else if (D.nShots % 23 === 0) nx = -2;
+  D.ammo.push(nx);
+  D.shots.push({x: D.sx + Math.cos(D.ang) * 70, y: D.sy + Math.sin(D.ang) * 70, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
+  try { SFX.play('tayfly', .35); } catch (e) {}
+}
+function dbStep(S, dt) {
+  const D = S.D, L = D.L; if (D.over) return;
+  D.t += dt;
+  const ch = D.chain;
+  // the speed: fast at the start, slower near the hole (the danger is to see it coming)
+  const head = ch.length ? ch[0].s : 0, near = head / D.len;
+  let v = (L.speed * (near > .8 ? .55 : 1)) * dt / 1000;
+  if (D.rush > 0) { D.rush -= dt; v = 260 * dt / 1000; }
+  if (D.back > 0) { D.back -= dt; v = -90 * dt / 1000; }
+  // the tail pushes, the balls ahead move when touched (a gap stops the front part)
+  if (ch.length) {
+    const t = ch[ch.length - 1]; t.s += v;
+    for (let i = ch.length - 2; i >= 0; i--) { if (v > 0) { if (ch[i].s < ch[i + 1].s + DB_D) ch[i].s = ch[i + 1].s + DB_D; } else if (ch[i].s - ch[i + 1].s <= DB_D + 1) ch[i].s += v; }
+    // the same colour on both sides of a gap: the front part slides back to join (and blows up)
+    for (let i = 0; i < ch.length - 1; i++) { const gap = ch[i].s - ch[i + 1].s;
+      if (gap > DB_D + .5 && ch[i].c === ch[i + 1].c && ch[i].c >= 0) { const m = Math.min(gap - DB_D, 420 * dt / 1000); let k = i; while (k >= 0) { ch[k].s -= m; if (k > 0 && ch[k - 1].s - ch[k].s > DB_D + m + 1) break; k--; }
+        if (ch[i].s - ch[i + 1].s <= DB_D + .5) { D.combo++; dbMatch(S, i + 1, true); } break; } }
+    // new balls come in behind
+    if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push({c: D.spawn(), s: ch[ch.length - 1].s - DB_D}); D.left--; }
+    if (L.timed && D.left <= 0) D.left = 999;
+  }
+  // the shots
+  for (const sh of D.shots.slice()) {
+    sh.x += sh.vx * 1500 * dt / 1000; sh.y += sh.vy * 1500 * dt / 1000;
+    if (sh.x < -60 || sh.x > 1060 || sh.y < -60 || sh.y > 1660) { D.shots.splice(D.shots.indexOf(sh), 1); continue; }
+    let hit = -1, hd = 1e9;
+    for (let i = 0; i < ch.length; i++) { if (ch[i].s < 0) continue; const p = dbAt(D, ch[i].s), d = Math.hypot(p.x - sh.x, p.y - sh.y); if (d < DB_D * .9 && d < hd) { hd = d; hit = i; } }
+    if (hit >= 0) { D.shots.splice(D.shots.indexOf(sh), 1); dbHit(S, sh, hit); }
+  }
+  D.fx = D.fx.filter(f => (f.t -= dt) > 0);
+  // the end
+  const pid = S.pid;
+  if (ch.length && ch[0].s >= D.len) { D.over = true; try { SFX.play('lose', .6); } catch (e) {} setTimeout(() => S.pid === pid && arcDone(S, false, D.score, L), 900); return; }
+  if (L.timed && Date.now() - S.duel.t0 >= L.timed) { D.over = true; return arcDone(S, true, D.score, L); }
+  if (!ch.length && D.left <= 0 && !L.timed) { D.over = true; const bonus = 500; D.score += bonus; dbHud(S); mgSay('خلصت السلسلة 🦁 +500', 1300); setTimeout(() => S.pid === pid && arcDone(S, true, D.score, L), 1100); }
+  if (D.t % 500 < dt) dbHud(S);
+}
+function dbHit(S, sh, i) {
+  const D = S.D, ch = D.chain;
+  if (sh.c === -2) {   // the bomb: everything around goes
+    const at = ch[i].s; let n = 0; for (let k = ch.length - 1; k >= 0; k--) if (Math.abs(ch[k].s - at) <= DB_D * 2.6) { const p = dbAt(D, ch[k].s); D.fx.push({x: p.x, y: p.y, c: ch[k].c, t: 350}); ch.splice(k, 1); n++; }
+    D.fx.push({x: sh.x, y: sh.y, boom: true, t: 500}); D.score += n * 15; try { SFX.play('hitchk', .7); } catch (e) {} dbHud(S); return;
+  }
+  if (sh.c === -1) { D.back = 2200; D.fx.push({x: sh.x, y: sh.y, date: true, t: 600}); mgSay('🌴 تمرة! السلسلة ترجع لورا', 1100); try { SFX.play('gift', .6); } catch (e) {} return; }
+  // in front of or behind the ball it hit
+  const p = dbAt(D, ch[i].s), p2 = dbAt(D, ch[i].s + 4), tx = p2.x - p.x, ty = p2.y - p.y, front = (sh.x - p.x) * tx + (sh.y - p.y) * ty > 0;
+  const at = front ? i : i + 1, s = front ? ch[i].s + DB_D : ch[i].s;
+  ch.splice(at, 0, {c: sh.c, s});
+  for (let k = at - 1; k >= 0; k--) if (ch[k].s < ch[k + 1].s + DB_D) ch[k].s = ch[k + 1].s + DB_D;
+  try { SFX.play('land', .45); } catch (e) {}
+  D.combo = 0; dbMatch(S, at, false);
+}
+function dbMatch(S, i, chain) {   // the run of one colour around ball i (touching): 3 or more go
+  const D = S.D, ch = D.chain; if (!ch[i]) return;
+  const c = ch[i].c; let a = i, b = i;
+  while (a > 0 && ch[a - 1].c === c && ch[a - 1].s - ch[a].s <= DB_D + 1) a--;
+  while (b < ch.length - 1 && ch[b + 1].c === c && ch[b].s - ch[b + 1].s <= DB_D + 1) b++;
+  const n = b - a + 1; if (n < 3) { if (chain) D.combo = 0; return; }
+  for (let k = a; k <= b; k++) { const p = dbAt(D, ch[k].s); D.fx.push({x: p.x, y: p.y, c: ch[k].c, t: 320}); }
+  ch.splice(a, n);
+  const mult = Math.max(1, D.combo + 1); D.score += n * 10 * mult;
+  if (mult >= 2) mgSay(['', '', 'دبل 🔥', 'ثلاثية 💥', 'ما ينلحك 🦁'][Math.min(4, mult)], 900);
+  try { SFX.play(mult > 1 ? 'chk' : 'tile', .55); } catch (e) {}
+  dbHud(S);
+}
+function dbDraw(S) {
+  const D = S.D, x = D.cx, k = D.sc; if (!x) return;
+  x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 1000, 1600);
+  // the track
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = 'rgba(232,190,100,.8)'; x.lineWidth = DB_D + 20; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
+  x.strokeStyle = 'rgba(25,12,4,.82)'; x.lineWidth = DB_D + 10; x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.stroke();
+  
+  // the hole (the boss waits there)
+  const e = D.T[D.T.length - 1];
+  x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 52, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
+  if (D.boss && D.img['boss' + D.boss].complete) { x.save(); x.beginPath(); x.arc(e.x, e.y, 48, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - 48, e.y - 48, 96, 96); x.restore(); }
+  // the balls
+  const ball = (c, px, py, r = DB_R) => { const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
+  for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); ball(b.c, p.x, p.y); }
+  for (const s of D.shots) ball(s.c, s.x, s.y);
+  for (const f of D.fx) { const a = Math.max(0, f.t / 350); x.globalAlpha = Math.min(1, a);
+    if (f.boom || f.date) { x.font = '90px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : '🌴', f.x, f.y + 30); }
+    else ball(f.c, f.x, f.y, DB_R * (1 + (1 - a) * .6)); x.globalAlpha = 1; }
+  // the lion and his balls
+  const L = D.img.lion;
+  x.save(); x.translate(D.sx, D.sy); x.rotate(D.ang + Math.PI / 2);
+  if (L.complete) x.drawImage(L, -110, -125, 220, 220);
+  ball(D.ammo[0], 0, -100, DB_R); x.restore();
+  ball(D.ammo[1], D.sx, D.sy + 18, DB_R * .62);
+  if (D.aim) { x.setLineDash([12, 14]); x.strokeStyle = 'rgba(255,240,200,.6)'; x.lineWidth = 4; x.beginPath(); x.moveTo(D.sx + Math.cos(D.ang) * 120, D.sy + Math.sin(D.ang) * 120); x.lineTo(D.sx + Math.cos(D.ang) * 900, D.sy + Math.sin(D.ang) * 900); x.stroke(); x.setLineDash([]); }
+}
+// for the self-test: aim at the nearest ball of my colour (or swap) and shoot
+window.__dbBot = () => { const S = MGS, D = S && S.D; if (!D || D.over) return false;
+  const c = D.ammo[0]; let best = null, bd = 1e9;
+  D.chain.forEach((b, i) => { if (b.s < 40) return; const p = dbAt(D, b.s), d = b.c === c || c < 0 ? (D.len - b.s) : 1e6 + (D.len - b.s); if (d < bd) { bd = d; best = p; } });
+  if (bd >= 1e6 && D.ammo[1] !== c) { D.ammo.reverse(); return true; }
+  if (best) { D.ang = Math.atan2(best.y - D.sy, best.x - D.sx); D.lastShot = 0; dbShoot(S); }
+  return true; };
+window.__arcT = {S: () => MGS, zlLevel, dbLevel, zlStart, dbStart};
+window.__arc = () => MGS && (MGS.Z || MGS.D) ? {k: MGS.k, lv: MGS.lv, over: !!MGS.over2, score: (MGS.Z || MGS.D).score, moves: MGS.Z && MGS.Z.moves, view: MGS.view} : null;
+
+MG.zalabia = {name: 'زلابية', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
+  rules: ['بدّل حلاوتين جنب بعض (اسحب أو اضغط وحدة وبعدين اللي يمها) حتى تصير 3 أو أكثر من نفس النوع بخط.', '4 بخط تطلّع حلاوة مخططة تمسح صف أو عمود، وشكل L أو T تطلّع حلاوة تنفجر حواليها، و5 بخط تطلّع زلابية الألوان: بدّلها ويا أي نوع وتمسح كل هذا النوع.',
+    'كل مرحلة إلها هدف (نقاط، أو تجمع نوع معين، أو تنظف الدبس 🍯) بعدد حركات. الحركات الباقية تصير نقاط.', 'الخسارة تاخذ روح ❤️ (5 أرواح، ترجع وحدة كل 20 دقيقة). كل 10 مراحل زعيم من الشلة.', 'النجوم تعطي كشتات، وتحدي مباشر ويا صديقك على نفس اللوحة بدقيقتين.']};
+MG.da3bala = {name: 'دعبلة', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
+  rules: ['الكرات تمشي بالسكة لحد الحفرة. اسحب إصبعك لتوجّه أسد بابل وشيل إصبعك حتى يرمي.', 'إذا صارت 3 أو أكثر من نفس اللون جنب بعض تنفجر. إذا انفجرت وصار نفس اللون على الطرفين، ترجع السلسلة وتنفجر مرة ثانية (دبل).',
+    'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا شوية، و💣 القنبلة تفجّر اللي حواليها.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'تحدي مباشر ويا صديقك: دقيقتين واللي يجمع أكثر يفوز.']};
 
 // ---------- 8.1 محيبس ----------
 // two teams (1 v 1 up to 10 v 10). The team with the ring hides it in one closed fist; the other team's «بات» opens the fists one by one:

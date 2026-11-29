@@ -33,7 +33,7 @@ Branch `pending` = main + everything below. Merge into main only when he says "�
 - Every 10 levels a boss = one of the friends (bosses/boss1..5.jpg, cartoon armour portraits).
 
 ## Boss names (bosses/boss1..5.jpg, in this order)
-1 كاظم العكيلي · 2 علي فليح · 3 محمد طاهر · 4 حسين الحمراني · 5 حكم البهادلي
+1 كاظم العكيلي · 2 علي فليح · 3 محمد طاهر · 4 حسين الحمراني · 5 حكم البهادلي · 6 علي الهلالي (60 levels, boss every 10)
 
 ## Reports
 «بلّغ عن مشكلة» (8.8) pushes to rooms/0000/rep/<uid>. Read with _tools/reports.sh.
