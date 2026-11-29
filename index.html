@@ -9821,7 +9821,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '8.7.10';
+const APP_VERSION = '8.8.0';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -9843,7 +9843,7 @@ window.addEventListener('unhandledrejection', e => { const r = e.reason; if (r =
 const PKEY = 'kashta_profile';
 function freshProfile() {
   return {name: '', gender: 'm', photo: null, id: String(10000000 + Math.floor(Math.random() * 89999999)), avv: 3, xp: 0, coins: 1000,
-    owned: {backs: ['classic'], tables: ['classic'], stk: ['s0', 's2', 's12'], tchk: ['wood_d'], tboard: ['walnutb'], dtable: ['classic'], ktable: ['classic'], dtile: ['classic'], dice: ['classic'], frames: ['none'], covers: ['plain'], lpc: ['classic'], unob: ['classic'], mgtbl: ['classic'], pool: ['classic'], ldb: ['classic'], ring: ['classic']}, eq: {back: 'classic', table: 'classic', dtable: 'classic', ktable: 'classic', tchk: 'wood_d', tboard: 'walnutb', dtile: 'classic', dice: 'classic', frame: 'none', cover: 'plain', lpc: 'classic', unob: 'classic', mgtbl: 'classic', pool: 'classic', ring: 'classic'},
+    owned: {backs: ['classic'], tables: ['classic'], stk: ['s0', 's2', 's12'], tchk: ['wood_d'], tboard: ['walnutb'], dtable: ['classic'], ktable: ['classic'], dtile: ['classic'], dice: ['classic'], frames: ['none'], covers: ['plain'], lpc: ['classic'], unob: ['classic'], mgtbl: ['classic'], pool: ['classic'], ldb: ['classic'], ring: ['classic']}, eq: {back: 'classic', table: 'classic', dtable: 'classic', ktable: 'classic', tchk: 'wood_d', tboard: 'walnutb', dtile: 'classic', dice: 'classic', frame: 'none', cover: 'plain', lpc: 'classic', unob: 'classic', mgtbl: 'classic', pool: 'classic', ring: 'classic', ldb: 'classic'},
     shards: 0, rare: 0, blocked: [], friends: ['حيدر', 'زينب', 'علي الكربلائي', 'مريم', 'أبو حسين'], online: true, sub: null, dm: null, ads: null, notes: [], seenNotes: 0,
     titles: [], title: null, daily: null, stats: {played: 0, won: 0}, ch: {}, club: null, seenRules: false,
     set: {game: 'dealmon', count: 4, slow: false, diff: 'normal'}};
@@ -10677,6 +10677,7 @@ function dmThread(n) {
 }
 function gameIcon(k) {   // pictures from each game's own design
   const ng = window.NGIMG && NGIMG['ic_' + (k === 'w21' ? '21' : k)]; if (ng) return ng;   // 8.4 every game's icon in the one gold frame
+  if (k === 'zalabia' || k === 'da3bala') return ngI('ar_ic_' + k) || `cards/ar/ic_${k}.webp`;   // 8.8
   const mg = GAMES.find(g => g.k === k && g.mg) || SOON_GAMES.find(g => g.k === k);
   if (mg && window.NGIMG && NGIMG['ic_' + (k === 'w21' ? '21' : k)]) return NGIMG['ic_' + (k === 'w21' ? '21' : k)];
   if (mg) return svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1424"/><stop offset="1" stop-color="#3a0610"/></linearGradient></defs><rect x="3" y="3" width="94" height="94" rx="20" fill="url(#a)" stroke="#e8c47a" stroke-width="5"/><text x="50" y="67" font-size="50" text-anchor="middle">${mg.ic}</text></svg>`);   // until the owner's pictures come
@@ -15870,9 +15871,9 @@ window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over
 const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
 function dbLevel(lv, duel) {
   const boss = arcBoss(lv);
-  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 40 + lv * 2 + (boss ? 20 : 0), speed: 26 + lv * .55 + (boss ? 6 : 0), path: (lv - 1) % 6, seed: lv * 52361};
+  const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : 28 + lv + (boss ? 14 : 0), speed: 24 + lv * .45 + (boss ? 5 : 0), path: (lv - 1) % 6, seed: lv * 52361};
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
-  L.s2 = L.count * 14; L.s3 = L.count * 20; L.failText = 'الكرات وصلت للحفرة';
+  L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
 }
 // the track, in a 1000×1600 box (the screen is fitted to it); the shooter sits at (500, 860)
@@ -15955,6 +15956,7 @@ function dbStep(S, dt) {
   let v = (L.speed * (near > .8 ? .55 : 1)) * dt / 1000;
   if (D.rush > 0) { D.rush -= dt; v = 260 * dt / 1000; }
   if (D.back > 0) { D.back -= dt; v = -90 * dt / 1000; }
+  if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
   if (ch.length) {
     const t = ch[ch.length - 1]; t.s += v;
@@ -16040,10 +16042,14 @@ function dbDraw(S) {
 }
 // for the self-test: aim at the nearest ball of my colour (or swap) and shoot
 window.__dbBot = () => { const S = MGS, D = S && S.D; if (!D || D.over) return false;
-  const c = D.ammo[0]; let best = null, bd = 1e9;
-  D.chain.forEach((b, i) => { if (b.s < 40) return; const p = dbAt(D, b.s), d = b.c === c || c < 0 ? (D.len - b.s) : 1e6 + (D.len - b.s); if (d < bd) { bd = d; best = p; } });
-  if (bd >= 1e6 && D.ammo[1] !== c) { D.ammo.reverse(); return true; }
-  if (best) { D.ang = Math.atan2(best.y - D.sy, best.x - D.sx); D.lastShot = 0; dbShoot(S); }
+  if (Date.now() - D.lastShot < 420) return true;
+  const ch = D.chain, val = c => { let best = null, bv = -1; ch.forEach((b, i) => { if (b.s < 40 || b.s > D.len - 30) return; if (c >= 0 && b.c !== c) return;
+      const p = dbAt(D, b.s), dx = p.x - D.sx, dy = p.y - D.sy, L2 = Math.hypot(dx, dy);
+      if (ch.some(o => { if (o === b || o.s < 0) return false; const q = dbAt(D, o.s), t = ((q.x - D.sx) * dx + (q.y - D.sy) * dy) / L2; if (t <= 0 || t >= L2 - DB_D * .5) return false; return Math.abs((q.x - D.sx) * dy - (q.y - D.sy) * dx) / L2 < DB_D * .85 && o.c !== c; })) return;   // something else is in the way
+      const pair = c >= 0 && ((ch[i + 1] && ch[i + 1].c === c) || (ch[i - 1] && ch[i - 1].c === c)); const v = (pair ? 2 : 1) + b.s / D.len; if (v > bv) { bv = v; best = b; } }); return [best, bv]; };
+  let [b, v] = val(D.ammo[0]); const [b2, v2] = val(D.ammo[1]);
+  if (v2 > v + .5) { D.ammo.reverse(); [b, v] = [b2, v2]; }
+  if (b) { const p = dbAt(D, b.s); D.ang = Math.atan2(p.y - D.sy, p.x - D.sx); dbShoot(S); }
   return true; };
 window.__arcT = {S: () => MGS, zlLevel, dbLevel, zlStart, dbStart};
 window.__arc = () => MGS && (MGS.Z || MGS.D) ? {k: MGS.k, lv: MGS.lv, over: !!MGS.over2, score: (MGS.Z || MGS.D).score, moves: MGS.Z && MGS.Z.moves, view: MGS.view} : null;
