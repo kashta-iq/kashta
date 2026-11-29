@@ -6707,6 +6707,13 @@ const MGTBL = {   // the tables of أونو و21 وسوليتير
   desert: {name: 'رمل البادية', price: 2000, bg: 'radial-gradient(ellipse at 50% 40%,#d8a865,#9a6a2e 60%,#4a2e12)'},
   night: {name: 'سما بغداد', price: 2500, bg: 'radial-gradient(circle at 20% 15%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 75%,#ffe08a 0 1.5px,transparent 2px),radial-gradient(ellipse at 50% 40%,#1d2f6e,#0a1438 60%,#030614)'},
 };
+const LDB = {   // 8.8 the لودو board (its holes sit a little differently on each picture: [row, col] centres in board squares)
+  classic: {name: 'لوحة كشتة', price: 0},
+  gold: {name: 'لوحة الذهب المنقوش', price: 3000, img: 'gold'},
+  marble: {name: 'لوحة المرمر والجواهر', price: 3500, img: 'marble', holes: {g: [[1.98, 1.94], [1.97, 3.95], [3.97, 1.94], [3.96, 3.98]], y: [[1.94, 10.66], [1.97, 12.69], [3.98, 10.67], [4.06, 12.73]], r: [[10.89, 1.77], [10.89, 3.82], [12.95, 1.76], [12.94, 3.82]], b: [[10.86, 10.87], [10.89, 12.87], [12.86, 10.87], [12.95, 12.89]]}},
+};
+const ldbNow = () => LDB[(typeof PROFILE !== 'undefined' && PROFILE.eq && PROFILE.eq.ldb) || 'classic'] || LDB.classic;
+const ldbSrc = b => b.img ? (ngI('lb_' + b.img) || `cards/lb/${b.img}.webp`) : ngImg('ludo_board');
 const POOL = {   // the cloth of the بليارد table
   classic: {name: 'جوخ أخضر', price: 0},
   blue: {name: 'أزرق البطولات', price: 1200, c: '#1d63c8'},
@@ -6750,6 +6757,7 @@ const MGK_PREV = {
   unob: k => h('div', {class: 'mgkp unobp', style: UNOB[k].bg ? `background:${UNOB[k].bg}` : `background-image:url("${ngI('uc_back_n')}")`}),
   mgtbl: k => h('div', {class: 'mgkp tblp', style: MGTBL[k].bg ? `background:${MGTBL[k].bg}` : `background-image:url("${ngI('uno_table')}")`}),
   pool: k => h('div', {class: 'mgkp poolp', style: `background:${POOL[k].c || '#1f7a4a'}`}, h('i', {})),
+  ldb: k => h('div', {class: 'mgkp tblp', style: `background:center/cover url("${LDB[k].img ? (ngI('lb_' + LDB[k].img + '_s') || `cards/lb/${LDB[k].img}_s.webp`) : ngImg('ludo_board')}")`}),
 };
 
 // ===================== TAWLA ENGINE: الطاولي (محبوسة: الضرب والإخراج، مثل الطاولة العالمية) =====================
@@ -9798,7 +9806,7 @@ window.addEventListener('unhandledrejection', e => { const r = e.reason; if (r =
 const PKEY = 'kashta_profile';
 function freshProfile() {
   return {name: '', gender: 'm', photo: null, id: String(10000000 + Math.floor(Math.random() * 89999999)), avv: 3, xp: 0, coins: 1000,
-    owned: {backs: ['classic'], tables: ['classic'], stk: ['s0', 's2', 's12'], tchk: ['wood_d'], tboard: ['walnutb'], dtable: ['classic'], ktable: ['classic'], dtile: ['classic'], dice: ['classic'], frames: ['none'], covers: ['plain'], lpc: ['classic'], unob: ['classic'], mgtbl: ['classic'], pool: ['classic'], ring: ['classic']}, eq: {back: 'classic', table: 'classic', dtable: 'classic', ktable: 'classic', tchk: 'wood_d', tboard: 'walnutb', dtile: 'classic', dice: 'classic', frame: 'none', cover: 'plain', lpc: 'classic', unob: 'classic', mgtbl: 'classic', pool: 'classic', ring: 'classic'},
+    owned: {backs: ['classic'], tables: ['classic'], stk: ['s0', 's2', 's12'], tchk: ['wood_d'], tboard: ['walnutb'], dtable: ['classic'], ktable: ['classic'], dtile: ['classic'], dice: ['classic'], frames: ['none'], covers: ['plain'], lpc: ['classic'], unob: ['classic'], mgtbl: ['classic'], pool: ['classic'], ldb: ['classic'], ring: ['classic']}, eq: {back: 'classic', table: 'classic', dtable: 'classic', ktable: 'classic', tchk: 'wood_d', tboard: 'walnutb', dtile: 'classic', dice: 'classic', frame: 'none', cover: 'plain', lpc: 'classic', unob: 'classic', mgtbl: 'classic', pool: 'classic', ring: 'classic'},
     shards: 0, rare: 0, blocked: [], friends: ['حيدر', 'زينب', 'علي الكربلائي', 'مريم', 'أبو حسين'], online: true, sub: null, dm: null, ads: null, notes: [], seenNotes: 0,
     titles: [], title: null, daily: null, stats: {played: 0, won: 0}, ch: {}, club: null, seenRules: false,
     set: {game: 'dealmon', count: 4, slow: false, diff: 'normal'}};
@@ -9818,9 +9826,9 @@ function loadProfile() {
       delete s.owned.packs;
       if (s.gp) { s.shards = (s.shards || 0) + Math.floor(s.gp / 5); } delete s.gp;
       if (typeof s.rare !== 'number') s.rare = 0;
-      for (const k of ['frames', 'covers', 'dice', 'lpc', 'unob', 'mgtbl', 'pool', 'ring']) if (!Array.isArray(s.owned[k])) s.owned[k] = d.owned[k];
+      for (const k of ['frames', 'covers', 'dice', 'lpc', 'unob', 'mgtbl', 'pool', 'ring', 'ldb']) if (!Array.isArray(s.owned[k])) s.owned[k] = d.owned[k];
       if (s.eq && !s.eq.dice) s.eq.dice = 'classic';
-      if (s.eq) for (const k of ['lpc', 'unob', 'mgtbl', 'pool', 'ring']) if (!s.eq[k]) s.eq[k] = 'classic';   // 8.1 the new games' things
+      if (s.eq) for (const k of ['lpc', 'unob', 'mgtbl', 'pool', 'ring', 'ldb']) if (!s.eq[k]) s.eq[k] = 'classic';   // 8.1 the new games' things
       for (const k of ['blocked', 'friends', 'notes']) if (!Array.isArray(s[k])) s[k] = d[k];
       if (s.avv !== 3) { s.avv = 3; s.avi = 0; }   // new picture set
       return Object.assign(d, s);
@@ -11172,8 +11180,8 @@ function renameSheet() {
 }
 
 // ---------- store / possessions item cards ----------
-const KINDS = {backs: ['أشكال الورق', 'back'], stk: ['الملصقات', null], tboard: ['الطاولات', 'tboard'], dtable: ['طاولات الدومنة', 'dtable'], ktable: ['طاولات الخبيثة', 'ktable'], tables: ['خلفيات اللعبة', 'table'], tchk: ['أحجار الطاولي', 'tchk'], dice: ['زهر الطاولي', 'dice'], dtile: ['أحجار الدومنة', 'dtile'], frames: ['إطار البروفايل', 'frame'], covers: ['غلاف البروفايل', 'cover'], lpc: ['أحجار لودو وحية ودرج', 'lpc'], unob: ['ظهر ورق أونو', 'unob'], mgtbl: ['طاولات أونو و21 وسوليتير', 'mgtbl'], pool: ['قماش البليارد', 'pool']};
-const KIND_ONE = {backs: 'شكل ورق', dice: 'زهر طاولي', tboard: 'طاولة طاولي', dtable: 'طاولة دومنة', ktable: 'طاولة خبيثة', tables: 'خلفية لعبة', tchk: 'أحجار طاولي', dtile: 'أحجار دومنة', frames: 'إطار بروفايل', covers: 'غلاف بروفايل', lpc: 'أحجار لودو', unob: 'ظهر أونو', mgtbl: 'طاولة', pool: 'قماش بليارد', ring: 'محبس', boost: 'مسرّع خبرة', stk: 'ملصق'};
+const KINDS = {backs: ['أشكال الورق', 'back'], stk: ['الملصقات', null], tboard: ['الطاولات', 'tboard'], dtable: ['طاولات الدومنة', 'dtable'], ktable: ['طاولات الخبيثة', 'ktable'], tables: ['خلفيات اللعبة', 'table'], tchk: ['أحجار الطاولي', 'tchk'], dice: ['زهر الطاولي', 'dice'], dtile: ['أحجار الدومنة', 'dtile'], frames: ['إطار البروفايل', 'frame'], covers: ['غلاف البروفايل', 'cover'], lpc: ['أحجار لودو وحية ودرج', 'lpc'], unob: ['ظهر ورق أونو', 'unob'], mgtbl: ['طاولات أونو و21 وسوليتير', 'mgtbl'], pool: ['قماش البليارد', 'pool'], ldb: ['لوحات اللودو', 'ldb']};
+const KIND_ONE = {backs: 'شكل ورق', dice: 'زهر طاولي', tboard: 'طاولة طاولي', dtable: 'طاولة دومنة', ktable: 'طاولة خبيثة', tables: 'خلفية لعبة', tchk: 'أحجار طاولي', dtile: 'أحجار دومنة', frames: 'إطار بروفايل', covers: 'غلاف بروفايل', lpc: 'أحجار لودو', unob: 'ظهر أونو', mgtbl: 'طاولة', pool: 'قماش بليارد', ldb: 'لوحة لودو', ring: 'محبس', boost: 'مسرّع خبرة', stk: 'ملصق'};
 function applySkins() { applyTable(PROFILE.eq.table); applyFelts(); markMyAv(); }
 // my profile frame shows around my picture everywhere: home, chats, clubs, the game tables
 function markMyAv(root) {
@@ -11186,10 +11194,10 @@ function markMyAv(root) {
     if (me && f.img && !box.querySelector(':scope > .frpic')) { const o = frOver(f); o.dataset.k = PROFILE.eq.frame; box.classList.add('hasfr'); box.append(o); } });
 }
 try { new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.tagName === 'IMG' || n.querySelector('img'))) markMyAv(n.tagName === 'IMG' ? n.parentNode || document : n); }).observe(document.body, {childList: true, subtree: true}); } catch (e) {}
-const TAB_KINDS = () => Object.entries(KINDS).filter(([k]) => k !== 'dtable' && k !== 'ktable' && k !== 'dice' && !['lpc', 'unob', 'mgtbl', 'pool'].includes(k));   // 8.2 the new games' things live inside the old groups; the rings have their own tab   // the domino/khabitha tables live inside «الطاولات», the dice with the tawla checkers   // the domino and khabitha tables live inside «الطاولات»
-const TABLE_GROUPS = [['tboard', 'طاولات الطاولي'], ['dtable', 'طاولات الدومنة'], ['ktable', 'طاولات الخبيثة'], ['mgtbl', 'طاولات أونو و21 وسوليتير'], ['pool', 'قماش البليارد']];
+const TAB_KINDS = () => Object.entries(KINDS).filter(([k]) => k !== 'dtable' && k !== 'ktable' && k !== 'dice' && !['lpc', 'unob', 'mgtbl', 'pool', 'ldb'].includes(k));   // 8.2 the new games' things live inside the old groups; the rings have their own tab   // the domino/khabitha tables live inside «الطاولات», the dice with the tawla checkers   // the domino and khabitha tables live inside «الطاولات»
+const TABLE_GROUPS = [['tboard', 'طاولات الطاولي'], ['dtable', 'طاولات الدومنة'], ['ktable', 'طاولات الخبيثة'], ['mgtbl', 'طاولات أونو و21 وسوليتير'], ['pool', 'قماش البليارد'], ['ldb', 'لوحات اللودو']];
 const KIND_GROUPS = {tboard: TABLE_GROUPS, tchk: [['tchk', 'أحجار الطاولي'], ['dice', 'زهر الطاولي'], ['lpc', 'أحجار لودو وحية ودرج']], backs: [['backs', 'أشكال الورق'], ['unob', 'ظهر ورق أونو']]};
-const kindSrc = kind => ({dice: DICE, backs: BACKS, tables: TABLES, stk: STK, tchk: TCHK, tboard: TBOARD, dtable: DTABLE, ktable: KTABLE, dtile: DTILE, frames: FRAMES, covers: COVERS, lpc: LPC, unob: UNOB, mgtbl: MGTBL, pool: POOL})[kind];
+const kindSrc = kind => ({dice: DICE, backs: BACKS, tables: TABLES, stk: STK, tchk: TCHK, tboard: TBOARD, dtable: DTABLE, ktable: KTABLE, dtile: DTILE, frames: FRAMES, covers: COVERS, lpc: LPC, unob: UNOB, mgtbl: MGTBL, pool: POOL, ldb: LDB})[kind];
 // the owner's copy: everything in the store is his, money of every kind, the subscription and every medal (to check them all)
 function ownerGrant() {
   if (!window.__OWNER) return;
@@ -14981,7 +14989,7 @@ function ldCheck(S) {
 function ldCell(S, p, i, x) {
   const sd = LD_SIDE[S.side[p]];
   if (x === -1) {   // 8.3 the four holes of each base on the owner's board (their centres, in board squares)
-    const H = {g: [[1.79, 2], [1.79, 3.92], [3.83, 2], [3.83, 3.92]], y: [[1.79, 11.08], [1.79, 13], [3.83, 11.08], [3.83, 13]], r: [[10.96, 2], [10.96, 3.92], [12.92, 2], [12.92, 3.92]], b: [[10.96, 11.08], [10.96, 13], [12.92, 11.08], [12.92, 13]]}[sd.col][i % 4];
+    const H = (ldbNow().holes || {g: [[1.79, 2], [1.79, 3.92], [3.83, 2], [3.83, 3.92]], y: [[1.79, 11.08], [1.79, 13], [3.83, 11.08], [3.83, 13]], r: [[10.96, 2], [10.96, 3.92], [12.92, 2], [12.92, 3.92]], b: [[10.96, 11.08], [10.96, 13], [12.92, 11.08], [12.92, 13]]})[sd.col][i % 4];
     return [H[0] - .5, H[1] - .5]; }
   if (x <= 50) return LD_TRACK[(sd.start + x) % 52];
   if (x <= 55) return sd.lane[x - 51];
@@ -15003,7 +15011,7 @@ function ldBoardSvg(S) {
   // each triangle faces its colour's lane: green comes from the left, yellow from the top, blue from the right, red from the bottom
   const TT = {g: '6,6 6,9 7.5,7.5', y: '6,6 9,6 7.5,7.5', b: '9,6 9,9 7.5,7.5', r: '6,9 9,9 7.5,7.5'};
   LD_SIDE.forEach(s => { g += `<polygon points="${TT[s.col]}" fill="${s.hex}" stroke="#e8c47a" stroke-width=".06"/>`; });
-  const pic = ngImg('ludo_board'); if (pic) return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><image href="${pic}" x="-.333" y="-.333" width="15.633" height="15.667" preserveAspectRatio="none"/></svg>`;
+  const pic = ldbSrc(ldbNow()); if (pic) return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><image href="${pic}" x="-.333" y="-.333" width="15.633" height="15.667" preserveAspectRatio="none"/></svg>`;
   return `<svg viewBox="-.3 -.3 15.6 15.6" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ldw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b2a14"/><stop offset="1" stop-color="#3a1208"/></linearGradient></defs><rect x="-.3" y="-.3" width="15.6" height="15.6" rx=".5" fill="url(#ldw)" stroke="#e8c47a" stroke-width=".12"/>${g}</svg>`;
 }
 let LD_SVG = null;
