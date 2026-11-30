@@ -9958,7 +9958,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.7';
+const APP_VERSION = '9.4.8';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16284,7 +16284,8 @@ const goPlain = i => (GO_T.slice(0, i + 1).filter(t => t === 'p').length) - 1;
 function goStart(S) {
   S.view = 'go'; const G = goP();
   if (!G.seen) { goTokPick(S, () => { G.seen = 1; saveProfile(); goDraw(S); goSync(); setTimeout(() => goLogin(S), 5200); goTalk(S, 'هلا بيك! دوس على GO وارمي الزهر (إذا تبقى دايس يرمي ورا بعض)، اجمع فلوس، وابني معالم بغداد 🏙️', 5000); }); return; }
-  goDraw(S); goSync(); if (!goLogin(S)) goBotsHit(S); else setTimeout(() => goBotsHit(S), 1500); setTimeout(() => goInbox(S), 2500); setTimeout(() => goHitsIn(S), 3500);
+  goDraw(S); goSync(); goLogin(S); goP().hitAt = Date.now();   // 9.4.8 the device no longer hits or robs my city: only the real players do
+  setTimeout(() => goInbox(S), 2500); setTimeout(() => goHitsIn(S), 3500);
 }
 function goTokPick(S, then) {
   mgEl.innerHTML = ''; mgEl.style.background = `center/cover url("${GO_IMG('island')}")`;
@@ -16479,7 +16480,7 @@ async function goRealFoe(G, kind) {
     await Promise.race([netInit(), new Promise((_, r) => setTimeout(r, 2500))]);
     const all = await Promise.race([FBX.get(fbr('rooms/0000/mgo')).then(x => x.val() || {}), new Promise((_, r) => setTimeout(r, 3000))]);
     let fr = {}; try { fr = (typeof RS !== 'undefined' && RS.fr) || {}; } catch (e) {}
-    const L = Object.entries(all).filter(([u, x]) => u !== FB.uid && x && Array.isArray(x.L) && Date.now() - (x.at || 0) < 14 * 864e5 && (kind === 'atk' ? x.L.some(v => v > 0) : (x.cash || 0) > 0));
+    const L = Object.entries(all).filter(([u, x]) => u !== FB.uid && x && Array.isArray(x.L) && Date.now() - (x.at || 0) < 14 * 864e5 && (kind === 'atk' ? x.L.some(v => v > 0) : true));
     if (!L.length) return null;
     const F2 = L.filter(([u]) => fr[u]), pool = F2.length && Math.random() < .7 ? F2 : L, [u, x] = pool[Math.floor(Math.random() * pool.length)];
     return {real: 1, u, name: x.n || 'لاعب', av: x.av || avatarURL('m', 1), city: Math.max(0, x.c || 0), lv: x.L.slice(0, 5).map(v => Math.max(0, Math.min(4, v | 0))), sh: x.sh > 0 ? 1 : 0, cash: x.cash || 0, fr: !!fr[u]};
@@ -16531,7 +16532,7 @@ async function goHeist(S) {
     const grid = h('div', {class: 'goholes'}, ...bags.map(v => h('button', {type: 'button', class: 'gohole', onclick: e => {
       const b = e.currentTarget; if (!left || b.classList.contains('dug')) return; left--; b.classList.add('dug'); b.textContent = v ? `💰 ${goFmt(v)}` : '🪨'; got += v;
       try { SFX.play(v ? 'coin' : 'click', .5); } catch (x) {}
-      if (!left) { if (F.real) got = Math.min(got, F.cash); G.cash += got; goHud(S); if (got) goHitSend(F, {t: 'h', v: got}); goEvAdd(S, 10 * G.mult); note.textContent = got ? `سرقت ${goFmt(got)} 💵 من ${F.name}!` : 'ما طلع شي هالمرة 😅'; btn.hidden = false; }
+      if (!left) { G.cash += got; goHud(S); if (got) goHitSend(F, {t: 'h', v: got}); goEvAdd(S, 10 * G.mult); note.textContent = got ? `سرقت ${goFmt(got)} 💵 من ${F.name}!` : 'ما طلع شي هالمرة 😅'; btn.hidden = false; }
     }}, h('img', {src: GO_IMG('shovel'), alt: ''}))));
     s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `خزنة ${F.name}`, F.real ? h('small', {class: 'golive'}, F.fr ? ' 👥 صديقك' : ' 🌐 لاعب') : '')), grid, note, btn);
   }, {dismiss: false});
@@ -16911,7 +16912,7 @@ window.__go = () => { const G = PROFILE.mgo; return G && {cash: G.cash, rolls: G
 MG.mono = {name: 'مونوبولي GO كشتة', solo: true, players: () => 1, fixed: () => 1, start: goStart,
   rules: ['دوس GO حتى ترمي الزهر وتمشي على اللوحة، وإذا تبقى دايس عليه يرمي ورا بعض. كل خانة تنزل بيها تجيبلك فلوس 💵، والانطلاق يعطي أكثر.', 'المضاعف (×2، ×3، ×5، ×10) يضاعف اللي تربحه، بس ياكل رميات بقدّه. الرميات ترجع وحدة كل 3 دقايق (لحد 50).',
     '🔨 الهدم: تختار معلم من مدينة غيرك وتهدمه وتاخذ فلوس. ⛏️ السرقة: تحفر 3 حفر وتسرق اللي تلكاه. 🛡️ الدرع: يحمي مدينتك من هدمة وحدة (لحد 3 دروع).',
-    'بالفلوس تبني معالم مدينتك: 5 معالم وكل واحد 4 طوابق. تكمّلها تنفتح المدينة الجاية: بغداد، بابل، البصرة، كربلاء والنجف، أربيل، الموصل.', 'انتبه: وانت غايب الغير ممكن يهدمون مدينتك، فخلّي عندك دروع.']};
+    'بالفلوس تبني معالم مدينتك: 5 معالم وكل واحد 4 طوابق. تكمّلها تنفتح المدينة الجاية: بغداد، بابل، البصرة، كربلاء والنجف، أربيل، الموصل.', 'انتبه: وانت غايب أصدقائك واللاعبين ممكن يهدمون مدينتك ويسرقونك، فخلّي عندك دروع. إذا ماكو لاعب تهدمه أو تسرقه يطلعلك الجهاز.']};
 
 // ---------- 8.1 محيبس ----------
 // two teams (1 v 1 up to 10 v 10). The team with the ring hides it in one closed fist; the other team's «بات» opens the fists one by one:
