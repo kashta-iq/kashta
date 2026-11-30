@@ -2217,6 +2217,7 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 .golm{position:absolute;transform:translate(-50%,-82%);cursor:pointer;transition:width .3s}.golm img{width:100%;filter:drop-shadow(0 6px 5px #0006)}
 .golm.none img{filter:grayscale(1) brightness(1.4) opacity(.45)}
 .golst.drop{animation:goStarDrop 1s ease-out;color:#ff6b6b}@keyframes goStarDrop{0%{transform:translateX(-50%) scale(1.8)}100%{transform:translateX(-50%) scale(1)}}
+.golive{display:block;font-size:11px;color:#9fe39f;font-weight:800}
 .golst{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:11px;color:#ffd23a;text-shadow:0 1px 2px #000;white-space:nowrap}
 .golm.boom{animation:goBoom .6s}.golm.boom img{filter:grayscale(.7) brightness(.7)}.golm.blocked::after{content:'🛡️';position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:44px}
 @keyframes goBoom{30%{transform:translate(-50%,-80%) scale(1.15) rotate(-6deg)}60%{transform:translate(-50%,-80%) scale(.9) rotate(5deg)}}
@@ -9957,7 +9958,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.6';
+const APP_VERSION = '9.4.7';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16283,7 +16284,7 @@ const goPlain = i => (GO_T.slice(0, i + 1).filter(t => t === 'p').length) - 1;
 function goStart(S) {
   S.view = 'go'; const G = goP();
   if (!G.seen) { goTokPick(S, () => { G.seen = 1; saveProfile(); goDraw(S); goSync(); setTimeout(() => goLogin(S), 5200); goTalk(S, 'هلا بيك! دوس على GO وارمي الزهر (إذا تبقى دايس يرمي ورا بعض)، اجمع فلوس، وابني معالم بغداد 🏙️', 5000); }); return; }
-  goDraw(S); goSync(); if (!goLogin(S)) goBotsHit(S); else setTimeout(() => goBotsHit(S), 1500); setTimeout(() => goInbox(S), 2500);
+  goDraw(S); goSync(); if (!goLogin(S)) goBotsHit(S); else setTimeout(() => goBotsHit(S), 1500); setTimeout(() => goInbox(S), 2500); setTimeout(() => goHitsIn(S), 3500);
 }
 function goTokPick(S, then) {
   mgEl.innerHTML = ''; mgEl.style.background = `center/cover url("${GO_IMG('island')}")`;
@@ -16392,6 +16393,7 @@ function goHud(S) {
   if (Date.now() % 30000 < 1000) goEvBadge(S);
   if (r) r.textContent = (G.rolls < GO_ROLL_MAX ? `+1 بعد ${Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 60000)}:${String(Math.floor((GO_ROLL_MS - (Date.now() - G.at)) / 1000) % 60).padStart(2, '0')}` : 'كامل');
   if (G.mult > 10 && !goBoost(G)) { G.mult = 1; saveProfile(); }
+  goSyncSoon();
   const cf = goCF(G); if (S.go && S.goCfShown !== cf) { S.goCfShown = cf; S.go.plane.querySelectorAll('.gotile.t-p').forEach(e => { const v = e.querySelector('small'); if (v) v.textContent = goFmt(goVal(G, +e.dataset.i)); }); }
   if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
   const mb = mgEl.querySelector('.gomult'); if (mb) { const on = goBoost(G), l = (G.boost || 0) - Date.now(); mb.classList.toggle('boost', on); mb.dataset.t = on ? `⚡ ${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, '0')}` : ''; }
@@ -16471,26 +16473,57 @@ async function goLuck(S) {
   goHud(S);
 }
 // ---------- the others (the device's players for now; friends come with the online) ----------
+// 9.4.7 online: the hammer and the shovel go to a real player (friends first), and only when there is nobody, to the device
+async function goRealFoe(G, kind) {
+  try {
+    await Promise.race([netInit(), new Promise((_, r) => setTimeout(r, 2500))]);
+    const all = await Promise.race([FBX.get(fbr('rooms/0000/mgo')).then(x => x.val() || {}), new Promise((_, r) => setTimeout(r, 3000))]);
+    let fr = {}; try { fr = (typeof RS !== 'undefined' && RS.fr) || {}; } catch (e) {}
+    const L = Object.entries(all).filter(([u, x]) => u !== FB.uid && x && Array.isArray(x.L) && Date.now() - (x.at || 0) < 14 * 864e5 && (kind === 'atk' ? x.L.some(v => v > 0) : (x.cash || 0) > 0));
+    if (!L.length) return null;
+    const F2 = L.filter(([u]) => fr[u]), pool = F2.length && Math.random() < .7 ? F2 : L, [u, x] = pool[Math.floor(Math.random() * pool.length)];
+    return {real: 1, u, name: x.n || 'لاعب', av: x.av || avatarURL('m', 1), city: Math.max(0, x.c || 0), lv: x.L.slice(0, 5).map(v => Math.max(0, Math.min(4, v | 0))), sh: x.sh > 0 ? 1 : 0, cash: x.cash || 0, fr: !!fr[u]};
+  } catch (e) { return null; }
+}
+// tell the one I hit (he sees it the next time he opens the game)
+function goHitSend(F, rec) { if (!F || !F.real) return; try { FBX.push(fbr(`rooms/0000/mgoh/${F.u}`), Object.assign({n: (PROFILE.name || 'لاعب').slice(0, 20), at: Date.now()}, rec)); } catch (e) {}
+  try { const r = fbr(`rooms/0000/mgo/${F.u}`); if (rec.t === 'a') FBX.get(r).then(x => { const d = x.val(); if (!d || !Array.isArray(d.L)) return; if (rec.b) d.sh = Math.max(0, (d.sh || 0) - 1); else if (d.L[rec.i] > 0) d.L[rec.i]--; FBX.set(r, d); }).catch(() => {});
+    else FBX.get(r).then(x => { const d = x.val(); if (!d) return; d.cash = Math.max(0, (d.cash || 0) - rec.v); FBX.set(r, d); }).catch(() => {}); } catch (e) {} }
+// what the real players did to my city while I was away
+async function goHitsIn(S) {
+  try {
+    await netInit(); const r = fbr(`rooms/0000/mgoh/${FB.uid}`), v = (await FBX.get(r)).val() || {}; const L = Object.values(v).sort((a, b) => a.at - b.at); if (!L.length) return;
+    await FBX.remove(r); const G = goP(), msg = [];
+    for (const x of L.slice(-12)) {
+      if (x.t === 'a') { if (x.b) { G.sh = Math.max(0, (G.sh || 0) - 1); msg.push(`🛡️ ${x.n} حاول يهدم مدينتك، والدرع صدّه`); }
+        else if (G.lv[x.i] > 0) { G.lv[x.i]--; msg.push(`💥 ${x.n} هدم طابق من ${goCityOf(G).lm[x.i]} ⭐⬇`); } else msg.push(`💥 ${x.n} ضرب ${goCityOf(G).lm[x.i]}`); }
+      else if (x.t === 'h') { const v2 = Math.min(G.cash, x.v | 0); G.cash -= v2; msg.push(`⛏️ ${x.n} سرق منك ${goFmt(v2)} 💵`); }
+    }
+    saveProfile(); goHud(S); goSync();
+    await modal((s, close) => s.append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center'}, 'الشلة مرّوا على مدينتك! 😤'), ...msg.map(t => h('p', {style: 'text-align:center'}, t)),
+      h('p', {class: 'hint', style: 'text-align:center'}, 'خلّي عندك دروع 🛡️ ورجع ابني اللي انهدم'), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'تمام')));
+  } catch (e) {}
+}
 function goFoe(G) {
   const n = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)], c = Math.max(0, G.city + Math.floor(Math.random() * 3) - 1);
   return {name: n, av: botAv(n, 1 + Math.floor(Math.random() * 5)), city: c, lv: Array.from({length: 5}, () => Math.floor(Math.random() * 5)), sh: Math.random() < .3 ? 1 : 0, cash: Math.round((800 + Math.random() * 3000) * Math.pow(1.7, c))};
 }
 async function goAttack(S) {
-  const G = goP(), F = goFoe(G); if (F.lv.every(x => !x)) F.lv[2] = 2;
+  const G = goP(), F = (await goRealFoe(G, 'atk')) || goFoe(G); if (F.lv.every(x => !x)) F.lv[2] = 2;
   try { SFX.play('chk', .5); } catch (e) {}
   await modal((s, close) => {
     const isl = goIsland(F.city % GO_CITY.length, F.lv, (i, el) => {
       if (!F.lv[i] || s._done) return; s._done = true;
-      if (F.sh) { el.closest('.goisl').classList.add('shielded'); F.sh = 0; try { SFX.play('no', .6); } catch (x) {} const v = Math.round(60 * goCF(G)) * G.mult; G.cash += v; note.textContent = `🛡️ ${F.name} عنده درع! صدّ الهدم. خذ ${goFmt(v)} عالمحاولة`; goEvAdd(S, 5 * G.mult); }
-      else { el.classList.add('boom'); F.lv[i]--; { const L = F.lv[i], st = el.querySelector('.golst'); if (st) { st.textContent = '★'.repeat(L) + '☆'.repeat(4 - L); st.classList.add('drop'); } setTimeout(() => { el.style.width = (+el.dataset.w * (.72 + .07 * L)) + '%'; if (!L) el.classList.add('none'); }, 700); } const v = Math.round(300 * goCF(G)) * G.mult; G.cash += v; note.textContent = `💥 هدمت ${GO_CITY[F.city % GO_CITY.length].lm[i]} مال ${F.name} ونزل نجمة ⭐⬇ +${goFmt(v)} 💵`; goEvAdd(S, 10 * G.mult); try { SFX.play('hitchk', .7); } catch (e) {} }
+      if (F.sh) { el.closest('.goisl').classList.add('shielded'); F.sh = 0; try { SFX.play('no', .6); } catch (x) {} const v = Math.round(60 * goCF(G)) * G.mult; G.cash += v; note.textContent = `🛡️ ${F.name} عنده درع! صدّ الهدم. خذ ${goFmt(v)} عالمحاولة`; goEvAdd(S, 5 * G.mult); goHitSend(F, {t: 'a', i, b: 1}); }
+      else { el.classList.add('boom'); F.lv[i]--; goHitSend(F, {t: 'a', i, b: 0}); { const L = F.lv[i], st = el.querySelector('.golst'); if (st) { st.textContent = '★'.repeat(L) + '☆'.repeat(4 - L); st.classList.add('drop'); } setTimeout(() => { el.style.width = (+el.dataset.w * (.72 + .07 * L)) + '%'; if (!L) el.classList.add('none'); }, 700); } const v = Math.round(300 * goCF(G)) * G.mult; G.cash += v; note.textContent = `💥 هدمت ${GO_CITY[F.city % GO_CITY.length].lm[i]} مال ${F.name} ونزل نجمة ⭐⬇ +${goFmt(v)} 💵`; goEvAdd(S, 10 * G.mult); try { SFX.play('hitchk', .7); } catch (e) {} }
       goHud(S); btn.hidden = false;
     });
     const note = h('p', {class: 'gonote'}, 'اضغط على معلم حتى تهدمه 🔨'), btn = h('button', {type: 'button', class: 'btn gold', style: 'width:100%', hidden: true, onclick: () => close()}, 'تمام');
-    s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `مدينة ${F.name}: ${GO_CITY[F.city % GO_CITY.length].n}`), h('img', {class: 'gohm', src: GO_IMG('hammer'), alt: ''})), isl, note, btn);
+    s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `مدينة ${F.name}: ${GO_CITY[F.city % GO_CITY.length].n}`, F.real ? h('small', {class: 'golive'}, F.fr ? ' 👥 صديقك' : ' 🌐 لاعب') : ''), h('img', {class: 'gohm', src: GO_IMG('hammer'), alt: ''})), isl, note, btn);
   }, {dismiss: false});
 }
 async function goHeist(S) {
-  const G = goP(), F = goFoe(G), cf = goCF(G);
+  const G = goP(), F = (await goRealFoe(G, 'heist')) || goFoe(G), cf = goCF(G);
   const bags = moShuf([3, 2, 2, 1, 1, 1, 0, 0, 0].map(k => k ? Math.round(k * 120 * cf) * G.mult : 0));
   await modal((s, close) => {
     let left = 3, got = 0;
@@ -16498,9 +16531,9 @@ async function goHeist(S) {
     const grid = h('div', {class: 'goholes'}, ...bags.map(v => h('button', {type: 'button', class: 'gohole', onclick: e => {
       const b = e.currentTarget; if (!left || b.classList.contains('dug')) return; left--; b.classList.add('dug'); b.textContent = v ? `💰 ${goFmt(v)}` : '🪨'; got += v;
       try { SFX.play(v ? 'coin' : 'click', .5); } catch (x) {}
-      if (!left) { G.cash += got; goHud(S); goEvAdd(S, 10 * G.mult); note.textContent = got ? `سرقت ${goFmt(got)} 💵 من ${F.name}!` : 'ما طلع شي هالمرة 😅'; btn.hidden = false; }
+      if (!left) { if (F.real) got = Math.min(got, F.cash); G.cash += got; goHud(S); if (got) goHitSend(F, {t: 'h', v: got}); goEvAdd(S, 10 * G.mult); note.textContent = got ? `سرقت ${goFmt(got)} 💵 من ${F.name}!` : 'ما طلع شي هالمرة 😅'; btn.hidden = false; }
     }}, h('img', {src: GO_IMG('shovel'), alt: ''}))));
-    s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `خزنة ${F.name}`)), grid, note, btn);
+    s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `خزنة ${F.name}`, F.real ? h('small', {class: 'golive'}, F.fr ? ' 👥 صديقك' : ' 🌐 لاعب') : '')), grid, note, btn);
   }, {dismiss: false});
 }
 // while I was away the others hit my city (a shield stops one hit)
@@ -16790,7 +16823,9 @@ function goShop(S) {
 }
 // my progress goes up so my friends see how far I got (city, floors built)
 const goLevel = G => G.city * 20 + G.lv.reduce((a, x) => a + x, 0) + 1;
-async function goSync() { try { const G = goP(); await netInit(); await FBX.set(fbr(`rooms/0000/mgo/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), c: G.city, lv: goLevel(G), at: Date.now()}); } catch (e) {} }
+async function goSync() { try { const G = goP(); await netInit(); await FBX.set(fbr(`rooms/0000/mgo/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), c: G.city, lv: goLevel(G), L: G.lv.slice(), sh: G.sh || 0, cash: Math.round(G.cash), at: Date.now()}); } catch (e) {} }
+// keep what the others see fresh (at most every 20 s while playing)
+function goSyncSoon() { const t = Date.now(); if (t - (goSyncSoon.t || 0) < 20000) return; goSyncSoon.t = t; goSync(); }
 function goFriends(S) {
   try { rsStart(); } catch (e) {}
   modal(async (s, close) => {
@@ -16866,6 +16901,7 @@ window.__goSt = () => [MGS.goBusy, MGS.goAuto, MGS.view, goP().jail];
 window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(d.sx), Math.round(d.sy)]}; }); };
 window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
+window.__goHitsT = async () => { await netInit(); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'h', v: 100, n: 'X', at: Date.now()}); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'a', i: 0, b: 0, n: 'Y', at: Date.now()}); goHitsIn(MGS); };
 window.__goIslT = ci => modal(s => s.append(goIsland(ci, [4, 3, 2, 1, 4])));
 window.__goHopT = (a, b) => goHop(MGS, a, b);
 window.addEventListener('resize', () => { try { if (MGS && MGS.go) MGS.go.cw = 0; } catch (e) {} });
