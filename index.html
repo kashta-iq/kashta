@@ -9958,7 +9958,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.11';
+const APP_VERSION = '9.4.12';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -10484,7 +10484,7 @@ function missionsSheet() {
 }
 // ---------- 9.4.10 the top players: only the real ones (everyone who opened كشتة), by level ----------
 const TOP_NAMES = ['أبو علي', 'سجاد', 'زهراء', 'مرتضى', 'نور', 'حيدر', 'زينب', 'علي الكربلائي', 'مريم', 'أبو حسين', 'سارة', 'مصطفى', 'هبة', 'كرار', 'رسل', 'أمير', 'دعاء', 'ياسر', 'فاطمة', 'حسام'];   // device names elsewhere
-const TOP_FAKE = new Set(['T', 'T0', 'T1', 'P0', 'P1', 'P2', 'ك', 'اختبار', 'تجربة', 'Tester', 'تست-خطأ']);
+const TOP_FAKE = new Set(['T', 'T0', 'T1', 'P0', 'P1', 'P2', 'D0', 'D1', 'ك', 'لاعب', 'اختبار', 'تجربة', 'Tester', 'تست-خطأ']);
 function topPlayersSheet() {
   return modal(async (s, close) => {
     const box = h('div', {class: 'lb'}, h('p', {class: 'hint', style: 'text-align:center'}, '⏳ جاي يجيب اللاعبين…'));
@@ -10495,14 +10495,14 @@ function topPlayersSheet() {
     try {
       await netInit(); try { await FBX.update(fbr(`${HUB}/u/${FB.uid}`), {n: PROFILE.name || 'لاعب', av: rcSmallAv(), lvl: myL, at: Date.now()}); } catch (e) {}
       const all = (await FBX.get(fbr(`${HUB}/u`))).val() || {};
-      L = Object.entries(all).filter(([u, x]) => x && x.lvl > 0 && x.n && !TOP_FAKE.has(String(x.n).trim()) && Date.now() - (x.at || 0) < 60 * 864e5)
-        .map(([u, x]) => ({u, n: x.n, lvl: x.lvl, av: x.av || avatarURL('m', 1), me: u === FB.uid}));
+      L = Object.entries(all).filter(([u, x]) => x && x.n && !TOP_FAKE.has(String(x.n).trim()) && (x.at == null || Date.now() - x.at < 90 * 864e5))
+        .map(([u, x]) => ({u, n: x.n, lvl: x.lvl == null ? -1 : x.lvl, av: x.av || avatarURL('m', 1), me: u === FB.uid}));   // -1: hasn't opened the new version yet (level not known)
     } catch (e) {}
     if (!L.some(x => x.me)) L.push({n: PROFILE.name || 'أنا', lvl: myL, av: myAvatar(), me: true});
     L.sort((a, b) => b.lvl - a.lvl); box.innerHTML = '';
     L.slice(0, 50).forEach((x, i) => box.append(h('button', {type: 'button', class: 'rank' + (x.me ? ' me' : ''), onclick: () => x.me ? (close(), goTab('settings')) : playerSheet({n: x.n, av: x.av, lvl: x.lvl})},
-      h('span', {class: 'r'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1), h('img', {src: x.av, alt: ''}), h('span', {}, x.n), h('b', {class: 'lvb'}, 'مستوى ' + x.lvl))));
-    if (L.length < 2) box.append(h('p', {class: 'hint', style: 'text-align:center'}, 'باقي الشلة يبينون هنا أول ما يحدثون اللعبة ويفتحوها.'));
+      h('span', {class: 'r'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1), h('img', {src: x.av, alt: ''}), h('span', {}, x.n), h('b', {class: 'lvb'}, x.lvl < 0 ? 'مستوى ؟' : 'مستوى ' + x.lvl))));
+    if (L.some(x => x.lvl < 0)) box.append(h('p', {class: 'hint', style: 'text-align:center'}, '«مستوى ؟» = بعده ما فتح النسخة الجديدة، يبين مستواه أول ما يفتحها.'));
   });
 }
 function topClubsSheet() {
