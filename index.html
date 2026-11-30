@@ -2205,7 +2205,7 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 .gobar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 14px;background:linear-gradient(#fff0,#fff3 30%,#f3e6c4);align-self:stretch;z-index:5}
 .gogo{width:120px;height:120px;border-radius:26px;border:5px solid #fff;background:linear-gradient(#ff6a3d,#d2361a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(45deg);box-shadow:0 6px 0 #8f1f0b,0 10px 18px #0006;margin:-30px 0 4px}
 .gogo>*{transform:rotate(-45deg)}.gogo b{font-size:42px;line-height:1;font-weight:900;letter-spacing:1px}.gogo small{font-size:12px;font-weight:800;white-space:nowrap}
-.gogo:active,.gogo.hold{transform:rotate(45deg) translateY(4px);box-shadow:0 2px 0 #8f1f0b}.gogo{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gogo:active,.gogo.hold{transform:rotate(45deg) translateY(4px);box-shadow:0 2px 0 #8f1f0b}.gogo{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.gogo *{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .gomult,.gocity{width:76px;border-radius:16px;border:3px solid #fff;background:#3a6fd8;color:#fff;display:flex;flex-direction:column;align-items:center;padding:6px 2px;box-shadow:0 4px 0 #1f3f8a}
 .gomult b{font-size:24px}.gomult small,.gocity b{font-size:11px}.gocity{background:#2e9b4b;box-shadow:0 4px 0 #1b5e20}.gocity img{width:48px}
 .gotalk{position:absolute;left:8px;right:8px;bottom:170px;display:flex;align-items:flex-end;gap:6px;z-index:9;pointer-events:none;animation:moIn .25s}
@@ -9958,7 +9958,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.9';
+const APP_VERSION = '9.4.10';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -10482,16 +10482,27 @@ function missionsSheet() {
     draw();
   });
 }
-// ---------- leaderboards (sample players until the server) ----------
-const TOP_NAMES = ['أبو علي', 'سجاد', 'زهراء', 'مرتضى', 'نور', 'حيدر', 'زينب', 'علي الكربلائي', 'مريم', 'أبو حسين', 'سارة', 'مصطفى', 'هبة', 'كرار', 'رسل', 'أمير', 'دعاء', 'ياسر', 'فاطمة', 'حسام'];
+// ---------- 9.4.10 the top players: only the real ones (everyone who opened كشتة), by level ----------
+const TOP_NAMES = ['أبو علي', 'سجاد', 'زهراء', 'مرتضى', 'نور', 'حيدر', 'زينب', 'علي الكربلائي', 'مريم', 'أبو حسين', 'سارة', 'مصطفى', 'هبة', 'كرار', 'رسل', 'أمير', 'دعاء', 'ياسر', 'فاطمة', 'حسام'];   // device names elsewhere
+const TOP_FAKE = new Set(['T', 'T0', 'T1', 'P0', 'P1', 'P2', 'ك', 'اختبار', 'تجربة', 'Tester', 'تست-خطأ']);
 function topPlayersSheet() {
-  const me = {n: PROFILE.name || 'أنا', lvl: levelOf(PROFILE.xp).L, av: myAvatar(), me: true};
-  const list = TOP_NAMES.map((n, i) => ({n, lvl: 62 - i * 3 + (n.length % 3), av: avatarURL(isGirl(n) || ['زهراء', 'نور', 'رسل', 'دعاء', 'فاطمة'].includes(n) ? 'f' : 'm', i + 1)})).concat([me]).sort((a, b) => b.lvl - a.lvl);
-  return modal((s, close) => {
-    s.append(h('h3', {style: 'text-align:center'}, '🏆 أفضل اللاعبين'), h('p', {class: 'hint', style: 'text-align:center'}, 'الترتيب حسب المستوى (تجريبي لحد ما نربط السيرفر)'),
-      h('div', {class: 'lb'}, list.map((x, i) => h('button', {type: 'button', class: 'rank' + (x.me ? ' me' : ''), onclick: () => x.me ? (close(), goTab('settings')) : playerSheet({n: x.n, av: x.av, lvl: x.lvl})},
-        h('span', {class: 'r'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1), h('img', {src: x.av, alt: ''}), h('span', {}, x.n), h('b', {class: 'lvb'}, 'مستوى ' + x.lvl)))),
+  return modal(async (s, close) => {
+    const box = h('div', {class: 'lb'}, h('p', {class: 'hint', style: 'text-align:center'}, '⏳ جاي يجيب اللاعبين…'));
+    s.append(h('h3', {style: 'text-align:center'}, '🏆 أفضل اللاعبين'), h('p', {class: 'hint', style: 'text-align:center'}, 'لاعبين كشتة الحقيقيين، الترتيب حسب المستوى'), box,
       h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع'));
+    const myL = levelOf(PROFILE.xp).L;
+    let L = [];
+    try {
+      await netInit(); try { await FBX.update(fbr(`${HUB}/u/${FB.uid}`), {n: PROFILE.name || 'لاعب', av: rcSmallAv(), lvl: myL, at: Date.now()}); } catch (e) {}
+      const all = (await FBX.get(fbr(`${HUB}/u`))).val() || {};
+      L = Object.entries(all).filter(([u, x]) => x && x.lvl > 0 && x.n && !TOP_FAKE.has(String(x.n).trim()) && Date.now() - (x.at || 0) < 60 * 864e5)
+        .map(([u, x]) => ({u, n: x.n, lvl: x.lvl, av: x.av || avatarURL('m', 1), me: u === FB.uid}));
+    } catch (e) {}
+    if (!L.some(x => x.me)) L.push({n: PROFILE.name || 'أنا', lvl: myL, av: myAvatar(), me: true});
+    L.sort((a, b) => b.lvl - a.lvl); box.innerHTML = '';
+    L.slice(0, 50).forEach((x, i) => box.append(h('button', {type: 'button', class: 'rank' + (x.me ? ' me' : ''), onclick: () => x.me ? (close(), goTab('settings')) : playerSheet({n: x.n, av: x.av, lvl: x.lvl})},
+      h('span', {class: 'r'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1), h('img', {src: x.av, alt: ''}), h('span', {}, x.n), h('b', {class: 'lvb'}, 'مستوى ' + x.lvl))));
+    if (L.length < 2) box.append(h('p', {class: 'hint', style: 'text-align:center'}, 'باقي الشلة يبينون هنا أول ما يحدثون اللعبة ويفتحوها.'));
   });
 }
 function topClubsSheet() {
@@ -14077,7 +14088,7 @@ async function rsStart() {
   if (RS.on) return; try { await netInit(); } catch (e) { return; }
   RS.on = true; RS.me = FB.uid;
   const meRef = fbr(`${HUB}/u/${FB.uid}`), onRef = fbr(`${HUB}/u/${FB.uid}/on`);
-  FBX.update(meRef, {n: PROFILE.name || 'لاعب', av: rcSmallAv(), club: PROFILE.rclub || null, id: PROFILE.id || null});
+  FBX.update(meRef, {n: PROFILE.name || 'لاعب', av: rcSmallAv(), club: PROFILE.rclub || null, id: PROFILE.id || null, lvl: levelOf(PROFILE.xp).L, at: Date.now()});
   RS.offs.push(FBX.onValue(fbr('.info/connected'), s => { if (s.val() === true) { FBX.onDisconnect(onRef).set(false); FBX.set(onRef, true); } }));
   const re = () => { try { if (TAB === 'home') drawHome(); } catch (e) {} if (RS.redraw) try { RS.redraw(); } catch (e) {} };
   RS.offs.push(FBX.onValue(fbr(`${HUB}/f/${FB.uid}`), s => { RS.fr = s.val() || {}; rsWatchOn(); re(); }));
@@ -16363,9 +16374,9 @@ function goGoBtn(S) {
   const b = h('button', {type: 'button', class: 'gogo'}, h('img', {src: GO_IMG('tb_roll'), alt: ''}), h('b', {}, 'دوس'));
   let tm = null, longp = false;
   const auto = async () => { b.classList.add('auto'); b.querySelector('b').textContent = 'تلقائي'; while (S.goAuto && mgAlive(S) && S.view === 'go') { if (!S.goBusy && !document.querySelector('.ov:not([hidden])')) { if (goP().rolls <= 0) { S.goAuto = false; await goRoll(S); break; } await goRoll(S); } await arcWait(150); } S.goAuto = false; b.classList.remove('auto'); b.querySelector('b').textContent = 'دوس'; };
-  b.addEventListener('pointerdown', e => { e.preventDefault(); longp = false; if (S.goAuto) { S.goAuto = false; longp = true; return; } b.classList.add('hold'); tm = setTimeout(() => { longp = true; S.goAuto = true; auto(); }, 650); });
+  b.addEventListener('pointerdown', e => { e.preventDefault(); longp = false; if (S.goAuto) { S.goAuto = false; longp = true; return; } b.classList.add('hold'); try { b.setPointerCapture(e.pointerId); } catch (x) {} tm = setTimeout(() => { longp = true; b.classList.remove('hold'); S.goAuto = true; try { navigator.vibrate && navigator.vibrate(40); } catch (x) {} auto(); }, 500); });
   const up = () => { clearTimeout(tm); b.classList.remove('hold'); if (!longp && !S.goAuto) goRoll(S); longp = true; };
-  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => { clearTimeout(tm); b.classList.remove('hold'); longp = true; });
+  b.addEventListener('pointerup', up); b.addEventListener('touchend', up); b.addEventListener('pointercancel', () => {});   // 9.4.10 the phone cancels a long touch by itself: the hold goes on (the timer decides)
   b.addEventListener('contextmenu', e => e.preventDefault());
   return b;
 }
