@@ -9957,7 +9957,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.5';
+const APP_VERSION = '9.4.6';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15656,7 +15656,7 @@ function arcMap(S) {
   let d = ''; for (let lv = 1; lv <= ARC_N; lv++) { const [x, y] = pos(lv); if (lv === 1) d = `M${x} ${y}`; else { const [px, py] = pos(lv - 1); d += ` C${px} ${py - STEP / 2} ${x} ${y + STEP / 2} ${x} ${y}`; } }
   road.innerHTML = `<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="${d}" fill="none" stroke="rgba(30,12,4,.55)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:34px"/><path d="${d}" fill="none" stroke="#e8be64" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px;opacity:.75"/></svg>`;
   for (let lv = 1; lv <= ARC_N; lv++) {
-    const st = A.st[lv] || 0, open = lv <= A.lv, b = arcBoss(lv), [x, y] = pos(lv);
+    const st = A.st[lv] || 0, open = lv <= A.lv || !!window.__OWNER, b = arcBoss(lv), [x, y] = pos(lv);
     road.append(h('button', {type: 'button', class: 'arcnode' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), style: `left:${x}%;top:${y}px`, onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
       b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, String(lv)), open && st ? h('small', {}, '★'.repeat(st) + '☆'.repeat(3 - st)) : '', b ? h('em', {}, ARC_BOSS[b - 1]) : ''));
   }
@@ -15667,7 +15667,7 @@ function arcMap(S) {
   const cur = road.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 50);
 }
 function arcIntro(S, lv) {
-  if (lives().n <= 0) return arcRefill(() => arcIntro(S, lv));
+  if (lives().n <= 0 && !window.__OWNER) return arcRefill(() => arcIntro(S, lv));
   const L = S.g === 'zalabia' ? zlLevel(lv) : dbLevel(lv), b = arcBoss(lv);
   modal((s, close) => {
     s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, ARC_BOSS[b - 1]), h('small', {}, 'زعيم المرحلة: اغلبه إذا تكدر 😏')) : '',
@@ -16623,12 +16623,13 @@ function goCardSheet(S, si, i, back) {
   modal((s, close) => {
     const big = goCardEl(si, i, n > 0); big.classList.add('big');
     s.append(big, h('p', {style: 'text-align:center;font-weight:800'}, n ? `عندك ${n}` + (n > 1 ? ` (${n - 1} زايدة)` : '') : 'ما عندك هاي البطاقة'));
-    const F = goFrList(), box = h('div', {class: 'frlist'});
+    const F = goFrList(), box = h('div', {class: 'frlist'}), rare = goStarsOf(si, i) >= 5;
+    if (rare) s.append(h('p', {class: 'hint', style: 'text-align:center;color:#ffd54a'}, '⭐ بطاقة نادرة: ما تنهدى وما تنطلب، تجي بس من الظرف الأزرق'));
     const pick = (label, fn) => { box.innerHTML = ''; if (!F.length) return box.append(h('p', {class: 'hint', style: 'text-align:center'}, 'بعد ما عندك أصدقاء باللعبة.'));
       F.forEach(f => box.append(h('div', {class: 'fr'}, h('span', {class: 'fp'}, h('img', {src: f.av, alt: ''})), h('div', {}, h('b', {}, f.n)), h('button', {type: 'button', class: 'btn gold', onclick: async e => { e.target.disabled = true; await fn(f); }}, label)))); };
-    if (n > 1) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اهدي 🎁', async f => {
+    if (n > 1 && !rare) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اهدي 🎁', async f => {
       try { await netInit(); if ((G.alb[id] || 0) < 2) return toast('ما عندك زايدة'); await FBX.push(fbr(`rooms/0000/mgog/${f.u}`), {si, i, from: PROFILE.name || 'صديق', at: Date.now()}); G.alb[id]--; saveProfile(); toast(`وصلت البطاقة لـ${f.n} 🎁`); close(); back && back(); } catch (x) { toast('ما وصلت (النت؟)'); } })}, '🎁 اهدي بطاقة لصديق'));
-    if (!n) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اطلب 🙏', async f => {
+    if (!n && !rare) s.append(h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => pick('اطلب 🙏', async f => {
       try { await netInit(); await FBX.push(fbr(`rooms/0000/mgor/${f.u}`), {si, i, from: FB.uid, n: PROFILE.name || 'صديق', at: Date.now()}); toast(`انرسل الطلب لـ${f.n}`); } catch (x) { toast('ما انرسل (النت؟)'); } })}, '🙏 اطلب البطاقة من أصدقائك'));
     s.append(box, h('button', {type: 'button', class: 'btn', style: 'width:100%;margin-top:6px', onclick: () => close()}, 'رجوع'));
   });
@@ -16638,14 +16639,14 @@ async function goInbox(S) {
   try {
     await netInit(); const G = goAlb();
     const gr = fbr(`rooms/0000/mgog/${FB.uid}`), gv = (await FBX.get(gr)).val() || {};
-    const got = Object.values(gv).filter(x => GO_SETS[x.si] && GO_SETS[x.si].c[x.i]);
+    const got = Object.values(gv).filter(x => GO_SETS[x.si] && GO_SETS[x.si].c[x.i] && goStarsOf(x.si, x.i) < 5);
     if (got.length) { await FBX.remove(gr); got.forEach(x => { G.alb[`${x.si}_${x.i}`] = (G.alb[`${x.si}_${x.i}`] || 0) + 1; }); saveProfile();
       await modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🎁 وصلتك هدايا'), h('div', {class: 'gocards'}, ...got.map(x => { const e = goCardEl(x.si, x.i, true); e.append(h('em', {class: 'new'}, x.from)); return e; })),
         h('button', {type: 'button', class: 'btn gold', style: 'width:100%;margin-top:8px', onclick: () => close()}, 'تسلم إيدهم'))); }
     const rr = fbr(`rooms/0000/mgor/${FB.uid}`), rv = (await FBX.get(rr)).val() || {};
     for (const [k, x] of Object.entries(rv)) {
       await FBX.remove(fbr(`rooms/0000/mgor/${FB.uid}/${k}`));
-      const id = `${x.si}_${x.i}`; if (!GO_SETS[x.si] || (G.alb[id] || 0) < 2 || Date.now() - x.at > 3 * 864e5) continue;
+      const id = `${x.si}_${x.i}`; if (!GO_SETS[x.si] || goStarsOf(x.si, x.i) >= 5 || (G.alb[id] || 0) < 2 || Date.now() - x.at > 3 * 864e5) continue;
       const ok = await modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, `🙏 ${x.n} يطلب منك بطاقة`), goCardEl(x.si, x.i, true), h('p', {style: 'text-align:center'}, `عندك ${G.alb[id]}`),
         h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => close(true)}, 'اهديها 🎁'), h('button', {type: 'button', class: 'btn', onclick: () => close(false)}, 'لا'))));
       if (ok) { await FBX.push(fbr(`rooms/0000/mgog/${x.from}`), {si: x.si, i: x.i, from: PROFILE.name || 'صديق', at: Date.now()}); G.alb[id]--; saveProfile(); toast(`وصلت لـ${x.n} 🎁`); }
@@ -16816,7 +16817,6 @@ function goDecor(plane, S) {
   // the camera looks from the bottom-left corner: on those two sides (in front of the board) only low things, so nothing stands over the squares
   const front = (x, y) => y > W - 1 || x < 1;
   const add = (k, x, y, sz) => { if (front(x, y)) { if (['house', 'tree', 'palm', 'bus', 'fountain'].includes(k)) { k = k === 'bus' ? 'taxi' : Math.random() < .6 ? 'bush' : 'lamp'; } sz = k === 'lamp' ? 14 : Math.min(sz, 38); } D.push({k, x, y, w: sz}); };
-  plane.append(h('i', {class: 'goroad', style: `left:${-185}px;top:${-185}px;width:${W + 370}px;height:${W + 370}px`}));
   const ring = (d, step, fn) => { for (let t = -d; t <= W + d; t += step) { fn(t, -d); fn(t, W + d); fn(-d, t); fn(W + d, t); } };
   ring(115, 80, (x, y) => { const k = Math.random() < .55 ? 'palm' : Math.random() < .7 ? 'tree' : 'lamp'; add(k, x + R(-8, 8), y + R(-8, 8), k === 'lamp' ? 18 : R(40, 52)); });
   ring(250, 100, (x, y) => add(['house', 'house', 'palm', 'tree', 'bush', 'fountain'][Math.floor(Math.random() * 6)], x + R(-14, 14), y + R(-14, 14), R(70, 96)));
@@ -16833,13 +16833,23 @@ function goProject(S) {
   if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); const vis = [];
   const M = new DOMMatrix(g.plane.style.transform || undefined);
-  const W = cw, H = ch, ox = W / 2, oy = H * .35, d = 1100, sc = M.a ? Math.hypot(M.m11, M.m12, M.m13) : 1;
+  const W0 = GO_CELL * GO_N, W = cw, H = ch, ox = W / 2, oy = H * .35, d = 1100, sc = M.a ? Math.hypot(M.m11, M.m12, M.m13) : 1;
   const P = (x, y) => { const p = M.transformPoint(new DOMPoint(x, y, 0)); const f = d / (d - p.z); return [ox + (p.x - ox) * f, oy + (p.y - oy) * f, f]; };
   for (const D of S.goDec) {
     const [X, Y, f] = P(D.x, D.y), w = D.w * sc * f;
     D.on = !(f > 1.3 || f <= 0 || X < -150 || X > W + 150 || Y < -60 || Y > H + 260); if (!D.on) continue;
     D.sx = X; D.sy = Y; D.sw = w; vis.push(D);
   }
+  // the street around the board, drawn here too (as one big tilted piece it vanished now and then)
+  { const A = -185, B = W0 + 185, R = 46, N = 22, sides = [[A, A, B, A + R], [A, B - R, B, B], [A, A + R, A + R, B - R], [B - R, A + R, B, B - R]];
+    ctx.fillStyle = '#8a8f96'; ctx.strokeStyle = '#f5f5f5'; ctx.lineCap = 'butt';
+    for (const [x0, y0, x1, y1] of sides) { const hz = x1 - x0 > y1 - y0;
+      for (let k = 0; k < N; k++) { const a = k / N, b = (k + 1) / N;
+        const q = hz ? [[x0 + (x1 - x0) * a, y0], [x0 + (x1 - x0) * b, y0], [x0 + (x1 - x0) * b, y1], [x0 + (x1 - x0) * a, y1]] : [[x0, y0 + (y1 - y0) * a], [x1, y0 + (y1 - y0) * a], [x1, y0 + (y1 - y0) * b], [x0, y0 + (y1 - y0) * b]];
+        const Q = q.map(([x, y]) => P(x, y)); if (Q.some(p => p[2] <= 0 || p[2] > 2.2)) continue;
+        ctx.beginPath(); ctx.moveTo(Q[0][0], Q[0][1]); for (let j = 1; j < 4; j++) ctx.lineTo(Q[j][0], Q[j][1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a8f96'; ctx.lineWidth = 1; ctx.stroke();
+        if (k % 2) { const m = hz ? [[q[0][0], (y0 + y1) / 2], [q[1][0], (y0 + y1) / 2]] : [[(x0 + x1) / 2, q[0][1]], [(x0 + x1) / 2, q[2][1]]], M2 = m.map(([x, y]) => P(x, y));
+          ctx.beginPath(); ctx.moveTo(M2[0][0], M2[0][1]); ctx.lineTo(M2[1][0], M2[1][1]); ctx.strokeStyle = '#f5f5f5'; ctx.lineWidth = Math.max(1, 3 * sc * M2[0][2]); ctx.stroke(); } } } }
   vis.sort((a, b) => a.sy - b.sy);
   for (const D of vis) { const im = D.im; if (!im.complete || !im.naturalWidth) continue; const hh = D.sw * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, D.sx - D.sw / 2, D.sy - D.sw * 1.05, D.sw, hh); }
 }
