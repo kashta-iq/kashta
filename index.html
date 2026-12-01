@@ -2253,8 +2253,8 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 /* the prize wheel */
 .sheet.gowhs{background:radial-gradient(circle at 50% 30%,#3a6fd8,#14245a)!important;text-align:center}
 .gowtitle{font-size:30px!important;color:#ffe24d!important;-webkit-text-stroke:1.5px #7a4a00;text-shadow:0 3px 0 #7a4a00!important;margin:4px 0 8px!important}
-.gowbox{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:6px auto 10px}
-.gowheel{position:absolute;inset:0;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 5px #ffd54a,0 10px 24px #0008;transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}
+.gowbox{position:relative;width:min(80vw,310px);aspect-ratio:533/628;margin:6px auto 10px}.gowframe{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 12px #0008)}
+.gowheel{position:absolute;left:15.13%;top:19.14%;width:73.11%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}
 .gowl{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
 .gowl span{position:absolute;left:50%;top:10%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1}
 .gowl small{font-size:12px;font-weight:900;color:#fff;-webkit-text-stroke:.5px #000;text-shadow:0 1px 2px #000;margin-top:2px}
@@ -2264,6 +2264,7 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 /* the event page, Monopoly-GO style */
 .sheet.goevx{background:#1d2a5c!important;border:7px solid #d1533d;border-radius:46% 46% 22px 22px / 18% 18% 22px 22px;padding:0 10px 12px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column}
 .goevt{font-size:40px;font-weight:900;text-align:center;color:#c9f28d;-webkit-text-stroke:2px #5a3a1a;text-shadow:0 3px 0 #5a3a1a,0 6px 0 #3a2410,0 10px 14px #0008;margin:14px 0 2px;line-height:1.1}
+.goevtimg{display:block;width:88%;margin:14px auto 4px;filter:drop-shadow(0 6px 8px #0008)}
 .goevtime{align-self:center;background:#0009;color:#fff;border-radius:12px;padding:3px 14px;font-weight:800;font-size:14px}
 .goevscene{position:relative;margin:8px -10px 0;height:170px;background:center/cover no-repeat;border-top:4px solid #0003;border-bottom:4px solid #0003;flex:none}
 .goevtrack{position:absolute;left:14px;right:14px;bottom:30px;display:flex;align-items:center;gap:0}
@@ -2271,7 +2272,7 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 .goevtrack .nx{background-color:#ffd54a;font-size:13px;font-weight:900;color:#5a2a00;text-align:center;line-height:1.1}
 .goevtrack .bar{flex:1;height:22px;background:#0008;border-radius:0;margin:0 -6px;position:relative;overflow:hidden}
 .goevtrack .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#3fd2ff,#08a8e0)}
-.goevtrack .bar b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
+.goevtrack .bar b{position:absolute;inset:0;direction:ltr;display:grid;place-items:center;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
 .goevpts{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:#0009;color:#fff;border-radius:10px;padding:2px 12px;font-weight:900;font-size:13px;white-space:nowrap}
 .goevrows{overflow-y:auto;flex:1;min-height:0;background:#24336e;margin:0 -10px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .goevrow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 8px;color:#233;box-shadow:0 3px 0 #0003;position:relative}
@@ -10024,7 +10025,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.13';
+const APP_VERSION = '9.4.14';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16578,7 +16579,7 @@ function goWheel(S) {
         saveProfile(); goHud(S); try { SFX.play('win', .6); } catch (e) {} goConfetti(30);
         res.textContent = `🎉 ${txt}`; btn.textContent = 'تمام'; btn.disabled = false; btn.onclick = () => close(); }, 4300);
     }}, 'دوّر 🎡'), res = h('p', {class: 'goprize'});
-    s.append(h('h3', {class: 'gowtitle'}, 'دولاب الحظ'), h('div', {class: 'gowbox'}, h('i', {class: 'gowpin'}), disc), res, btn);
+    s.append(h('h3', {class: 'gowtitle'}, 'دولاب الحظ'), h('div', {class: 'gowbox'}, disc, h('img', {class: 'gowframe', src: GO_IMG('wheel_frame'), alt: ''})), res, btn);
   }, {dismiss: false});
 }
 async function goLand(S, dbl) {
@@ -16931,7 +16932,7 @@ function goEvSheet(S) {
     const pct = nxt ? Math.max(0, Math.min(100, (E.pts - prev) / (nxt[0] - prev) * 100)) : 100;
     const rows = h('div', {class: 'goevrows'}, ...GO_EVR.map(([p, R], k) => h('div', {class: 'goevrow' + (k < E.got ? ' got' : k === E.got ? ' now' : '')},
       h('i', {class: 'n'}, k + 1), h('div', {class: 'need'}, h('img', {src: GO_IMG('star'), alt: ''}), p.toLocaleString('en-US')), h('div', {class: 'rw'}, ...rwIcons(R)))));
-    s.append(h('div', {class: 'goevt'}, 'حدث النجمات'),
+    s.append(h('img', {class: 'goevtimg', src: GO_IMG('ev_title'), alt: 'حدث النجمات'}),
       h('div', {class: 'goevtime'}, E.on ? `⏱️ ينتهي بعد ${goHM(E.left)}` : `💤 مرتاح، يرجع بعد ${goHM(E.left)}`),
       h('div', {class: 'goevscene', style: `background-image:url("${GO_IMG('ev_scene')}"),url("${GO_IMG('bg_event')}")`},
         h('div', {class: 'goevtrack'}, h('div', {class: 'me', style: `background-image:url("${GO_IMG('star')}")`}), h('div', {class: 'bar'}, h('i', {style: `width:${pct}%`}), h('b', {}, nxt ? `${E.pts} / ${nxt[0]}` : 'كمّلت كل الجوائز 🎉')),
