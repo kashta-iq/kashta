@@ -1,4 +1,4 @@
-# Kazim's saved requests — do them with the next round of edits (he said: save now, don't edit yet)
+# DONE in 9.4.13 (all 7). Kazim's saved requests — do them with the next round of edits (he said: save now, don't edit yet)
 Saved 2026-11-30 (after 9.4.12)
 
 1. GO jail: ANY double gets you out (1-1, 2-2 … 6-6), not only 6-6. (goRoll jailed check; also the rules text and the jail hint "لازم 6 و 6".)

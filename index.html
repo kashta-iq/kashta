@@ -2217,6 +2217,72 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 .golm{position:absolute;transform:translate(-50%,-82%);cursor:pointer;transition:width .3s}.golm img{width:100%;filter:drop-shadow(0 6px 5px #0006)}
 .golm.none img{filter:grayscale(1) brightness(1.4) opacity(.45)}
 .golst.drop{animation:goStarDrop 1s ease-out;color:#ff6b6b}@keyframes goStarDrop{0%{transform:translateX(-50%) scale(1.8)}100%{transform:translateX(-50%) scale(1)}}
+/* 9.4.13 GO effects */
+#gofx{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.gobill{position:absolute;left:0;top:0;width:34px;margin:-17px 0 0 -17px;filter:drop-shadow(0 2px 2px #0006)}
+.gobig{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;animation:goBigIn 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
+.gobig b{display:block;font-size:44px;font-weight:900;color:#ffe24d;-webkit-text-stroke:2px #7a4a00;text-shadow:0 4px 0 #7a4a00,0 8px 16px #000a;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.gobig.neg b{color:#ff6b6b;-webkit-text-stroke-color:#6a0010;text-shadow:0 4px 0 #6a0010,0 8px 16px #000a}
+.gobig small{display:block;font-size:16px;font-weight:900;color:#fff;text-shadow:0 2px 4px #000}
+@keyframes goBigIn{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
+.gorent{position:absolute;left:50%;top:calc(120px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:linear-gradient(#fff,#e9f1ff);border:3px solid #ffd54a;border-radius:16px;padding:6px 14px 6px 8px;box-shadow:0 6px 16px #0006;animation:goRentIn 1.8s ease forwards;color:#223}
+.gorent img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+.gorent b{display:block;font-size:15px}.gorent small{font-size:12px;color:#556}
+.gorent i{font-style:normal;background:linear-gradient(#ffd54a,#f0a020);color:#5a2a00;font-weight:900;border-radius:10px;padding:2px 8px}
+@keyframes goRentIn{0%{transform:translate(-50%,-140%);opacity:0}12%{transform:translate(-50%,0);opacity:1}85%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-60%);opacity:0}}
+.goconf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px}
+.goflash{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:radial-gradient(#fff 0,#ffe082 25%,#ff9800 45%,transparent 70%);animation:goFlash .7s ease-out forwards}
+@keyframes goFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.gochip{position:absolute;width:10px;height:10px;margin:-5px;border-radius:3px}
+/* every GO window pops in, the screen behind dims */
+.ov .sheet.gosh,.ov .sheet.goatk,.ov .sheet.gocg{animation:goPop .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes goPop{0%{transform:scale(.55) translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+/* attack: the city flies in, aim marks on the buildings */
+.goatk .goisl{animation:goZoomIn .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes goZoomIn{0%{transform:scale(2.2) translateY(-10%);opacity:0;filter:blur(4px)}100%{transform:none;opacity:1;filter:none}}
+.goatk .golm:not(.none)::after{content:"";position:absolute;left:50%;top:55%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #ff3b3b;border-radius:50%;box-shadow:0 0 0 2px #fff8,inset 0 0 0 2px #fff8;background:radial-gradient(circle,#ff3b3b 0 6%,transparent 7%),linear-gradient(#ff3b3b,#ff3b3b) center/2px 100% no-repeat,linear-gradient(#ff3b3b,#ff3b3b) center/100% 2px no-repeat;opacity:.85;animation:goAim 1.2s ease-in-out infinite;pointer-events:none}
+.goatk .golm.boom::after{display:none}
+@keyframes goAim{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(.82)}}
+/* celebration: rays + ribbon */
+.sheet.gocg{position:relative;overflow:visible;padding-top:44px}
+.gorays{position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(#fff3 0 10deg,transparent 10deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(#000 20%,transparent 70%);mask:radial-gradient(#000 20%,transparent 70%);animation:goSpin 14s linear infinite;pointer-events:none;z-index:-1}
+@keyframes goSpin{to{transform:rotate(360deg)}}
+.goribbon{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:linear-gradient(#ff5a6a,#c8102e);color:#fff;font-weight:900;font-size:22px;padding:6px 34px;border-radius:6px;box-shadow:0 4px 0 #7a0016,0 8px 16px #0006;white-space:nowrap;text-shadow:0 2px 0 #7a0016}
+.goribbon::before,.goribbon::after{content:"";position:absolute;top:8px;width:26px;height:100%;background:#a50d25;z-index:-1}
+.goribbon::before{left:-18px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}.goribbon::after{right:-18px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+/* the prize wheel */
+.sheet.gowhs{background:radial-gradient(circle at 50% 30%,#3a6fd8,#14245a)!important;text-align:center}
+.gowtitle{font-size:30px!important;color:#ffe24d!important;-webkit-text-stroke:1.5px #7a4a00;text-shadow:0 3px 0 #7a4a00!important;margin:4px 0 8px!important}
+.gowbox{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:6px auto 10px}
+.gowheel{position:absolute;inset:0;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 5px #ffd54a,0 10px 24px #0008;transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}
+.gowl{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
+.gowl span{position:absolute;left:50%;top:10%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:26px;line-height:1}
+.gowl small{font-size:12px;font-weight:900;color:#fff;-webkit-text-stroke:.5px #000;text-shadow:0 1px 2px #000;margin-top:2px}
+.gowhub{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ffd54a);border:4px solid #fff;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 8px #0006}
+.gowpin{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #e53935;filter:drop-shadow(0 3px 2px #0007);z-index:2}
+.gospin{width:100%;font-size:20px!important}
+/* the event page, Monopoly-GO style */
+.sheet.goevx{background:#1d2a5c!important;border:7px solid #d1533d;border-radius:46% 46% 22px 22px / 18% 18% 22px 22px;padding:0 10px 12px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column}
+.goevt{font-size:40px;font-weight:900;text-align:center;color:#c9f28d;-webkit-text-stroke:2px #5a3a1a;text-shadow:0 3px 0 #5a3a1a,0 6px 0 #3a2410,0 10px 14px #0008;margin:14px 0 2px;line-height:1.1}
+.goevtime{align-self:center;background:#0009;color:#fff;border-radius:12px;padding:3px 14px;font-weight:800;font-size:14px}
+.goevscene{position:relative;margin:8px -10px 0;height:170px;background:center/cover no-repeat;border-top:4px solid #0003;border-bottom:4px solid #0003;flex:none}
+.goevtrack{position:absolute;left:14px;right:14px;bottom:30px;display:flex;align-items:center;gap:0}
+.goevtrack .me,.goevtrack .nx{width:56px;height:56px;border-radius:50%;border:4px solid #fff;background:#3fae4a center/70% no-repeat;flex:none;box-shadow:0 3px 8px #0007;z-index:1;display:grid;place-items:center}
+.goevtrack .nx{background-color:#ffd54a;font-size:13px;font-weight:900;color:#5a2a00;text-align:center;line-height:1.1}
+.goevtrack .bar{flex:1;height:22px;background:#0008;border-radius:0;margin:0 -6px;position:relative;overflow:hidden}
+.goevtrack .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#3fd2ff,#08a8e0)}
+.goevtrack .bar b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
+.goevpts{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:#0009;color:#fff;border-radius:10px;padding:2px 12px;font-weight:900;font-size:13px;white-space:nowrap}
+.goevrows{overflow-y:auto;flex:1;min-height:0;background:#24336e;margin:0 -10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.goevrow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 8px;color:#233;box-shadow:0 3px 0 #0003;position:relative}
+.goevrow .n{position:absolute;right:-2px;top:-2px;background:#e8d9a8;color:#5a4a20;font-weight:900;font-size:12px;border-radius:12px 0 12px 0;padding:1px 7px}
+.goevrow .need{display:flex;align-items:center;gap:4px;background:#cfe8ff;border-radius:12px;padding:3px 12px;font-size:20px;font-weight:900;color:#1c3c6c;min-width:96px}
+.goevrow .need img{width:24px}
+.goevrow .rw{margin-inline-start:auto;display:flex;gap:8px;align-items:flex-end}
+.goevrow .rw span{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:900;color:#c98a00;-webkit-text-stroke:.3px #6a4a00}
+.goevrow .rw img{width:34px;height:34px;object-fit:contain}
+.goevrow.got{opacity:.55}.goevrow.got::after{content:"✔";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:26px;color:#2e9e3e;font-weight:900}
+.goevrow.now{background:#c9d4ff;outline:3px solid #ffd54a}
 .golive{display:block;font-size:11px;color:#9fe39f;font-weight:800}
 .golst{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:11px;color:#ffd23a;text-shadow:0 1px 2px #000;white-space:nowrap}
 .golm.boom{animation:goBoom .6s}.golm.boom img{filter:grayscale(.7) brightness(.7)}.golm.blocked::after{content:'🛡️';position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:44px}
@@ -9958,7 +10024,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.12';
+const APP_VERSION = '9.4.13';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -10500,7 +10566,7 @@ function topPlayersSheet() {
     } catch (e) {}
     if (!L.some(x => x.me)) L.push({n: PROFILE.name || 'أنا', lvl: myL, av: myAvatar(), me: true});
     L.sort((a, b) => b.lvl - a.lvl); box.innerHTML = '';
-    L.slice(0, 50).forEach((x, i) => box.append(h('button', {type: 'button', class: 'rank' + (x.me ? ' me' : ''), onclick: () => x.me ? (close(), goTab('settings')) : playerSheet({n: x.n, av: x.av, lvl: x.lvl})},
+    L.slice(0, 50).forEach((x, i) => box.append(h('button', {type: 'button', class: 'rank' + (x.me ? ' me' : ''), onclick: () => x.me ? (close(), goTab('settings')) : x.u ? rProfile(x.u, x.n, x.av) : playerSheet({n: x.n, av: x.av, lvl: x.lvl})},
       h('span', {class: 'r'}, i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1), h('img', {src: x.av, alt: ''}), h('span', {}, x.n), h('b', {class: 'lvb'}, x.lvl < 0 ? 'مستوى ؟' : 'مستوى ' + x.lvl))));
     if (L.some(x => x.lvl < 0)) box.append(h('p', {class: 'hint', style: 'text-align:center'}, '«مستوى ؟» = بعده ما فتح النسخة الجديدة، يبين مستواه أول ما يفتحها.'));
   });
@@ -10589,14 +10655,14 @@ function frReqEl(redraw) {
 function playerSheet(x) {
   const n = x.n, lvl = x.lvl != null ? x.lvl : 5 + (n.length * 7) % 40, av = x.av || mateAv(n);
   let hs = 0; for (const ch of n) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0;
-  const pick = (o, k) => { const ks = Object.keys(o).filter(k2 => k2 !== 'none' && k2 !== 'plain' && !o[k2].hide); return ks[(hs >> k) % ks.length]; };
+  const pick = (o, k) => { const ks = Object.keys(o).filter(k2 => k2 !== 'none' && k2 !== 'plain' && !o[k2].hide); return ks[(hs >>> k) % ks.length]; };
   const fk = x.frame || (hs % 3 ? pick(FRAMES, 2) : 'none'), ck = x.cover || (hs % 4 ? pick(COVERS, 5) : 'plain');   // his own frame and cover (sample until the server)
   return modal((s, close) => {
     s.classList.add('pshe');
     const draw = () => {
       s.innerHTML = '';
       const fr = PROFILE.friends.includes(n), bl = PROFILE.blocked.includes(n);
-      const pm = (() => { const pool = MEDAL_LIST.filter(m => m.k !== 'sub' && m.k !== '$'); return Array.from({length: 1 + hs % 5}, (_, i) => pool[(hs >> (i * 3)) % pool.length].t).filter((t, i, a) => a.indexOf(t) === i); })();   // his shown medals (mock until the server)
+      const pm = (() => { const pool = MEDAL_LIST.filter(m => m.k !== 'sub' && m.k !== '$'); return Array.from({length: 1 + hs % 5}, (_, i) => pool[(hs >>> (i * 3)) % pool.length].t).filter((t, i, a) => a.indexOf(t) === i); })();   // his shown medals (mock until the server)
       const f = FRAMES[fk], CV = COVERS[ck] || COVERS.plain;
       const pic = h('div', {class: 'pic'}, f && f.img ? frBox(f, h('img', {src: av, alt: n}), 'big') : h('span', {class: 'avframe big' + (f && f.spin ? ' spin' : '') + (f && f.glow ? ' glow g-' + f.anim : '') + (!f || fk === 'none' ? ' fnone' : ''), style: `--fr:${f ? f.css : 'transparent'};--frg:${(f && f.glow) || 'transparent'}`}, h('img', {src: av, alt: n})));
       const card = h('div', {class: 'prof pcard', style: `background:${CV.css || ''}`},
@@ -13455,6 +13521,7 @@ const mgWait = (S, ms) => new Promise(res => { MG_WQ.push({S, at: Date.now() + m
 const mgPick = a => a[Math.floor(Math.random() * a.length)];
 const mgShuffle = (a, r = Math.random) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function mgLaunch(k, o = {}) {
+  try { localStorage.setItem('kLastGame', k); } catch (e) {}
   try { __tr('launch', {k, m: o.mode, net: !!o.net}); } catch (e) {}
   const M = MG[k]; if (!M) return;
   afkReset(); haltOthers(k); MG_ID++;
@@ -14134,7 +14201,7 @@ async function rProfile(u, n, av) {
     const draw = () => {
       s.innerHTML = '';
       const fr = rsIsFr(u), sent = PROFILE.rqOut && PROFILE.rqOut[u] && !fr, asked = !!RS.rq[u];
-      s.append(h('div', {class: 'rprof'}, h('img', {src: info.av || av || avatarURL('m', 1), alt: ''}), h('b', {}, info.n || n), h('small', {}, (info.on ? '🟢 متصل' : '⚪ مو متصل') + (info.club ? ` · نادي ${info.club}` : ''))),
+      s.append(h('div', {class: 'rprof'}, h('img', {src: info.av || av || avatarURL('m', 1), alt: ''}), h('b', {}, info.n || n), h('small', {}, (info.on ? '🟢 متصل' : '⚪ مو متصل') + (info.lvl != null ? ` · المستوى ${info.lvl}` : '') + (info.club ? ` · نادي ${info.club}` : ''))),
         h('div', {class: 'btnrow', style: 'justify-content:center'},
           fr ? h('button', {type: 'button', class: 'btn', onclick: async () => { if (!await confirmBox('تشيله من أصدقائك؟', '', 'إي')) return; await rsUnfriend(u); draw(); }}, '✓ صديقك')
             : asked ? h('button', {type: 'button', class: 'btn gold', onclick: async () => { await rsAccept(u); draw(); }}, '🤝 اقبل طلبه')
@@ -14702,6 +14769,9 @@ setInterval(() => { try {
 let ERRN = 0;
 window.__errPush = x => { try { if (ERRN >= 25 || !FB || !FB.uid || /Fetch API|ERR_FILE|NotAllowedError|play\(\) request/.test(x.msg)) return; ERRN++;
   FBX.push(fbr(`rooms/0000/err/${FB.uid}`), Object.assign({v: APP_VERSION, n: (PROFILE.name || '').slice(0, 30), ua: navigator.userAgent.slice(0, 120)}, x)); } catch (e) {} };
+// 9.4.13 the Android app now restarts the page by itself when the phone kills it (memory): note it, so the crash shows up in the log
+if (location.hash === '#recovered') { try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  setTimeout(async () => { try { toast('صار خلل بالتلفون ورجعت اللعبة تشتغل 👍'); await netInit(); window.__errPush({kind: 'crash', g: localStorage.getItem('kLastGame') || '', msg: 'renderer gone (phone killed the page)', at: Date.now()}); } catch (e) {} }, 2500); }
 
 // 8.8 «بلّغ عن مشكلة»: what the phone saw lately (the log above, the errors, the toasts, the game's state) goes to the database for Claude to read
 function repSnap() {
@@ -16296,7 +16366,8 @@ const goPlain = i => (GO_T.slice(0, i + 1).filter(t => t === 'p').length) - 1;
 function goStart(S) {
   S.view = 'go'; const G = goP();
   if (!G.seen) { goTokPick(S, () => { G.seen = 1; saveProfile(); goDraw(S); goSync(); setTimeout(() => goLogin(S), 5200); goTalk(S, 'هلا بيك! دوس على GO وارمي الزهر (إذا تبقى دايس يرمي ورا بعض)، اجمع فلوس، وابني معالم بغداد 🏙️', 5000); }); return; }
-  goDraw(S); goSync(); goLogin(S); goP().hitAt = Date.now();   // 9.4.8 the device no longer hits or robs my city: only the real players do
+  goDraw(S); goSync(); goLogin(S); goP().hitAt = Date.now();
+  (async () => { try { await netInit(); const all = (await FBX.get(fbr('rooms/0000/mgo'))).val() || {}; S.goPeople = Object.entries(all).filter(([u, x]) => u !== FB.uid && x && x.n && x.n !== 'T').map(([u, x]) => ({n: x.n, av: x.av})); } catch (e) {} })();   // real names for the rent banner   // 9.4.8 the device no longer hits or robs my city: only the real players do
   setTimeout(() => goInbox(S), 2500); setTimeout(() => goHitsIn(S), 3500);
 }
 function goTokPick(S, then) {
@@ -16365,7 +16436,7 @@ function goDraw(S) {
 // GO: a tap rolls once; keep it pressed and it keeps rolling (stops when you lift your finger, or the rolls run out)
 function goBail(S) {
   const G = goP(); if (!G.jail) return;
-  modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🔒 انت بالسجن'), h('p', {style: 'text-align:center'}, 'تطلع إذا جبت 6 و 6، أو تدفع 5000 وتطلع هسه.'),
+  modal((s, close) => s.append(h('h3', {style: 'text-align:center'}, '🔒 انت بالسجن'), h('p', {style: 'text-align:center'}, 'تطلع إذا جبت جفتة (رقمين متشابهين مثل 3 و 3)، أو تدفع 5000 وتطلع هسه.'),
     h('div', {class: 'btnrow', style: 'justify-content:center'},
       h('button', {type: 'button', class: 'btn gold', disabled: G.cash < 5000, onclick: () => { G.cash -= 5000; G.jail = 0; saveProfile(); goHud(S); close(); goTalk(S, '🔓 دفعت 5000 وطلعت من السجن', 2000); try { SFX.play('coin', .6); } catch (e) {} }}, G.cash < 5000 ? 'ما عندك 5000' : 'ادفع 5000 💵'),
       h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع'))));
@@ -16408,7 +16479,7 @@ function goHud(S) {
   if (G.mult > 10 && !goBoost(G)) { G.mult = 1; saveProfile(); }
   goSyncSoon();
   const cf = goCF(G); if (S.go && S.goCfShown !== cf) { S.goCfShown = cf; S.go.plane.querySelectorAll('.gotile.t-p').forEach(e => { const v = e.querySelector('small'); if (v) v.textContent = goFmt(goVal(G, +e.dataset.i)); }); }
-  if (c) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
+  if (c && !(S.goCountUntil > Date.now())) c.textContent = goFmt(G.cash); if (m) m.textContent = '×' + G.mult;
   const mb = mgEl.querySelector('.gomult'); if (mb) { const on = goBoost(G), l = (G.boost || 0) - Date.now(); mb.classList.toggle('boost', on); mb.dataset.t = on ? `⚡ ${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, '0')}` : ''; }
   mgEl.querySelectorAll('.goshs img').forEach((e, k) => e.classList.toggle('on', k < G.sh));
   const jl = mgEl.querySelector('.gojail'); if (jl) jl.textContent = G.jail ? '🔒 محبوس · اطلع بـ5000' : '';
@@ -16439,7 +16510,7 @@ async function goRoll(S) {
   const jailed = !!G.jail;
   for (let k = 0; k < 7; k++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); const d = S.go.dice; d.innerHTML = ''; d.append(moDie(a), moDie(b)); d.classList.add('roll'); await arcWait(90); }
   S.go.dice.classList.remove('roll'); await arcWait(250); goHud(S);
-  if (jailed) { if (a === 6 && b === 6) { G.jail = 0; goTalk(S, '🎉 جبت 6 و 6! طلعت من السجن', 2400); try { SFX.play('win', .6); } catch (e) {} } else { goTalk(S, `🔒 بعدك محبوس (${a} و ${b})، تحتاج 6 و 6`, 1600); saveProfile(); S.goBusy = false; return; } }
+  if (jailed) { if (a === b) { G.jail = 0; goTalk(S, `🎉 جبت جفتة ${a} و ${b}! طلعت من السجن`, 2400); try { SFX.play('win', .6); } catch (e) {} } else { goTalk(S, `🔒 بعدك محبوس (${a} و ${b})، تحتاج جفتة`, 1600); saveProfile(); S.goBusy = false; return; } }
   for (let k = 0; k < a + b; k++) {
     if (!alive()) return; const from = G.pos; G.pos = (G.pos + 1) % 28; await goHop(S, from, G.pos); try { SFX.play('click', .2); } catch (e) {}
     if (G.pos === 0) goTask(S, 'go');
@@ -16450,17 +16521,77 @@ async function goRoll(S) {
   saveProfile(); goHud(S); S.goBusy = false;
   if (G.mult > G.rolls) { G.mult = 1; goHud(S); }
 }
+// ---------- 9.4.13 effects (like Monopoly GO): money rain, big counting numbers, rent banner, congrats ribbon, prize wheel ----------
+function goFxL() { let L = document.getElementById('gofx'); if (!L) { L = h('div', {id: 'gofx'}); document.body.append(L); } return L; }
+function goCountTo(el, a, b, ms = 800, fmt = goFmt) { const t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(a + (b - a) * e)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+// a big gold number in the middle that counts up from 0
+function goBigNum(v, sub = '', neg = false) {
+  const n = h('b', {}, '0'), el = h('div', {class: 'gobig' + (neg ? ' neg' : '')}, n, sub ? h('small', {}, sub) : '');
+  goFxL().append(el); goCountTo(n, 0, v, 700, x => (neg ? '-' : '+') + x.toLocaleString('en-US')); setTimeout(() => el.remove(), 1900);
+}
+// bills burst from the middle and fly into the money counter, then the counter counts up
+function goCashFx(S, v, old) {
+  const L = goFxL(), tg = mgEl && mgEl.querySelector('.gocash'); if (!tg) return;
+  const r = tg.getBoundingClientRect(), tx = r.left + 20, ty = r.top + r.height / 2, cx = innerWidth / 2, cy = innerHeight * .45;
+  const N = S.goAuto ? 6 : 14, src = GO_IMG('cash');
+  for (let i = 0; i < N; i++) {
+    const im = h('img', {class: 'gobill', src, alt: ''}); L.append(im);
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90, bx = cx + Math.cos(a) * d, by = cy + Math.sin(a) * d * .7, rot = Math.random() * 360;
+    im.animate([{transform: `translate(${cx}px,${cy}px) scale(.3) rotate(0deg)`, opacity: 0}, {transform: `translate(${bx}px,${by}px) scale(1) rotate(${rot}deg)`, opacity: 1, offset: .35},
+      {transform: `translate(${tx}px,${ty}px) scale(.4) rotate(${rot + 200}deg)`, opacity: .9}], {duration: 900 + i * 35, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards'}).onfinish = () => im.remove();
+  }
+  const c = tg.querySelector('b'); if (c && old != null) { S.goCountUntil = Date.now() + 1500; setTimeout(() => { goCountTo(c, old, goP().cash, 650); tg.animate([{transform: 'scale(1)'}, {transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 450, delay: 0}); }, 800); }
+}
+// "فلان دفعلك الإيجار": a real player from the list (or a device name), with the multiplier
+function goRent(S, v) {
+  const P = (S.goPeople && S.goPeople.length ? S.goPeople : TOP_NAMES.map(n => ({n, av: mateAv(n)}))), x = P[Math.floor(Math.random() * P.length)], m = goP().mult;
+  const el = h('div', {class: 'gorent'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''}), h('div', {}, h('b', {}, x.n), h('small', {}, 'دفعلك الإيجار')), m > 1 ? h('i', {}, '×' + m) : '');
+  goFxL().append(el); setTimeout(() => el.remove(), 1800);
+}
+// confetti pieces
+function goConfetti(n = 40) { const L = goFxL(), C = ['#ffd54a', '#ff5e7e', '#4fc3f7', '#7ed957', '#b388ff', '#fff'];
+  for (let i = 0; i < n; i++) { const p = h('i', {class: 'goconf', style: `background:${C[i % C.length]};left:${Math.random() * 100}vw`}); L.append(p);
+    p.animate([{transform: `translateY(-20px) rotate(0)`}, {transform: `translate(${(Math.random() - .5) * 120}px,${innerHeight + 40}px) rotate(${720 * Math.random()}deg)`}], {duration: 1600 + Math.random() * 1200, delay: Math.random() * 300, easing: 'cubic-bezier(.2,.5,.6,1)', fill: 'forwards'}).onfinish = () => p.remove(); } }
+// dresses a sheet as a celebration: turning rays behind, a red «تهانينا» ribbon on top, confetti
+function goCg(s, word = 'تهانينا!') { s.classList.add('gocg'); s.prepend(h('div', {class: 'gorays'}), h('div', {class: 'goribbon'}, word)); goConfetti(); }
+// an explosion on a building (attack)
+function goBoomFx(el) { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .45, L = goFxL();
+  const f = h('i', {class: 'goflash', style: `left:${x}px;top:${y}px`}); L.append(f); setTimeout(() => f.remove(), 700);
+  for (let i = 0; i < 16; i++) { const p = h('i', {class: 'gochip', style: `left:${x}px;top:${y}px;background:${['#ffb300', '#ff5722', '#795548', '#9e9e9e'][i % 4]}`}); L.append(p);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 80; p.animate([{transform: 'translate(0,0) scale(1)', opacity: 1}, {transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 30}px) scale(.4)`, opacity: 0}], {duration: 650 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards'}).onfinish = () => p.remove(); } }
+// the prize wheel («دولاب الحظ»): 8 prizes, spins and stops on one
+const GO_WHEEL = [{t: '🎲', k: 'r', v: 10}, {t: '💵', k: 'c', v: 300}, {t: '⭐', k: 'e', v: 5}, {t: '🛡️', k: 's', v: 1}, {t: '🎲', k: 'r', v: 25}, {t: '💵', k: 'c', v: 800}, {t: '🎁', k: 'p', v: 'g'}, {t: '🎲', k: 'r', v: 50}];
+function goWheel(S) {
+  const G = goP(), m = G.mult, cf = goCF(G), N = GO_WHEEL.length, cols = ['#ff6b6b', '#ffd54a', '#4fc3f7', '#7ed957', '#ff9f43', '#b388ff', '#ff5ec4', '#2ecc71'];
+  const lab = w => w.k === 'r' ? `${w.v * m}` : w.k === 'c' ? goFmt(Math.round(w.v * cf) * m) : w.k === 'e' ? `${w.v * m}` : w.k === 's' ? `${w.v}` : 'ظرف';
+  return modal((s, close) => {
+    s.classList.add('gosh', 'gowhs');
+    const disc = h('div', {class: 'gowheel', style: `background:conic-gradient(${cols.map((c, i) => `${c} ${i * 360 / N}deg ${(i + 1) * 360 / N}deg`).join(',')})`},
+      ...GO_WHEEL.map((w, i) => h('div', {class: 'gowl', style: `transform:rotate(${(i + .5) * 360 / N}deg)`}, h('span', {}, w.t, h('small', {}, lab(w))))), h('div', {class: 'gowhub'}, '🦁'));
+    const btn = h('button', {type: 'button', class: 'btn gold gospin', onclick: () => {
+      btn.disabled = true; const k = Math.floor(Math.random() * N), deg = 360 * 6 + (360 - (k + .5) * 360 / N);
+      try { SFX.play('chk', .5); } catch (e) {}
+      disc.style.transform = `rotate(${deg}deg)`;
+      setTimeout(() => { const w = GO_WHEEL[k], R = w.k === 'r' ? {r: w.v * m} : w.k === 'c' ? {c: Math.round(w.v * cf) * m} : w.k === 's' ? {s: w.v} : w.k === 'p' ? {p: w.v} : {e: w.v * m};
+        const old = G.cash; let txt;
+        if (R.c) { G.cash += R.c; txt = `+${goFmt(R.c)} 💵`; goCashFx(S, R.c, old); } else if (R.e) { goEvAdd(S, R.e); txt = `+${R.e} ⭐`; } else txt = goGive(S, R);
+        saveProfile(); goHud(S); try { SFX.play('win', .6); } catch (e) {} goConfetti(30);
+        res.textContent = `🎉 ${txt}`; btn.textContent = 'تمام'; btn.disabled = false; btn.onclick = () => close(); }, 4300);
+    }}, 'دوّر 🎡'), res = h('p', {class: 'goprize'});
+    s.append(h('h3', {class: 'gowtitle'}, 'دولاب الحظ'), h('div', {class: 'gowbox'}, h('i', {class: 'gowpin'}), disc), res, btn);
+  }, {dismiss: false});
+}
 async function goLand(S, dbl) {
   const G = goP(), t = GO_T[G.pos], m = G.mult, cf = goCF(G);
-  const gain = (v, why) => { G.cash += v; goFloat(S, `+${goFmt(v)} 💵`); if (why) goTalk(S, why, 1800); try { SFX.play('coin', .5); } catch (e) {} goHud(S); };
+  const gain = (v, why, rent) => { const old = G.cash; G.cash += v; goBigNum(v, rent ? '' : ''); goCashFx(S, v, old); if (rent && !S.goAuto) goRent(S, v); if (why) goTalk(S, why, 1800); try { SFX.play('coin', .5); } catch (e) {} goHud(S); };
   if (['p', 'hammer', 'shovel', 'luck', 'shield'].includes(t)) goTask(S, t);
   { const E = goEv(), k = E.on ? E.tk.indexOf(G.pos) : -1; if (k >= 0) { E.tk.splice(k, 1); goEvAdd(S, m); goEv(); goEvTiles(S); } }
-  if (t === 'p') return gain(goVal(G, G.pos) * m);
+  if (t === 'p') return gain(goVal(G, G.pos) * m, '', true);
   if (t === 'go') return gain(Math.round(200 * cf) * m, 'نزلت على الانطلاق: دبل الفلوس! 💰');
   if (t === 'bank') { return gain(Math.round(150 * cf) * m, 'الصندوق مليان 💰'); }
   if (t === 'rest') return gain(Math.round(60 * cf) * m, 'استراحة بالكهوة ☕');
-  if (t === 'jail') { G.jail = 1; try { SFX.play('lose', .5); } catch (e) {} goTalk(S, '🔒 انحبست! تطلع بـ6 و 6 أو تدفع 5000 (اضغط محبوس فوق)', 3000); goHud(S); if (!S.goAuto) setTimeout(() => goBail(S), 900); return; }
-  if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf) * m); G.cash -= v; goFloat(S, `-${goFmt(v)}`, 'neg'); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
+  if (t === 'jail') { G.jail = 1; try { SFX.play('lose', .5); } catch (e) {} goTalk(S, '🔒 انحبست! تطلع بجفتة أو تدفع 5000 (اضغط محبوس فوق)', 3000); goHud(S); if (!S.goAuto) setTimeout(() => goBail(S), 900); return; }
+  if (t === 'tax') { const v = Math.min(G.cash, Math.round(80 * cf) * m); G.cash -= v; goBigNum(v, 'ضريبة', true); goTalk(S, 'ضريبة! 🧾', 1500); return goHud(S); }
   if (t === 'shield') { const add = Math.min(m, 3 - G.sh), extra = m - add; G.sh += add; try { SFX.play('gift', .5); } catch (e) {}
     if (extra) return gain(Math.round(150 * cf) * extra, add ? `+${add} درع 🛡️ والزايد صار فلوس 💵` : 'الدروع كاملة، صارت فلوس 💵');
     goTalk(S, `+${add} درع 🛡️ يحمي معالمك من الهدم`, 2200); return goHud(S); }
@@ -16469,6 +16600,7 @@ async function goLand(S, dbl) {
   if (t === 'shovel') return goHeist(S);
 }
 async function goLuck(S) {
+  if (!S.goAuto && Math.random() < .4) return goWheel(S);
   const G = goP(), cf = goCF(G), m = G.mult;
   const C = [
     ['المصرف وزّع أرباح', () => { const v = Math.round(250 * cf) * m; G.cash += v; return `+${goFmt(v)} 💵`; }],
@@ -16494,7 +16626,7 @@ async function goRealFoe(G, kind) {
     let fr = {}; try { fr = (typeof RS !== 'undefined' && RS.fr) || {}; } catch (e) {}
     const L = Object.entries(all).filter(([u, x]) => u !== FB.uid && x && Array.isArray(x.L) && Date.now() - (x.at || 0) < 14 * 864e5 && (kind === 'atk' ? x.L.some(v => v > 0) : true));
     if (!L.length) return null;
-    const F2 = L.filter(([u]) => fr[u]), pool = F2.length && Math.random() < .7 ? F2 : L, [u, x] = pool[Math.floor(Math.random() * pool.length)];
+    const F2 = L.filter(([u]) => fr[u]), pool = F2.length && Math.random() < .5 ? F2 : L, [u, x] = pool[Math.floor(Math.random() * pool.length)];
     return {real: 1, u, name: x.n || 'لاعب', av: x.av || avatarURL('m', 1), city: Math.max(0, x.c || 0), lv: x.L.slice(0, 5).map(v => Math.max(0, Math.min(4, v | 0))), sh: x.sh > 0 ? 1 : 0, cash: x.cash || 0, fr: !!fr[u]};
   } catch (e) { return null; }
 }
@@ -16508,6 +16640,11 @@ async function goHitsIn(S) {
     await netInit(); const r = fbr(`rooms/0000/mgoh/${FB.uid}`), v = (await FBX.get(r)).val() || {}; const L = Object.values(v).sort((a, b) => a.at - b.at); if (!L.length) return;
     await FBX.remove(r); const G = goP(), msg = [];
     for (const x of L.slice(-12)) {
+      if (x.t === 'a' && !x.b && G.city > 0 && G.lv.every(v => !v)) {   // my new city is still empty: the 3★ stand-in takes it
+        G.ph = (G.ph || 0) + 1;
+        if (G.ph >= 3) { G.city--; G.lv = [4, 4, 4, 4, 3]; G.ph = 0; msg.push(`💥 ${x.n} هدّك 3 مرات ورجعت لـ${goCityOf(G).n}! ابني الطابق الأخير وارجع اعبر`); }
+        else msg.push(`💥 ${x.n} ضرب مدينتك الجديدة (${G.ph}/3). ابني بيها حتى ما ترجع للمدينة القديمة`);
+        continue; }
       if (x.t === 'a') { if (x.b) { G.sh = Math.max(0, (G.sh || 0) - 1); msg.push(`🛡️ ${x.n} حاول يهدم مدينتك، والدرع صدّه`); }
         else if (G.lv[x.i] > 0) { G.lv[x.i]--; msg.push(`💥 ${x.n} هدم طابق من ${goCityOf(G).lm[x.i]} ⭐⬇`); } else msg.push(`💥 ${x.n} ضرب ${goCityOf(G).lm[x.i]}`); }
       else if (x.t === 'h') { const v2 = Math.min(G.cash, x.v | 0); G.cash -= v2; msg.push(`⛏️ ${x.n} سرق منك ${goFmt(v2)} 💵`); }
@@ -16528,10 +16665,11 @@ async function goAttack(S) {
     const isl = goIsland(F.city % GO_CITY.length, F.lv, (i, el) => {
       if (!F.lv[i] || s._done) return; s._done = true;
       if (F.sh) { el.closest('.goisl').classList.add('shielded'); F.sh = 0; try { SFX.play('no', .6); } catch (x) {} const v = Math.round(60 * goCF(G)) * G.mult; G.cash += v; note.textContent = `🛡️ ${F.name} عنده درع! صدّ الهدم. خذ ${goFmt(v)} عالمحاولة`; goEvAdd(S, 5 * G.mult); goHitSend(F, {t: 'a', i, b: 1}); }
-      else { el.classList.add('boom'); F.lv[i]--; goHitSend(F, {t: 'a', i, b: 0}); { const L = F.lv[i], st = el.querySelector('.golst'); if (st) { st.textContent = '★'.repeat(L) + '☆'.repeat(4 - L); st.classList.add('drop'); } setTimeout(() => { el.style.width = (+el.dataset.w * (.72 + .07 * L)) + '%'; if (!L) el.classList.add('none'); }, 700); } const v = Math.round(300 * goCF(G)) * G.mult; G.cash += v; note.textContent = `💥 هدمت ${GO_CITY[F.city % GO_CITY.length].lm[i]} مال ${F.name} ونزل نجمة ⭐⬇ +${goFmt(v)} 💵`; goEvAdd(S, 10 * G.mult); try { SFX.play('hitchk', .7); } catch (e) {} }
+      else { el.classList.add('boom'); s.animate([{transform: 'translate(0,0)'}, {transform: 'translate(-8px,4px)'}, {transform: 'translate(7px,-5px)'}, {transform: 'translate(-4px,3px)'}, {transform: 'translate(0,0)'}], {duration: 420}); goBoomFx(el); F.lv[i]--; goHitSend(F, {t: 'a', i, b: 0}); { const L = F.lv[i], st = el.querySelector('.golst'); if (st) { st.textContent = '★'.repeat(L) + '☆'.repeat(4 - L); st.classList.add('drop'); } setTimeout(() => { el.style.width = (+el.dataset.w * (.72 + .07 * L)) + '%'; if (!L) el.classList.add('none'); }, 700); } const v = Math.round(300 * goCF(G)) * G.mult; G.cash += v; note.textContent = `💥 هدمت ${GO_CITY[F.city % GO_CITY.length].lm[i]} مال ${F.name} ونزل نجمة ⭐⬇ +${goFmt(v)} 💵`; goEvAdd(S, 10 * G.mult); try { SFX.play('hitchk', .7); } catch (e) {} }
       goHud(S); btn.hidden = false;
     });
     const note = h('p', {class: 'gonote'}, 'اضغط على معلم حتى تهدمه 🔨'), btn = h('button', {type: 'button', class: 'btn gold', style: 'width:100%', hidden: true, onclick: () => close()}, 'تمام');
+    s.classList.add('goatk');
     s.append(h('div', {class: 'gofoe'}, h('img', {src: F.av, alt: ''}), h('b', {}, `مدينة ${F.name}: ${GO_CITY[F.city % GO_CITY.length].n}`, F.real ? h('small', {class: 'golive'}, F.fr ? ' 👥 صديقك' : ' 🌐 لاعب') : ''), h('img', {class: 'gohm', src: GO_IMG('hammer'), alt: ''})), isl, note, btn);
   }, {dismiss: false});
 }
@@ -16590,7 +16728,7 @@ function goCity(S) {
       h('div', {class: 'golist'}, ...C.lm.map((n, i) => {
         const L = G.lv[i], cost = L < 4 ? goCost(G, i, L) : 0;
         return h('div', {class: 'golrow'}, h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), h('div', {}, h('b', {}, n), h('small', {}, '★'.repeat(L) + '☆'.repeat(4 - L))),
-          L < 4 ? h('button', {type: 'button', class: 'btn gold', disabled: G.cash < cost, onclick: () => { G.cash -= cost; G.lv[i]++; goTask(S, 'build'); saveProfile(); goSync(); try { SFX.play('coin', .6); } catch (e) {} draw(); if (G.lv.every(x => x >= 4)) goCityDone(S); }}, `ابني ${goFmt(cost)}`) : h('span', {class: 'godone'}, '✔ كامل'));
+          L < 4 ? h('button', {type: 'button', class: 'btn gold', disabled: G.cash < cost, onclick: () => { G.cash -= cost; G.lv[i]++; G.ph = 0; goTask(S, 'build'); saveProfile(); goSync(); try { SFX.play('coin', .6); } catch (e) {} draw(); if (G.lv.every(x => x >= 4)) goCityDone(S); }}, `ابني ${goFmt(cost)}`) : h('span', {class: 'godone'}, '✔ كامل'));
       })));
     if (done) goCityDone(S);
   };
@@ -16599,9 +16737,9 @@ function goCity(S) {
 function goCityDone(S) {
   const G = goP(), C = goCityOf(G); if (S.goDoneShown === G.city) return; S.goDoneShown = G.city;
   try { SFX.play('win', .7); } catch (e) {}
-  modal((s, close) => s.append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center;font-size:24px'}, `كمّلت ${C.n}! 🎉`),
+  modal((s, close) => (goCg(s), s).append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center;font-size:24px'}, `كمّلت ${C.n}! 🎉`),
     h('p', {style: 'text-align:center;font-weight:800;color:#ffe08a'}, '+50 رمية 🎲 · +500 كشتة 🪙'),
-    h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => { close(); G.city++; G.lv = [0, 0, 0, 0, 0]; G.rolls += 50; PROFILE.coins += 500; saveProfile(); goSync(); goCity(S); goTalk(S, `أهلاً بـ${goCityOf(G).n}! 🏙️`, 2500); }}, `يلا على ${GO_CITY[(G.city + 1) % GO_CITY.length].n} ▶`)), {dismiss: false});
+    h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => { close(); G.city++; G.lv = [0, 0, 0, 0, 0]; G.ph = 0; G.rolls += 50; PROFILE.coins += 500; saveProfile(); goSync(); goCity(S); goTalk(S, `أهلاً بـ${goCityOf(G).n}! 🏙️`, 2500); }}, `يلا على ${GO_CITY[(G.city + 1) % GO_CITY.length].n} ▶`)), {dismiss: false});
 }
 // ---------- 9.2 GO: البطاقات، المهمات اليومية، مكافأة الدخول، حدث اليوم، سوق النرد ----------
 const GO_TOKN = ['الدلة', 'النخلة', 'أسد بابل', 'المشحوف', 'تكسي بغداد', 'الفانوس'];
@@ -16648,13 +16786,13 @@ async function goOpenPack(S, type) {
 }
 async function goSetDone(S, si) {
   const G = goAlb(); if (G.setDone[si]) return; G.setDone[si] = 1;
-  const dice = 500 + si * 100, cash = Math.round(4000 * (1 + si / 2) * goCF(G)), pk = si >= 8 ? 'b' : si >= 4 ? 'p' : 'o'; G.rolls += dice; G.cash += cash; saveProfile(); setTimeout(() => goOpenPack(S, pk), 900);
+  const dice = 500 + si * 100, cash = 500000 * (si + 1), pk = si >= 8 ? 'b' : si >= 4 ? 'p' : 'o'; G.rolls += dice; G.cash += cash; saveProfile(); setTimeout(() => goOpenPack(S, pk), 900);
   try { SFX.play('win', .7); } catch (e) {}
-  await modal((s, close) => s.append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center'}, `كمّلت مجموعة «${GO_SETS[si].n}» 🎉`),
+  await modal((s, close) => (goCg(s), s).append(h('img', {class: 'gomas', src: GO_IMG('mascot'), alt: ''}), h('h3', {style: 'text-align:center'}, `كمّلت مجموعة «${GO_SETS[si].n}» 🎉`),
     h('p', {class: 'goprize'}, `+${dice} 🎲 · +${goFmt(cash)} 💵 · ${GO_PACK[pk].n} 🎁`), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'تمام')), {dismiss: false});
   if (GO_SETS.every((s2, k) => G.setDone[k]) && !G.albDone) {
-    G.albDone = 1; G.rolls += 1000; PROFILE.coins += 20000; saveProfile();
-    await modal((s, close) => s.append(h('h3', {style: 'text-align:center;font-size:24px'}, 'كمّلت الألبوم كله! 🏆'), h('p', {class: 'goprize'}, '+1000 🎲 · +20000 كشتة 🪙'), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'يا سلام')), {dismiss: false});
+    G.albDone = 1; G.rolls += 1000; G.cash += 10000000; PROFILE.coins += 20000; saveProfile();
+    await modal((s, close) => (goCg(s, 'بطل الألبوم!'), s).append(h('h3', {style: 'text-align:center;font-size:24px'}, 'كمّلت الألبوم كله! 🏆'), h('p', {class: 'goprize'}, '+1000 🎲 · +10,000,000 💵 · +20000 كشتة 🪙'), h('button', {type: 'button', class: 'btn gold', style: 'width:100%', onclick: () => close()}, 'يا سلام')), {dismiss: false});
   }
   goHud(S);
 }
@@ -16708,7 +16846,7 @@ function goAlbum(S) {
       body.innerHTML = '';
       const total = GO_SETS.length * 9, have = Object.keys(G.alb).filter(k => G.alb[k]).length;
       body.append(h('div', {class: 'goalbh'}, h('b', {}, '📒 ألبوم كشتة'), h('small', {}, `${have}/${total} بطاقة · ⭐ ${G.stars}`)),
-        h('p', {class: 'hint', style: 'text-align:center;margin:4px 0'}, 'البطاقات تجيك من حدث اليوم والمهمات ومكافأة الدخول وجوائز المجموعات. النادرة (5⭐) بس بالظرف الأزرق. الألبوم كامل: 1000 🎲 و20000 كشتة. المكررة تصير نجوم ⭐'),
+        h('p', {class: 'hint', style: 'text-align:center;margin:4px 0'}, 'البطاقات تجيك من حدث اليوم والمهمات ومكافأة الدخول وجوائز المجموعات. النادرة (5⭐) بس بالظرف الأزرق. كل مجموعة تعطي من 500 ألف 💵 وتصعد، والألبوم كله 10 مليون 💵. الألبوم كامل: 1000 🎲 و20000 كشتة. المكررة تصير نجوم ⭐'),
         G.stars >= 50 ? h('button', {type: 'button', class: 'btn gold', style: 'width:100%;margin-bottom:8px', onclick: () => { G.stars -= 50; G.rolls += 40; saveProfile(); goHud(S); toast('فتحت صندوق النجوم: +25 🎲'); list(); }}, '⭐ افتح صندوق النجوم (50 ⭐ = 40 🎲)') : '',
         h('div', {class: 'gosets'}, ...GO_SETS.map((st, si) => { const n = st.c.filter((c, i) => G.alb[`${si}_${i}`]).length;
           return h('button', {type: 'button', class: 'goset' + (G.setDone[si] ? ' done' : ''), onclick: () => one(si)}, h('img', {src: st.c[0].img, alt: ''}), h('b', {}, st.n), h('small', {}, `${n}/9`)); })));
@@ -16785,15 +16923,24 @@ function goEvTiles(S) {
   E.tk.forEach(i => { const [x, y] = goXY(i); S.go.plane.append(h('img', {class: 'goevtok', src: GO_IMG('star'), alt: '', style: `left:${x}px;top:${y}px`})); });
 }
 function goEvSheet(S) {
-  const E = goEv();
+  const E = goEv(), nxt = GO_EVR[E.got], prev = E.got ? GO_EVR[E.got - 1][0] : 0;
+  const rwIcons = R => [R.r ? h('span', {}, h('img', {src: GO_IMG('dice'), alt: ''}), R.r) : '', R.s ? h('span', {}, h('img', {src: GO_IMG('shield'), alt: ''}), R.s) : '',
+    R.p ? h('span', {}, h('img', {src: GO_IMG('pk_' + R.p), alt: ''}), R.p === 'b' ? 'نادرة' : '') : '', R.m ? h('span', {}, h('b', {style: 'font-size:22px'}, '⚡'), '×100') : ''];
   modal((s, close) => {
-    s.classList.add('gosh'); s.style.backgroundImage = `linear-gradient(#0007,#000c),url("${GO_IMG('bg_event')}")`;
-    s.append(h('h3', {style: 'text-align:center'}, '🎯 حدث الرموز'),
-      h('p', {style: 'text-align:center'}, E.on ? `ينتهي بعد ${goHM(E.left)}` : `الحدث مرتاح، يرجع بعد ${goHM(E.left)}`),
-      h('p', {class: 'hint', style: 'text-align:center;color:#fff'}, 'اجمع الرموز ⭐ اللي على المناطق: كل ما توكف على رمز تاخذ 1 (مضروب بالمضاعف). الهدم يعطي 10، والهدم المصدود 5، والسرقة 10، وكلها تنضرب بالمضاعف.'),
-      h('div', {class: 'goevlist'}, ...GO_EVR.map(([p, R], k) => h('div', {class: 'goevr' + (k < E.got ? ' got' : k === E.got ? ' now' : '')}, h('b', {}, `${p} ⭐`),
-        h('span', {}, [R.r ? `${R.r} 🎲` : '', R.s ? `${R.s} 🛡️` : '', R.p ? GO_PACK[R.p].n + (R.p === 'b' ? ' (نادرة)' : '') : '', R.m ? '⚡ ×50/×100 ربع ساعة' : ''].filter(Boolean).join(' + ')), k < E.got ? h('i', {}, '✔') : ''))),
-      h('p', {style: 'text-align:center;font-weight:900;font-size:18px'}, `رموزك: ${E.pts}`), h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
+    s.classList.add('gosh', 'goevx');
+    const pct = nxt ? Math.max(0, Math.min(100, (E.pts - prev) / (nxt[0] - prev) * 100)) : 100;
+    const rows = h('div', {class: 'goevrows'}, ...GO_EVR.map(([p, R], k) => h('div', {class: 'goevrow' + (k < E.got ? ' got' : k === E.got ? ' now' : '')},
+      h('i', {class: 'n'}, k + 1), h('div', {class: 'need'}, h('img', {src: GO_IMG('star'), alt: ''}), p.toLocaleString('en-US')), h('div', {class: 'rw'}, ...rwIcons(R)))));
+    s.append(h('div', {class: 'goevt'}, 'حدث النجمات'),
+      h('div', {class: 'goevtime'}, E.on ? `⏱️ ينتهي بعد ${goHM(E.left)}` : `💤 مرتاح، يرجع بعد ${goHM(E.left)}`),
+      h('div', {class: 'goevscene', style: `background-image:url("${GO_IMG('ev_scene')}"),url("${GO_IMG('bg_event')}")`},
+        h('div', {class: 'goevtrack'}, h('div', {class: 'me', style: `background-image:url("${GO_IMG('star')}")`}), h('div', {class: 'bar'}, h('i', {style: `width:${pct}%`}), h('b', {}, nxt ? `${E.pts} / ${nxt[0]}` : 'كمّلت كل الجوائز 🎉')),
+          h('div', {class: 'nx'}, nxt ? (nxt[1].p ? h('img', {src: GO_IMG('pk_' + nxt[1].p), alt: '', style: 'width:38px'}) : nxt[1].r ? h('img', {src: GO_IMG('dice'), alt: '', style: 'width:36px'}) : '🎁') : '🏆')),
+        h('div', {class: 'goevpts'}, `نجماتك: ${E.pts}`)),
+      rows,
+      h('p', {class: 'hint', style: 'text-align:center;color:#cfe;margin:6px 0'}, 'كل نجمة على اللوحة = 1 · الهدم 10 · الهدم المصدود 5 · السرقة 10 (كلها × المضاعف)'),
+      h('button', {type: 'button', class: 'btn', style: 'width:100%', onclick: () => close()}, 'رجوع'));
+    setTimeout(() => { const n = rows.querySelector('.now'); if (n) rows.scrollTop = n.offsetTop - rows.clientHeight / 2 + 30; }, 50);
   });
 }
 function goTasks(S) {
@@ -16836,7 +16983,7 @@ function goShop(S) {
 }
 // my progress goes up so my friends see how far I got (city, floors built)
 const goLevel = G => G.city * 20 + G.lv.reduce((a, x) => a + x, 0) + 1;
-async function goSync() { try { const G = goP(); await netInit(); await FBX.set(fbr(`rooms/0000/mgo/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), c: G.city, lv: goLevel(G), L: G.lv.slice(), sh: G.sh || 0, cash: Math.round(G.cash), at: Date.now()}); } catch (e) {} }
+async function goSync() { try { const G = goP(); await netInit(); await FBX.set(fbr(`rooms/0000/mgo/${FB.uid}`), {n: (PROFILE.name || 'لاعب').slice(0, 20), av: rcSmallAv(), c: G.city, lv: goLevel(G), L: (G.city > 0 && G.lv.every(v => !v)) ? [Math.max(1, 3 - (G.ph || 0)), 0, 0, 0, 0] : G.lv.slice(), P: (G.city > 0 && G.lv.every(v => !v)) ? 1 : 0, sh: G.sh || 0, cash: Math.round(G.cash), at: Date.now()}); } catch (e) {} }
 // keep what the others see fresh (at most every 20 s while playing)
 function goSyncSoon() { const t = Date.now(); if (t - (goSyncSoon.t || 0) < 20000) return; goSyncSoon.t = t; goSync(); }
 function goFriends(S) {
@@ -16877,7 +17024,7 @@ function goDecor(plane, S) {
 function goProject(S) {
   const g = S.go; if (!g || !S.goDec || !g.dc) return;
   // 9.4.4 all the green is drawn on one canvas (one picture a frame, instead of moving 100 pictures): smooth on the phone
-  const cv = g.dc, ctx = cv.getContext('2d'), dpr = Math.min(1.5, window.devicePixelRatio || 1), cw = g.cw || g.cam.clientWidth, ch = g.ch || g.cam.clientHeight;
+  const cv = g.dc, ctx = cv.getContext('2d'), dpr = Math.min(1.25, window.devicePixelRatio || 1), cw = g.cw || g.cam.clientWidth, ch = g.ch || g.cam.clientHeight;
   if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); const vis = [];
   const M = new DOMMatrix(g.plane.style.transform || undefined);
@@ -16914,6 +17061,8 @@ window.__goSt = () => [MGS.goBusy, MGS.goAuto, MGS.view, goP().jail];
 window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(d.sx), Math.round(d.sy)]}; }); };
 window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
+window.__goFxT = k => k === 'ev' ? goEvSheet(MGS) : k === 'wh' ? goWheel(MGS) : k === 'set' ? goSetDone(MGS, 0) : k === 'cash' ? (() => { const G = goP(), o = G.cash; G.cash += 12345; goBigNum(12345); goCashFx(MGS, 12345, o); goRent(MGS, 12345); })() : 0;
+window.__goPhT = async () => { await netInit(); const G = goP(); G.city = 2; G.lv = [0, 0, 0, 0, 0]; G.ph = 0; for (let k = 0; k < 3; k++) await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'a', i: 0, b: 0, n: 'Z' + k, at: Date.now() + k}); await goHitsIn(MGS); return [G.city, G.lv.join(','), G.ph]; };
 window.__goHitsT = async () => { await netInit(); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'h', v: 100, n: 'X', at: Date.now()}); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'a', i: 0, b: 0, n: 'Y', at: Date.now()}); goHitsIn(MGS); };
 window.__goIslT = ci => modal(s => s.append(goIsland(ci, [4, 3, 2, 1, 4])));
 window.__goHopT = (a, b) => goHop(MGS, a, b);
@@ -17121,14 +17270,14 @@ function blBuild(S) {
   const toSim = e => { const r = cv.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; return [(fx - BL.fx0) / (BL.fx1 - BL.fx0), (fy - BL.fy0) / (BL.fy1 - BL.fy0) * BL.L]; };
   let dragCue = false;
   cv.addEventListener('pointerdown', e => { if (!blMyAim(S)) return; const [x, y] = toSim(e), c = blCue(S);
-    if (S.inHand && Math.hypot(x - c.x, y - c.y) < BL.r * 3) dragCue = true; else S.aim = Math.atan2(y - c.y, x - c.x); cv.setPointerCapture(e.pointerId); blDraw(S); });
+    if (S.inHand && Math.hypot(x - c.x, y - c.y) < BL.r * 3) dragCue = true; else S.aim = Math.atan2(y - c.y, x - c.x); try { cv.setPointerCapture(e.pointerId); } catch (er) {} blDraw(S); });
   cv.addEventListener('pointermove', e => { if (!blMyAim(S) || !(e.buttons || e.pointerType === 'touch')) return; const [x, y] = toSim(e), c = blCue(S);
     if (dragCue) blPlace(S, x, y); else if (Math.hypot(x - c.x, y - c.y) > BL.r) S.aim = Math.atan2(y - c.y, x - c.x); blDraw(S); });
   cv.addEventListener('pointerup', () => { dragCue = false; });
   // the power: pull the bar down, let go to shoot
   let pull = false;
   const setP = e => { const r = bar.querySelector('.bltrack').getBoundingClientRect(); S.power = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); thumb.style.top = S.power * 100 + '%'; blDraw(S); };
-  bar.addEventListener('pointerdown', e => { if (!blMyAim(S)) return; pull = true; bar.setPointerCapture(e.pointerId); setP(e); });
+  bar.addEventListener('pointerdown', e => { if (!blMyAim(S)) return; pull = true; try { bar.setPointerCapture(e.pointerId); } catch (er) {} setP(e); });
   bar.addEventListener('pointermove', e => { if (pull) setP(e); });
   bar.addEventListener('pointerup', () => { if (!pull) return; pull = false; const p = S.power; S.power = 0; thumb.style.top = '0%'; if (p > .04 && blMyAim(S) && S.wait) S.wait({aim: S.aim, power: p}); else blDraw(S); });
 }
