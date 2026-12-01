@@ -256,6 +256,9 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .page.home{overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(4px,1.2vh,12px);text-align:center}
 .home .logo{font-family:var(--f-display);font-size:clamp(40px,7.5vh,64px);line-height:1;color:var(--crimson-hi);text-shadow:0 0 26px rgba(255,90,71,.6),0 4px 0 #5a0606;margin:0}
 .gamepick{display:flex;gap:8px;width:100%;max-width:440px;justify-content:center}
+.gpwrap{position:relative;width:100%;max-width:440px}.gamepick.many{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}.gamepick.many::-webkit-scrollbar{display:none}
+.gamepick.many button{flex:0 0 calc(25% - 6px);margin:0 3px;scroll-snap-align:none}.gamepick.many button:nth-child(4n+1){scroll-snap-align:start}
+.gpdots{position:absolute;left:0;right:0;bottom:-9px;display:flex;justify-content:center;gap:5px;pointer-events:none}.gpdots i{width:6px;height:6px;border-radius:50%;background:#fff4}.gpdots i.on{background:var(--gold);width:14px;border-radius:3px}
 .gamepick button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.35);font-weight:800;font-size:13.5px;color:var(--muted);position:relative}
 .gamepick button img{width:clamp(34px,6.2vh,50px);height:clamp(34px,6.2vh,50px)}
 .gamepick button.on{background:linear-gradient(170deg,#5a1d45,#2a0b22);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px rgba(243,207,122,.25),0 6px 16px rgba(0,0,0,.5)}
@@ -10025,7 +10028,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.14';
+const APP_VERSION = '9.4.15';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -10374,7 +10377,7 @@ function drawGames() {
       if (!ready) return toast(`${x.name} جاية قريباً 🔜`);
       let L = favGames().map(g => g.k);
       if (L.includes(x.k)) { if (L.length <= 1) return toast('لازم تبقى لعبة وحدة على الأقل بالمفضلة'); L = L.filter(k => k !== x.k); }
-      else { if (L.length >= 4) return toast('المفضلة 4 ألعاب بس، شيل وحدة أول'); L.push(x.k); }
+      else { if (L.length >= 8) return toast('المفضلة 8 ألعاب بس، شيل وحدة أول'); L.push(x.k); }
       PROFILE.fav = L; saveProfile(); drawGames();
     }}, on ? '✓' : '');
     const ic = ready ? h('img', {src: gameIcon(x.k), alt: '', class: 'gi gi-' + x.k}) : h('span', {class: 'gemo', 'aria-hidden': 'true'}, x.ic);
@@ -10383,7 +10386,7 @@ function drawGames() {
       ic, h('div', {class: 'gtx'}, h('b', {}, (FAM[x.k] || {}).label || x.name, ready ? '' : h('i', {class: 'gsoon'}, 'قريباً')), h('small', {}, x.tag)), dot);
   };
   pg.append(h('div', {class: 'phead'}, h('h2', {}, 'الألعاب')),
-    h('p', {class: 'gnote'}, 'اختار ألعابك المفضلة (لحد 4) بالدائرة، تطلع بالرئيسية.'),
+    h('p', {class: 'gnote'}, 'اختار ألعابك المفضلة (لحد 8) بالدائرة، تطلع بالرئيسية. أكثر من 4 تسحب يمين ويسار.'),
     h('div', {class: 'glist'}, ...GAMES.map(x => row(x, true)), ...SOON_GAMES.map(x => row(x, false))));
 }
 
@@ -10396,13 +10399,13 @@ const ICONS = {
   store: '<svg viewBox="0 0 24 24"><path d="M4 7h16l-1 13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm4 0a4 4 0 0 1 8 0h-2a2 2 0 0 0-4 0z"/></svg>',
 };
 // right → left in Arabic: games · clubs · HOME · challenges · store (8.0: the settings open from the profile on the home page)
-const TABS = [['games', 'الألعاب'], ['clubs', 'الأندية'], ['home', 'الرئيسية'], ['challenges', 'التحديات'], ['store', 'السوق']];
+const TABS = [['settings', 'الإعدادات'], ['clubs', 'الأندية'], ['home', 'الرئيسية'], ['games', 'الألعاب'], ['store', 'السوق']];   // 9.4.15: the challenges moved to the home page
 let TAB = 'home';
 function drawTabs() {
   const bar = $('#tabbar'); bar.innerHTML = '';
   // the luxury bar picture (4.3): the picture carries the icons and names; each part of it is a button
-  bar.classList.add('imgbar'); bar.style.setProperty('--tbimg', `url("${uiImg(PROFILE.lang === 'en' ? 'tabbar_en' : 'tabbar')}")`);   // the English picture says Shop · Challenges · Home · Clubs · Settings
-  const POS = {store: [10.5, 16], challenges: [30.6, 17], home: [48.3, 21], clubs: [69.7, 16], games: [89.5, 17]};
+  bar.classList.add('imgbar'); bar.style.setProperty('--tbimg', `url("${uiImg('tabbar')}")`);   // the English picture says Shop · Challenges · Home · Clubs · Settings
+  const POS = {store: [10.5, 16], games: [30.6, 17], home: [48.3, 21], clubs: [69.7, 16], settings: [89.5, 17]};
   for (const [k, label] of TABS) {
     const [cx, w] = POS[k];
     bar.append(h('button', {type: 'button', class: 'tz' + (k === 'home' ? ' home' : '') + (TAB === k ? ' on' : ''), 'aria-label': label, style: `left:${cx - w / 2}%;width:${w}%`, onclick: () => goTab(k)}));
@@ -10457,10 +10460,19 @@ function drawHome() {
   const claimable = dmClaimable();
   const quick = h('div', {class: 'homeicons'},
     hicon('🏆', 'أفضل اللاعبين', topPlayersSheet),
-    hicon('🛡️', 'أفضل نادي', topClubsSheet),
+    hicon('⚔️', 'التحديات', () => goTab('challenges')),
     hicon('📅', claimable ? 'اجمع' : 'المهام اليومية', missionsSheet, claimable ? 'go' : ''),
     hicon(h('img', {src: uiImg('q_tv'), alt: ''}), 'الإعلانات', adsSheet, 'q-adsic', adsLeft()));   // the gifts window (giftsSheet) stays in the code
-  pg.append(topbar, quick, pick, hero, modes);
+  // 9.4.15 up to 8 favourites: 4 show, swipe for the next 4 (the page keeps its look)
+  let pickW = pick;
+  if (pick.children.length > 4) {
+    pick.classList.add('many'); const pages = Math.ceil(pick.children.length / 4), dots = h('div', {class: 'gpdots'}, ...Array.from({length: pages}, (_, i) => h('i', {class: i ? '' : 'on'})));
+    pickW = h('div', {class: 'gpwrap'}, pick, dots);
+    const sync = () => { const k = Math.round(Math.abs(pick.scrollLeft) / pick.clientWidth); [...dots.children].forEach((d, i) => d.classList.toggle('on', i === k)); };
+    pick.addEventListener('scroll', sync, {passive: true});
+    setTimeout(() => { const on = pick.querySelector('.on'); if (on) { const i = [...pick.children].indexOf(on), pg2 = Math.floor(i / 4); pick.scrollLeft = (getComputedStyle(pick).direction === 'rtl' ? -1 : 1) * pg2 * pick.clientWidth; sync(); } }, 0);
+  }
+  pg.append(topbar, quick, pickW, hero, modes);
 }
 const fmtK = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.floor(n / 1e3) + 'K' : n.toLocaleString('en');
 const hicon = (ic, label, fn, cls = '', badge) => h('button', {type: 'button', class: 'hicon ' + cls, onclick: fn}, h('span', {class: 'ring'}, ic, badge ? h('i', {class: 'q-badge'}, badge) : ''), h('b', {}, label));
@@ -11246,7 +11258,6 @@ function drawSettings() {
     h('button', {type: 'button', onclick: () => { PROFILE.online = !PROFILE.online; saveProfile(); drawSettings(); toast(PROFILE.online ? 'أصدقائك يشوفونك متصل' : 'محد يشوف إنك متصل'); }}, h('span', {}, '🟢 نشط الآن'), sw(PROFILE.online)),
     h('button', {type: 'button', onclick: blockedSheet}, h('span', {}, '🚫 المنبوذين'), h('small', {}, PROFILE.blocked.length ? PROFILE.blocked.length : ''), '‹'),
     h('button', {type: 'button', onclick: accountSheet}, h('span', {}, '👤 إعدادات الحساب'), '‹'),
-    h('button', {type: 'button', onclick: langSheet}, h('span', {}, '🌐 اللغة'), h('small', {}, PROFILE.lang === 'en' ? 'English' : 'العربية'), '‹'),
     h('button', {type: 'button', onclick: countrySheet}, h('span', {}, '🏳️ البلد'), PROFILE.cc ? h('small', {class: 'ccsm'}, flagDot(PROFILE.cc), countryName(PROFILE.cc)) : '', '‹'),
     h('button', {type: 'button', onclick: rulesPicker}, h('span', {}, '📖 القوانين'), '‹'),
     h('button', {type: 'button', onclick: helpSheet}, h('span', {}, '❓ المساعدة'), '‹'),
@@ -13457,7 +13468,7 @@ var COUNTRIES = [['IQ', 'العراق', 'Iraq'], ['SA', 'السعودية', 'Sau
   ['AU', 'أستراليا', 'Australia'], ['NZ', 'نيوزيلندا', 'New Zealand'], ['MY', 'ماليزيا', 'Malaysia'], ['IN', 'الهند', 'India'], ['PK', 'باكستان', 'Pakistan'], ['AZ', 'أذربيجان', 'Azerbaijan'], ['GE', 'جورجيا', 'Georgia'], ['AM', 'أرمينيا', 'Armenia'], ['UA', 'أوكرانيا', 'Ukraine'], ['RU', 'روسيا', 'Russia']];
 function flagEmoji(cc) { return String.fromCodePoint(...[...cc.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65)); }
 function flagDot(cc) { const el = h('span', {class: 'flagdot', role: 'img', 'aria-label': countryName(cc)}); if (FLAGS[cc]) el.innerHTML = flagSvg(cc); else el.append(h('i', {}, flagEmoji(cc))); return el; }
-function countryName(cc) { const c = COUNTRIES.find(x => x[0] === cc); return c ? (PROFILE.lang === 'en' ? c[2] : c[1]) : cc; }
+function countryName(cc) { const c = COUNTRIES.find(x => x[0] === cc); return c ? c[1] : cc; }
 function countrySheet() {
   return modal((s, close) => {
     const q = h('input', {type: 'search', placeholder: 'ابحث عن بلدك…', 'aria-label': 'ابحث عن بلدك', class: 'ccq'}), list = h('div', {class: 'cclist'});
@@ -13468,43 +13479,8 @@ function countrySheet() {
       h('div', {class: 'btnrow'}, PROFILE.cc ? h('button', {type: 'button', class: 'btn', onclick: () => { delete PROFILE.cc; saveProfile(); close(); drawSettings(); }}, 'شيل البلد') : '', h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع')));
   });
 }
-// the language: Arabic, or English for the main words of the interface (the rest of the texts come in later updates)
-var EN = {
-  'الرئيسية': 'Home', 'الأندية': 'Clubs', 'التحديات': 'Challenges', 'السوق': 'Store', 'الإعدادات': 'Settings', 'ورق': 'Cards', 'دومنة': 'Domino', 'طاولي': 'Backgammon', 'ديل مون': 'Deal Mon',
-  'ابدأ اللعب': 'Play', 'المسابقات': 'Tournaments', 'خبيثة': 'Khabitha', 'خبيثة 71': 'Khabitha 71', 'خبيثة 81': 'Khabitha 81', 'كونكان': 'Konkan', 'دومنة عراقية': 'Iraqi Domino', 'طيرة': 'Tayara', 'ازنيف': 'Fives',
-  'الإعلانات': 'Ads', 'المهام اليومية': 'Daily tasks', 'أفضل نادي': 'Top club', 'أفضل اللاعبين': 'Top players', 'رجوع': 'Back', 'إغلاق': 'Close', 'اجمع': 'Collect', 'انضم': 'Join', 'دعوة': 'Invite',
-  'لعبة': 'games', 'فوز': 'wins', 'كشتات': 'coins', 'إعدادات': 'Settings', 'تابعنا على': 'Follow us',
-  '🔊 إعدادات الصوت': '🔊 Sound', '👤 إعدادات الحساب': '👤 Account', '🌐 اللغة': '🌐 Language', '🏳️ البلد': '🏳️ Country', '📖 القوانين': '📖 Rules', '❓ المساعدة': '❓ Help', '🛟 الدعم': '🛟 Support',
-  '📝 استبيان': '📝 Survey', '🔒 سياسة الخصوصية': '🔒 Privacy policy', '📄 الأحكام والشروط': '📄 Terms', '🚫 المنبوذين': '🚫 Blocked',
-  '➕ اعمل مسابقة': '➕ Create', '🌐 المسابقات': '🌐 Tournaments', '📋 النتائج': '📋 Results', 'مسابقاتي': 'Mine', 'الكل': 'All', 'مواجهة': 'Duel', 'صغيرة': 'Small', 'الكبرى': 'Grand',
-  'بطولة صغيرة': 'Small cup', 'البطولة الكبرى': 'Grand cup', 'نوع المسابقة': 'Type', 'اللعبة': 'Game', 'اعمل المسابقة': 'Create tournament', 'طاولات المسابقة': 'Tournament tables',
-  'إعلان قصير': 'Short ad', 'إعلان طويل': 'Long ad', 'صندوق 10 إعلانات': '10-ads box', 'صندوق 20 إعلان': '20-ads box', 'إعلانات اليوم': 'Ads today', 'كشتات اليوم': 'Coins today', 'دعواتك': 'Invites',
-  'فزت باللعبة': 'You won', 'خسرت اللعبة': 'You lost', 'العب مرة ثانية': 'Play again', 'الشاشة الرئيسية': 'Home screen', 'ضاعف جائزتك': 'Double your reward', 'مبروك!': 'Congrats!', 'قريباً': 'Soon',
-  'لعبة عادية': 'Normal game', 'لعبة سريعة': 'Quick game', 'جولة تعليمية': 'Tutorial', 'فرق': 'Teams', 'العب الآن': 'Play now', 'المساعدة': 'Help', 'الدعم': 'Support', 'التسجيل': 'Entry', 'الجائزة': 'Prize', 'الدور': 'Round',
-};
-function langSheet() {
-  return modal((s, close) => {
-    const opt = (k, l, sub) => h('button', {type: 'button', class: 'langb' + ((PROFILE.lang || 'ar') === k ? ' on' : ''), onclick: () => { PROFILE.lang = k; saveProfile(); close(); applyLang(); drawSettings(); }}, h('b', {}, l), h('small', {}, sub));
-    s.append(h('h3', {}, '🌐 اللغة · Language'), opt('ar', 'العربية', 'لغة اللعبة الأصلية'), opt('en', 'English', 'Main menus in English (the rest is coming)'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع'));
-  });
-}
-var LANG_OBS = null;
-function trNode(n) {
-  if (n.nodeType === 3) { const t = n.nodeValue.trim(); if (t && EN[t]) { n.__ar = n.nodeValue; n.nodeValue = n.nodeValue.replace(t, EN[t]); } return; }
-  if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'TEXTAREA' || n.tagName === 'INPUT') return;
-  for (const c of n.childNodes) trNode(c);
-}
-function applyLang() {
-  const en = PROFILE.lang === 'en';
-  document.documentElement.lang = en ? 'en' : 'ar';
-  if (LANG_OBS) { LANG_OBS.disconnect(); LANG_OBS = null; }
-  try { drawTabs(); } catch (e) {}
-  if (!en) { try { drawHome(); } catch (e) {} return; }
-  trNode(document.body);
-  LANG_OBS = new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) trNode(n); });
-  LANG_OBS.observe(document.body, {childList: true, subtree: true});
-}
-setTimeout(() => { try { if (PROFILE.lang === 'en') applyLang(); } catch (e) {} }, 300);
+// 9.4.15 the English interface is gone: Arabic only
+try { if (PROFILE.lang) { delete PROFILE.lang; saveProfile(); } } catch (e) {}
 window.__flag = cc => flagDot(cc);   // test hook
 window.__flags = Object.keys(FLAGS);
 
