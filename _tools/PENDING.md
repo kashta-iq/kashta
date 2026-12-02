@@ -9,3 +9,11 @@ Saved 2026-11-30 (after 9.4.12)
 5. Card-set rewards also give GO cash: the first set 500,000 💵 and rising set by set (set reward dice stay 500 + 100 per set). Completing ALL the sets (the whole album) gives a 10,000,000 💵 bonus (once per album; show it in the album header).
 6. GO hammer/heist targets: friends first, but online non-friend players must show up too (not only friends). Now goRealFoe picks from friends 70% of the time when any friend qualifies; lower it (~50%), and make sure every real GO player is in the pool (check the 14-day activity filter and the "has buildings" filter for hammer). Note (30 Nov): the only GO players in the database were Kazim, ابو تغريد, وليد — all friends — so a non-friend can only appear after he opens مونوبولي GO once.
 7. (corrected by Kazim 30 Nov 18:10) A player in a NEW city who hasn't built anything there yet shows to the others (hammer) as ONE building at 3★. Each successful hit takes a star (3→2→1→0); after the 3rd hit (0★) he goes BACK to the previous city. Shields still block as usual. Hits are stored on his side as a counter for that phantom building (e.g. G.ph = hits taken while the city is empty); building anything in the new city clears it. Proposed (tell him): when he drops back, the previous city comes back complete except its last floor (last landmark 3★ instead of 4★), so he builds one floor to move on again.
+
+# Saved 2026-12-02 (from ChatGPT's review of part 1) — do with the next round
+8. Turn timer vs. phone clocks: check that online games (طاولي, ورق, دومنة, لودو…) count the turn from a shared time (Firebase server offset), not each phone's own clock. Fix if not.
+9. Pause the always-running animations when not on screen (spinning avatar frames, animated stickers, glows) — battery/heat, may help the sudden closes.
+10. Load sticker/video media only when it shows (lazy), not all at once in the lists.
+11. Vibrate when it's your turn (online games), with an on/off in settings.
+12. A short round summary after each round/match (who won, fastest turn…) with a quick sticker button before the next round.
+(Kazim is sending parts 2–4 to ChatGPT too — wait for those notes and add them.)
