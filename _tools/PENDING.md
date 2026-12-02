@@ -46,3 +46,4 @@ D7. Buttons: a darker 4–6px bottom lip (3D) on main buttons («رجوع», «�
 D8. Event page: shorter footer line; album intro paragraph shorter; «وجوه وتعابير» set picture too plain.
 D9. Numbers: one style of digits everywhere (Latin 0-9 with separators), not mixed.
 (Skipped for now: a whole new colour system / one font — big redesign, ask Kazim.)
+D10. GO Erbil island (isl5): only 4 pads → the 5th landmark (center path spot) overlaps the front one (seen in Kazim's screenshot: دولاب الهوا over القرية الجبلية). Move spot 4/5 apart (e.g. put the 5th between the left pad and the front pad), or use a new 5-pad Erbil picture if Kazim sends one.
