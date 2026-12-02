@@ -2287,6 +2287,35 @@ body:has(.mgroot.mg-mono:not([hidden])) .ov .btn:not(.gold):not(.primary),.ov .s
 .goevrow .rw img{width:34px;height:34px;object-fit:contain}
 .goevrow.got{opacity:.55}.goevrow.got::after{content:"✔";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:26px;color:#2e9e3e;font-weight:900}
 .goevrow.now{background:#c9d4ff;outline:3px solid #ffd54a}
+/* 9.4.16 the new build page */
+.gbtop{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;z-index:5;direction:ltr}
+.gbback{width:48px;height:48px;border-radius:14px;border:3px solid #ffd54a;background:linear-gradient(#3f7fd8,#1d4f9e);color:#ffd54a;font-size:24px;font-weight:900;box-shadow:0 4px 0 #0e2f63,0 6px 10px #0006;transform:scaleX(-1)}
+.gbtitle{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center}
+.gbtitle>b{display:block;width:100%;text-align:center;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(#3f7fd8,#1d4f9e);border:3px solid #ffd54a;border-radius:14px;padding:2px 12px;box-shadow:0 4px 0 #0e2f63,0 6px 10px #0006;text-shadow:0 2px 0 #0e2f63}
+.gbprog{position:relative;width:76%;height:18px;margin-top:-3px;background:#0e2f63;border:2px solid #ffd54a;border-radius:0 0 10px 10px;overflow:hidden}
+.gbprog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#5ad7ff,#1a9be0)}.gbprog img{position:absolute;left:2px;top:-1px;width:18px;z-index:1}
+.gbprog span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 2px #000}
+.gbcash{position:static!important;margin:0!important}
+.gbisl{position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top,0px));bottom:190px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.gbisl .goisl{max-height:100%;margin:0 auto}
+.gbscene{position:absolute;inset:0;bottom:180px}
+.gbname{position:absolute;left:50%;top:100%;transform:translate(-50%,-8px);white-space:nowrap;background:#000a;color:#fff;font-weight:900;font-size:12px;border-radius:10px;padding:1px 8px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.2;pointer-events:none}
+.gbname em{font-style:normal;color:#ffd54a;font-size:11px;letter-spacing:1px}
+.golm.sel img{filter:drop-shadow(0 0 10px #ffe24d) drop-shadow(0 6px 5px #0006)}.golm.sel .gbname{background:#c98a00e6}
+.golm.gbpop{animation:gbPop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes gbPop{0%{transform:translate(-50%,-82%) scale(.6)}100%{transform:translate(-50%,-82%) scale(1)}}
+.gbbottom{position:absolute;left:0;right:0;bottom:0;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0d2b4e00,#0d2b4ee6 22%,#0a1f3a);z-index:5}
+.gbstrip{display:flex;gap:8px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none;scroll-snap-type:x proximity}.gbstrip::-webkit-scrollbar{display:none}
+.gbcard{flex:0 0 92px;scroll-snap-align:center;border-radius:14px;border:2px solid #4fa3c7;background:linear-gradient(#2c6f93,#174a66);padding:4px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 #0b2f44;color:#fff}
+.gbcard img{width:72px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 3px #0007)}
+.gbcard b{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gbst{display:flex;gap:1px}.gbst i{width:12px;height:12px;background:#ffffff40;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.gbst i.on{background:#ffd54a}
+.gbcard.on{border:3px solid #ffd54a;background:linear-gradient(#8a6420,#4a3410);transform:translateY(-6px) scale(1.06);box-shadow:0 0 16px #ffd54a99,0 6px 0 #2a1d08}
+.gbcard.full{opacity:.85}
+.gbbuild{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(78%,300px);margin:2px auto 0;border:3px solid #fff;border-radius:22px;background:linear-gradient(#5be26a,#1f9c37);box-shadow:0 6px 0 #0d5a1e,0 10px 18px #0008;color:#fff;padding:6px 10px;font-weight:900;text-shadow:0 2px 0 #0d5a1e}
+.gbbuild b{font-size:24px;line-height:1.1}.gbbuild span{display:flex;align-items:center;gap:5px;font-size:20px;color:#fff6a8}.gbbuild span img{width:26px}
+.gbbuild:active{transform:translateY(4px);box-shadow:0 2px 0 #0d5a1e}
+.gbbuild.no{filter:grayscale(.55) brightness(.9)}
+.gbbuild.full{background:linear-gradient(#ffd54a,#c98a00);box-shadow:0 6px 0 #7a5200;text-shadow:0 2px 0 #7a5200}
 .golive{display:block;font-size:11px;color:#9fe39f;font-weight:800}
 .golst{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:11px;color:#ffd23a;text-shadow:0 1px 2px #000;white-space:nowrap}
 .golm.boom{animation:goBoom .6s}.golm.boom img{filter:grayscale(.7) brightness(.7)}.golm.blocked::after{content:'🛡️';position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:44px}
@@ -10028,7 +10057,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.15';
+const APP_VERSION = '9.4.16';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16682,35 +16711,63 @@ function goBotsHit(S) {
 // ---------- the city ----------
 const GO_SPOT = [[26, 64, 27], [50, 61, 27], [74, 64, 27], [37, 76, 30], [63, 76, 30]];   // [x%, y% of the island picture, width%]
 // 9.4.5 every city has its own island (Gemini) with 5 pads: [x%, y% of the pad's middle, width% of a full building]
-const GO_ISL = [{"r":1.162,"s":[[49.8,13.1,28.5],[20.1,36.3,21.4],[80.3,36.3,21.4],[33.4,63.5,21.4],[68.8,62.9,21.4]]},{"r":1.189,"s":[[50.1,28.7,27.1],[27.9,44.6,20.7],[71.8,44.6,20.7],[38.0,60.6,20.7],[62.3,60.6,20.7]]},{"r":1.208,"s":[[50.1,24.8,26.2],[24.2,43.2,19.7],[76.6,43.2,19.7],[35.2,59.6,19.7],[65.6,59.6,19.7]]},{"r":1.24,"s":[[49.7,23.8,26.5],[24.3,42.2,20.5],[75.1,39.6,20.5],[35.9,65.2,20.5],[70.3,63.2,20.5]]},{"r":1.2,"s":[[50.2,27.8,19.1],[27.8,45.5,20.4],[74.2,44.9,20.4],[49.7,71.8,20.4],[50.7,57.8,15.3]]},{"r":1.154,"s":[[49.7,23.5,24.5],[29.0,43.1,20.7],[69.8,43.1,20.7],[34.7,56.9,15.5],[50.2,66.4,18.1]]}];
-function goIsland(ci, lv, onTap) {
+const GO_ISL = [{"r":1.162,"s":[[49.8,13.1,28.5],[20.1,36.3,21.4],[80.3,36.3,21.4],[33.4,63.5,21.4],[68.8,62.9,21.4]]},{"r":1.189,"s":[[50.1,28.7,27.1],[27.9,44.6,20.7],[71.8,44.6,20.7],[38.0,60.6,20.7],[62.3,60.6,20.7]]},{"r":1.208,"s":[[50.1,24.8,26.2],[24.2,43.2,19.7],[76.6,43.2,19.7],[35.2,59.6,19.7],[65.6,59.6,19.7]]},{"r":1.24,"s":[[49.7,23.8,26.5],[24.3,42.2,20.5],[75.1,39.6,20.5],[35.9,65.2,20.5],[70.3,63.2,20.5]]},{"r":1.2,"s":[[50.2,27.8,19.1],[27.8,45.5,20.4],[74.2,44.9,20.4],[49.7,71.8,20.4],[72.7,67.0,14.7]]},{"r":1.154,"s":[[49.7,23.5,24.5],[29.0,43.1,20.7],[69.8,43.1,20.7],[34.7,56.9,15.5],[50.2,66.4,18.1]]}];
+function goIsland(ci, lv, onTap, o = {}) {
   const I = GO_ISL[ci] || GO_ISL[0];
   const box = h('div', {class: 'goisl', style: `aspect-ratio:${I.r};width:min(100%,calc(50vh * ${I.r}));background-image:url("${GO_IMG('isl' + (ci + 1))}")`});
   I.s.forEach(([x, y, w], i) => {
     const L = lv[i], el = h('div', {class: 'golm' + (L ? '' : ' none'), 'data-w': w, style: `left:${x}%;top:${y}%;width:${w * (.72 + .07 * L)}%;z-index:${Math.round(y)}`, onclick: () => onTap && onTap(i, el)},
-      h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), h('span', {class: 'golst'}, '★'.repeat(L) + '☆'.repeat(4 - L)));
+      h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), o.labels ? h('span', {class: 'gbname'}, h('em', {}, '★'.repeat(L) + '☆'.repeat(4 - L)), o.labels[i]) : h('span', {class: 'golst'}, '★'.repeat(L) + '☆'.repeat(4 - L)));
+    if (o.labels && i === o.sel) el.classList.add('sel');
     box.append(el);
   });
   return box;
 }
-function goCity(S) {
+// 9.4.16 the build page, redesigned (Gemini's idea): the island big on the water, names + stars on the island, a card strip of the 5 landmarks, one big green «بناء» button
+// GO_CSCN[ci]: a full-screen scene per city (Gemini) with 5 empty pads [x%, y%, width%]; until it exists the old island is used
+const GO_CSCN = {};
+function goCity(S, selI) {
   const G = goP(); S.view = 'city'; clearInterval(S.goIv);
-  const ci = goCi(G), C = GO_CITY[ci];
-  const draw = () => {
-    mgEl.innerHTML = ''; mgEl.style.background = `center/cover url("${GO_IMG('bg_build')}")`;
-    const done = G.lv.every(x => x >= 4);
-    mgEl.append(h('div', {class: 'gohud'}, h('button', {type: 'button', class: 'mgx', 'aria-label': 'رجوع', onclick: () => { S.view = 'go'; goDraw(S); }}, '←'),
-        h('div', {class: 'gocash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))), h('b', {class: 'gocn'}, `${C.n}${G.city >= GO_CITY.length ? ' ' + (Math.floor(G.city / GO_CITY.length) + 1) : ''}`)),
-      goIsland(ci, G.lv),
-      h('div', {class: 'golist'}, ...C.lm.map((n, i) => {
-        const L = G.lv[i], cost = L < 4 ? goCost(G, i, L) : 0;
-        return h('div', {class: 'golrow'}, h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), h('div', {}, h('b', {}, n), h('small', {}, '★'.repeat(L) + '☆'.repeat(4 - L))),
-          L < 4 ? h('button', {type: 'button', class: 'btn gold', disabled: G.cash < cost, onclick: () => { G.cash -= cost; G.lv[i]++; G.ph = 0; goTask(S, 'build'); saveProfile(); goSync(); try { SFX.play('coin', .6); } catch (e) {} draw(); if (G.lv.every(x => x >= 4)) goCityDone(S); }}, `ابني ${goFmt(cost)}`) : h('span', {class: 'godone'}, '✔ كامل'));
-      })));
-    if (done) goCityDone(S);
+  const ci = goCi(G), C = GO_CITY[ci], SC = GO_CSCN[ci];
+  let sel = selI != null ? selI : Math.max(0, G.lv.findIndex(x => x < 4));
+  const draw = (pop) => {
+    mgEl.innerHTML = ''; mgEl.style.background = SC ? `#2a7fb8 center top/cover url("${GO_IMG('cs' + (ci + 1))}")` : 'radial-gradient(120% 70% at 50% 35%,#5fc4ea,#2a7fb8 60%,#1d5f93)';
+    const tot = G.lv.reduce((a, x) => a + x, 0), cityN = `${C.n}${G.city >= GO_CITY.length ? ' ' + (Math.floor(G.city / GO_CITY.length) + 1) : ''}`;
+    const top = h('div', {class: 'gbtop'},
+      h('button', {type: 'button', class: 'gbback', 'aria-label': 'رجوع', onclick: () => { S.view = 'go'; goDraw(S); }}, '➜'),
+      h('div', {class: 'gbtitle'}, h('b', {}, cityN), h('div', {class: 'gbprog'}, h('img', {src: GO_IMG('star'), alt: ''}), h('i', {style: `width:${tot / 20 * 100}%`}), h('span', {}, `${tot}/20`))),
+      h('div', {class: 'gocash gbcash'}, h('img', {src: GO_IMG('cash'), alt: ''}), h('b', {}, goFmt(G.cash))));
+    // the island: the old picture until the new scene comes; names and stars on pills
+    let isl;
+    if (SC) { isl = h('div', {class: 'gbscene'}); SC.s.forEach(([x, y, w], i) => isl.append(goBLm(ci, i, G.lv[i], x, y, w, i === sel, () => { sel = i; draw(); }))); }
+    else { isl = h('div', {class: 'gbisl'}, goIsland(ci, G.lv, i => { sel = i; draw(); }, {labels: C.lm, sel})); }
+    const strip = h('div', {class: 'gbstrip'}, ...C.lm.map((n, i) => { const L = G.lv[i];
+      return h('button', {type: 'button', class: 'gbcard' + (i === sel ? ' on' : '') + (L >= 4 ? ' full' : ''), onclick: () => { sel = i; draw(); }},
+        h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), h('span', {class: 'gbst'}, ...[0, 1, 2, 3].map(k => h('i', {class: k < L ? 'on' : ''}))), h('b', {}, n)); }));
+    const L = G.lv[sel], cost = L < 4 ? goCost(G, sel, L) : 0;
+    const btn = L < 4 ? h('button', {type: 'button', class: 'gbbuild' + (G.cash < cost ? ' no' : ''), onclick: () => {
+        if (G.cash < cost) { goTalk(S, `تحتاج ${goFmt(cost - G.cash)} 💵 بعد`, 1800); return; }
+        G.cash -= cost; G.lv[sel]++; G.ph = 0; goTask(S, 'build'); saveProfile(); goSync(); try { SFX.play('coin', .6); } catch (e) {}
+        const nx = G.lv[sel] >= 4 ? G.lv.findIndex(x => x < 4) : sel; const was = sel; if (nx >= 0) sel = nx;
+        draw(was); goConfetti(18);
+        if (G.lv.every(x => x >= 4)) goCityDone(S); }}, h('b', {}, 'ابني'), h('span', {}, h('img', {src: GO_IMG('cash'), alt: ''}), goFmt(cost)))
+      : h('div', {class: 'gbbuild full'}, h('b', {}, `✔ ${C.lm[sel]} كامل`));
+    mgEl.append(top, isl, h('div', {class: 'gbbottom'}, strip, btn));
+    setTimeout(() => { const on = strip.querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'}); }, 0);
+    if (pop != null) { const el = mgEl.querySelectorAll('.golm')[pop]; if (el) { el.classList.add('gbpop'); goBoomFx2(el); } }
   };
   draw();
+  if (G.lv.every(x => x >= 4)) goCityDone(S);
 }
+// one landmark on the new scene (when the scenes come)
+function goBLm(ci, i, L, x, y, w, on, tap) {
+  return h('div', {class: 'golm gbl' + (L ? '' : ' none') + (on ? ' sel' : ''), 'data-w': w, style: `left:${x}%;top:${y}%;width:${w * (.72 + .07 * L)}%;z-index:${Math.round(y)}`, onclick: tap},
+    h('img', {src: GO_IMG(`c${ci + 1}_${i + 1}`), alt: ''}), h('span', {class: 'gbname'}, h('em', {}, '★'.repeat(L) + '☆'.repeat(4 - L)), GO_CITY[ci].lm[i]));
+}
+// sparkles when a floor is built
+function goBoomFx2(el) { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .5, L = goFxL();
+  for (let k = 0; k < 14; k++) { const p = h('i', {class: 'gochip', style: `left:${x}px;top:${y}px;background:${['#ffe24d', '#fff', '#7ed957', '#ffb300'][k % 4]};border-radius:50%`}); L.append(p);
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70; p.animate([{transform: 'translate(0,0) scale(1.2)', opacity: 1}, {transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) scale(.3)`, opacity: 0}], {duration: 700 + Math.random() * 300, easing: 'ease-out', fill: 'forwards'}).onfinish = () => p.remove(); } }
 function goCityDone(S) {
   const G = goP(), C = goCityOf(G); if (S.goDoneShown === G.city) return; S.goDoneShown = G.city;
   try { SFX.play('win', .7); } catch (e) {}
@@ -17038,6 +17095,7 @@ window.__goSt = () => [MGS.goBusy, MGS.goAuto, MGS.view, goP().jail];
 window.__goDecTest = () => { const S = MGS, g = S.go, cr = g.cam.getBoundingClientRect(); return S.goDec.filter(d => d.on).slice(0, 8).map(d => { const m = h('i', {style: `position:absolute;left:${d.x}px;top:${d.y}px;width:2px;height:2px`}); g.plane.append(m); const r = m.getBoundingClientRect(); m.remove(); return {k: d.k, real: [Math.round(r.left - cr.left), Math.round(r.top - cr.top)], mine: [Math.round(d.sx), Math.round(d.sy)]}; }); };
 window.__goProjTest = () => { const S = MGS, g = S.go, M = new DOMMatrix(g.plane.style.transform), W = g.cam.clientWidth, H = g.cam.clientHeight, cr = g.cam.getBoundingClientRect(); return [0, 7, 14, 21, 3].map(i => { const [x, y] = goXY(i), p = M.transformPoint(new DOMPoint(x, y, 0)), r = g.plane.querySelector(`.gotile[data-i="${i}"]`).getBoundingClientRect(); return {i, real: [Math.round(r.left + r.width / 2 - cr.left), Math.round(r.top + r.height / 2 - cr.top)], p: [Math.round(p.x), Math.round(p.y), Math.round(p.z), +p.w.toFixed(3)], W, H}; }); };
 window.__goAtk = () => goAttack(MGS);
+window.__goCityT = (c, lv) => { const G = goP(); G.city = c; G.lv = lv; G.cash = 5e9; goCity(MGS); };
 window.__goFxT = k => k === 'ev' ? goEvSheet(MGS) : k === 'wh' ? goWheel(MGS) : k === 'set' ? goSetDone(MGS, 0) : k === 'cash' ? (() => { const G = goP(), o = G.cash; G.cash += 12345; goBigNum(12345); goCashFx(MGS, 12345, o); goRent(MGS, 12345); })() : 0;
 window.__goPhT = async () => { await netInit(); const G = goP(); G.city = 2; G.lv = [0, 0, 0, 0, 0]; G.ph = 0; for (let k = 0; k < 3; k++) await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'a', i: 0, b: 0, n: 'Z' + k, at: Date.now() + k}); await goHitsIn(MGS); return [G.city, G.lv.join(','), G.ph]; };
 window.__goHitsT = async () => { await netInit(); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'h', v: 100, n: 'X', at: Date.now()}); await FBX.push(fbr(`rooms/0000/mgoh/${FB.uid}`), {t: 'a', i: 0, b: 0, n: 'Y', at: Date.now()}); goHitsIn(MGS); };
