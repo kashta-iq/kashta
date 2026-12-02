@@ -16,4 +16,7 @@ Saved 2026-11-30 (after 9.4.12)
 10. Load sticker/video media only when it shows (lazy), not all at once in the lists.
 11. Vibrate when it's your turn (online games), with an on/off in settings.
 12. A short round summary after each round/match (who won, fastest turn…) with a quick sticker button before the next round.
-(Kazim is sending parts 2–4 to ChatGPT too — wait for those notes and add them.)
+13. (ChatGPT part 4) Online: test a player dropping → his seat becomes a bot → he comes back in the middle of a move (draw/throw). Make sure the turn isn't played twice and every phone shows the same.
+14. (ChatGPT part 4) Open/close games one after another 20+ times (ludo → tawla → GO → زلابية…) and watch for timers/listeners left running (memory/CPU).
+15. (ChatGPT part 4) Invites to a room/match that already ended must disappear (no stale invites); walkie-talkie: mic refused / upload failed → clear message, queue cleared when leaving the room.
+(Kazim is sending parts 2–3 to ChatGPT too — wait for those notes and add them.)
