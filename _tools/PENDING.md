@@ -19,4 +19,5 @@ Saved 2026-11-30 (after 9.4.12)
 13. (ChatGPT part 4) Online: test a player dropping → his seat becomes a bot → he comes back in the middle of a move (draw/throw). Make sure the turn isn't played twice and every phone shows the same.
 14. (ChatGPT part 4) Open/close games one after another 20+ times (ludo → tawla → GO → زلابية…) and watch for timers/listeners left running (memory/CPU).
 15. (ChatGPT part 4) Invites to a room/match that already ended must disappear (no stale invites); walkie-talkie: mic refused / upload failed → clear message, queue cleared when leaving the room.
+16. REAL BUG (found by Gemini, confirmed): line ~12207 — `PROFILE.stats.played++; if (won) PROFILE.stats.won++;` sits after a `//` comment on the same line, so it never runs: games ended this way don't count in played/won stats. Move it to its own line. (Gemini's 2nd note, khTick line ~9787 TypeError, is wrong: when the clock line runs for seat 0, KG.clock is always set, and it's inside try anyway.)
 (Kazim is sending parts 2–3 to ChatGPT too — wait for those notes and add them.)
