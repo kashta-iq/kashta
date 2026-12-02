@@ -34,3 +34,15 @@ Saved 2026-11-30 (after 9.4.12)
 25. (Gemini part 4, hardening) club listener ~13996: if the room snapshot looks gone/without me, confirm with one FBX.get before clearing PROFILE.rclub (don't kick on a transient read).
 (Checked & wrong: mgPos never returns undefined (default 4-seat branch); NetG log counter — the log is cleared at every game start (~13755). The GO hit read-then-set race on rooms/0000/mgo is real but harmless: the victim's own phone applies the hits from mgoh and then re-syncs.)
 (Kazim is sending parts 2–3 to ChatGPT too — wait for those notes and add them.)
+
+# Design review by Gemini (2 Dec, from Kazim's screenshots) — doable items
+D1. Mafia: drop the 11 «أشك بـ…» buttons; tap a player's avatar (or one «صوّت/اتهم» button → clean picker, 2 columns). Less stacked purple bars at the bottom.
+D2. Daily tasks sheet: replace the wooden clipboard picture with a clean card like the event page (title, «تتجدد كل يوم» under it, each task a row with progress bar + claim button, the 3-task bonus as its own row).
+D3. GO island (build/attack): dark translucent pill behind landmark names and «كامل» so they read on the light picture.
+D4. دعبلة (marbles): soft dark oval shadow under the Babylon lion and the balls; clearer top HUD («0 · باقي 90 كرة» → labelled). Level map: more space for the stars under each circle; give the dashed path a start/end.
+D5. زلابية (match-3): clearer goal bar (labels, not «0 / 13 · 0 · 22 حركة»); top/bottom gold ornaments not squeezing «المرحلة 6».
+D6. UNO: bigger card numbers/symbols, less ring ornament inside the card; the grey «أونو» button looks disabled → same style as the red one.
+D7. Buttons: a darker 4–6px bottom lip (3D) on main buttons («رجوع», «ابني», «أشك»), enough padding.
+D8. Event page: shorter footer line; album intro paragraph shorter; «وجوه وتعابير» set picture too plain.
+D9. Numbers: one style of digits everywhere (Latin 0-9 with separators), not mixed.
+(Skipped for now: a whole new colour system / one font — big redesign, ask Kazim.)
