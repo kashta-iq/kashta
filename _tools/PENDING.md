@@ -25,4 +25,7 @@ Saved 2026-11-30 (after 9.4.12)
 19. (Gemini part 2, hardening) twClockStart: when the timer ends also check the turn token is still the same (`TG.turnTok === tok`) before onEnd(), so a late timer can never act on the next turn. Today it only checks the game id (TW_ID).
 20. (Gemini part 2, small UX) ديل مون «ضاعف اختار براحتك» (dblpick): the double is already chosen, so extrasFor shouldn't offer a double card again in that flow (it gets overwritten anyway). Also add `if (!ps.length) return null;` in buildAction for house/hotel/mall/guard (canPlayAction already blocks it; just a guard).
 (His other notes here — render() FIT loop: bounded, stops at 0.5, max 10 steps — not a bug.)
+21. IMPORTANT (from Gemini's sound note, checked): SFX.ensure() fetches AND decodes all 140 sounds (3.4 MB mp3) at the first sound → decoded audio ≈ 40–60 MB of phone memory held all the time. Likely part of the sudden closes. Decode each sound only the first time it's played (and keep the common ones: click, draw, coin…), maybe drop rarely used buffers.
+   Also: video stickers use preload="auto" in the lists → set preload="none"/"metadata" (ties to item 10).
+(Checked & not real: the 1–4 s background timers are tiny checks; the sticker MutationObservers die with their element.)
 (Kazim is sending parts 2–3 to ChatGPT too — wait for those notes and add them.)
