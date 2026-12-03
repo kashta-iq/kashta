@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.20';
+const APP_VERSION = '9.4.21';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15840,7 +15840,10 @@ const ARC_PLAIN = k => { const t = TABLES[k] || TABLES.sand; return `radial-grad
 const DB_BGK = lv => lv <= 15 ? 'sand' : lv <= 30 ? 'felt' : lv <= 45 ? 'turq' : 'tigris';
 function arcBg(S, lv) {   // زلابية: the sweets shop; دعبلة: the game's own plain colours (a new one every 15 levels)
   // 9.4.18 Gemini's new backgrounds: the sweets shop with the gold frame / the old temple floor
-  mgEl.style.background = `#1b120a center/cover no-repeat url("${ARC_IMG(S.g === 'zalabia' ? 'zlbg' : 'dbbg')}")`;
+  // 9.4.21 دعبلة: 11 old-temple floors, a new one every 3 levels
+  const DBG = ['dbbg', 'dbbg6', 'dbbg5', 'dbbg3', 'dbbg7', 'dbbg4', 'dbbg1', 'dbbg8', 'dbbg2', 'dbbg9', 'dbbg10'];
+  const k = S.g === 'zalabia' ? 'zlbg' : DBG[Math.floor(((lv || 1) - 1) / 3) % DBG.length];
+  mgEl.style.background = `#1b120a center/cover no-repeat url("${ARC_IMG(k)}")`;
 }
 function arcMap(S) {
   if (!mgAlive(S)) return; S.view = 'map'; clearInterval(S.liv);
@@ -16232,7 +16235,8 @@ function dbLevel(lv, duel) {
 // the track, in a 1000×1600 box (the screen is fitted to it); the shooter sits at (500, 860)
 // the tracks: a few of my own and the ones drawn from the original game's screens (smoothed through their corner points)
 // 9.4.20 more tracks (ideas from the old marble games, our own lines): 25 in all, a new one each level before any repeats
-const DB_PATHS = [0, 'A', 'Q', 'H', 1, 'B', 'K', 4, 'C', 'L', 2, 'D', 'M', 5, 'E', 'N', 'F', 'O', 'G', 'P', 'I', 'R', 'S', 'T', 'U'];
+// 9.4.21 + 8 tracks taken from the old Zuma levels (ZA–ZH, smaller balls because their lanes are close)
+const DB_PATHS = [0, 'A', 'Q', 'ZA', 'H', 1, 'ZB', 'B', 'K', 'ZC', 4, 'C', 'ZD', 'L', 2, 'ZE', 'D', 'M', 'ZF', 5, 'E', 'ZG', 'N', 'F', 'ZH', 'O', 'G', 'P', 'I', 'R', 'S', 'T', 'U'];
 const DB_PTS = {
   A: [[70, 1560], [70, 300], [200, 130], [800, 130], [930, 300], [930, 1300], [800, 1460], [330, 1460], [215, 1330], [215, 440], [330, 285], [680, 285], [785, 430], [785, 760], [690, 860]],
   B: [[930, 70], [930, 1380], [855, 1510], [780, 1380], [780, 470], [610, 255], [290, 255], [100, 460], [100, 1360], [180, 1505], [260, 1360], [260, 760], [340, 620]],
@@ -16249,7 +16253,16 @@ DB_PTS.N = [[60, 90], [840, 90], [925, 175], [840, 260], [180, 260], [90, 420], 
 DB_PTS.O = [[940, 1150], [940, 420], [760, 110], [240, 110], [60, 420], [60, 1270], [240, 1500], [700, 1500], [860, 1400], [820, 1260], [560, 1180], [330, 1180], [220, 990], [300, 800], [450, 800]];
 DB_PTS.P = [[70, 1560], [70, 420], [190, 130], [500, 80], [810, 130], [930, 420], [930, 1500], [790, 1500], [790, 520], [700, 300], [300, 300], [210, 520], [210, 1380], [350, 1380], [350, 700], [430, 480], [570, 480], [650, 700], [650, 820]];
 DB_PTS.Q = [[70, 140], [600, 140], [870, 300], [930, 620], [800, 860], [450, 900], [230, 1050], [230, 1300], [450, 1480], [900, 1480]];
-const DB_POLYK = {I: 1, L: 1};   // straight lines with sharp corners
+DB_PTS.ZA = [[446,  539], [446,  372], [299,  372], [251,  432], [251,  1204], [299,  1270], [715,  1270], [765,  1208], [765,  334], [715,  273], [222,  273], [174,  334], [174,  1294], [222,  1360], [822,  1360], [872,  1294], [872,  244], [822,  178], [107,  178]];   // exodus
+DB_PTS.ZB = [[960,  206], [193,  206], [117,  278], [107,  1370], [174,  1465], [270,  1418], [845,  919], [874,  824], [845,  729], [351,  313], [266,  349], [222,  432], [222,  1239], [285,  1294], [759,  907], [778,  824], [749,  741], [462,  515], [385,  468]];   // landing
+DB_PTS.ZC = [[868,  1560], [868,  206], [822,  147], [776,  206], [776,  1358], [730,  1413], [145,  1413], [101,  1358], [101,  194], [145,  140], [596,  140], [638,  194], [638,  1216], [596,  1270], [241,  1270], [197,  1216], [197,  344], [241,  289], [500,  289]];   // codex
+DB_PTS.ZD = [[864,  1560], [880,  1180], [880,  752], [841,  396], [711,  187], [519,  135], [318,  230], [184,  515], [126,  942], [151,  1322], [270,  1477], [481,  1494], [653,  1429], [734,  1275], [759,  1038], [759,  705], [701,  444], [577,  296], [423,  301], [299,  444], [241,  752], [255,  1085], [328,  1275], [443,  1322], [529,  1228], [548,  1085]];   // sand
+DB_PTS.ZE = [[107,  1560], [101,  752], [117,  325], [232,  182], [481,  140], [749,  135], [880,  206], [778,  296], [385,  282], [241,  420], [197,  824], [222,  1228], [385,  1406], [634,  1406], [822,  1156], [841,  752], [749,  468], [519,  396], [328,  539], [266,  848], [328,  1180], [500,  1299], [682,  1204], [753,  942], [734,  752], [692,  622]];   // breath
+DB_PTS.ZF = [[40,  135], [481,  135], [730,  182], [845,  325], [874,  752], [845,  1275], [749,  1394], [634,  1370], [548,  1287], [423,  1299], [347,  1406], [232,  1418], [126,  1322], [107,  752], [117,  372], [174,  289], [232,  349], [232,  752], [241,  1228], [299,  1322], [366,  1228], [439,  1085], [577,  1066], [673,  1199], [740,  1256], [784,  1156], [791,  752], [765,  396], [673,  254], [538,  242], [458,  313]];   // switch
+DB_PTS.ZG = [[880,  1560], [880,  752], [845,  396], [692,  206], [481,  147], [270,  230], [165,  420], [140,  990], [145,  1346], [193,  1418], [247,  1358], [251,  752], [293,  444], [462,  301], [653,  349], [778,  515], [807,  871], [807,  1370], [759,  1446], [696,  1370], [688,  871], [644,  610], [538,  420], [404,  468], [343,  658], [339,  1085], [347,  1322]];   // long
+DB_PTS.ZH = [[960,  1180], [711,  1418], [385,  1477], [155,  1299], [88,  824], [155,  349], [385,  154], [634,  182], [807,  396], [860,  800], [811,  1180], [653,  1358], [423,  1370], [251,  1204], [203,  824], [251,  468], [404,  301], [596,  325], [711,  515], [749,  824], [692,  1085], [596,  1156], [529,  1097]];   // pit
+const DB_POLYK = {I: 1, L: 1, ZA: 1, ZB: 1, ZC: 1};   // straight lines with sharp corners
+const DB_ZOOM = {ZA: 1.7, ZB: 1.7, ZC: 1.7, ZD: 1.7, ZE: 1.7, ZF: 1.7, ZG: 1.7, ZH: 1.7};   // the Zuma tracks: smaller balls
 DB_PTS.R = DB_PTS.H.map(([x, y]) => [1000 - x, y]); DB_PTS.S = DB_PTS.K.map(([x, y]) => [1000 - x, y]); DB_PTS.T = DB_PTS.N.map(([x, y]) => [1000 - x, y]); DB_PTS.U = DB_PTS.P.map(([x, y]) => [1000 - x, y]);
 DB_PTS.F = DB_PTS.B.map(([x, y]) => [1000 - x, y]);   // the same ideas the other way round
 DB_PTS.G = DB_PTS.E.map(([x, y]) => [1000 - x, 1600 - y]);
@@ -16282,10 +16295,12 @@ function dbAt(D, s) {   // the point at a distance (s < 0: still in the tunnel a
   let lo = 0, hi = T.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m].s <= s) lo = m; else hi = m; }
   const a = T[lo], b = T[hi], f = (s - a.s) / (b.s - a.s || 1); return {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f};
 }
-const DB_R = 54, DB_D = 108;   // a ball's radius and size in the box
+let DB_R = 54, DB_D = 108;   // 9.4.21 set again for each level (smaller on the Zuma tracks)   // a ball's radius and size in the box
 function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
-  const D = S.D = {L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
+  { const z = DB_ZOOM[L.path] || 1; DB_D = Math.round(108 / z); DB_R = DB_D / 2; }
+  const zl = Math.pow(DB_ZOOM[L.path] || 1, .6);   // the lion shrinks a little too
+  const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
   // the lion sits where the track is farthest away
   let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .02 + Math.abs(y - 850) * .02; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
@@ -16307,7 +16322,7 @@ function dbStart(S, L) {
   const fit = () => { const w = cv.parentElement.clientWidth, hgt = cv.parentElement.clientHeight; const sc = Math.min(w / 1000, hgt / 1600); cv.width = Math.round(1000 * sc * devicePixelRatio); cv.height = Math.round(1600 * sc * devicePixelRatio); cv.style.width = 1000 * sc + 'px'; cv.style.height = 1600 * sc + 'px'; D.sc = sc * devicePixelRatio; D.css = sc; };
   D.fit = fit; fit(); requestAnimationFrame(fit); setTimeout(fit, 300); try { new ResizeObserver(fit).observe(cv.parentElement); } catch (e) {}
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / D.css, (e.clientY - r.top) / D.css]; };
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); if (Math.hypot(x - D.sx, y - D.sy) < 130) { D.ammo.reverse(); return; } D.aim = true; D.ang = Math.atan2(y - D.sy, x - D.sx); });
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); if (Math.hypot(x - D.sx, y - D.sy) < 130 / D.zl) { D.ammo.reverse(); return; } D.aim = true; D.ang = Math.atan2(y - D.sy, x - D.sx); });
   cv.addEventListener('pointermove', e => { if (!D.aim) return; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); });
   cv.addEventListener('pointerup', e => { if (!D.aim) return; D.aim = false; const [x, y] = pos(e); D.ang = Math.atan2(y - D.sy, x - D.sx); dbShoot(S); });
   let last = performance.now();
@@ -16327,7 +16342,7 @@ function dbShoot(S) {
   // now and then a special shot: a date (pushes the chain back) or a bomb
   let nx = D.col(); if (D.nShots % 17 === 0) nx = -1; else if (D.nShots % 23 === 0) nx = -2;
   D.ammo.push(nx);
-  D.shots.push({x: D.sx + Math.cos(D.ang) * 120, y: D.sy + Math.sin(D.ang) * 120, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
+  D.shots.push({x: D.sx + Math.cos(D.ang) * 120 / D.zl, y: D.sy + Math.sin(D.ang) * 120 / D.zl, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
 }
 function dbStep(S, dt) {
   const D = S.D, L = D.L; if (D.over) return;
@@ -16422,8 +16437,8 @@ function dbDraw(S) {
   
   // the hole (the boss waits there)
   const e = D.T[D.T.length - 1];
-  x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
-  if (D.boss && D.img['boss' + D.boss].complete) { x.save(); x.beginPath(); x.arc(e.x, e.y, 48, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - 48, e.y - 48, 96, 96); x.restore(); }
+  x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64 / D.zl, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
+  if (D.boss && D.img['boss' + D.boss].complete) { const br = 48 / D.zl; x.save(); x.beginPath(); x.arc(e.x, e.y, br, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - br, e.y - br, br * 2, br * 2); x.restore(); }
   // the balls
   const ball = (c, px, py, r = DB_R) => { if (c === -3) { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.7, '#cfe8ff'); gr.addColorStop(1, '#6aa8ff'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.font = `${r * 1.2}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⚡', px, py + 2); x.textBaseline = 'alphabetic'; return; } const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
   x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); x.moveTo(p.x + DB_R + 4, p.y + 10); x.ellipse(p.x + 4, p.y + 10, DB_R, DB_R * .8, 0, 0, 7); } x.fill();
@@ -16434,11 +16449,11 @@ function dbDraw(S) {
     else ball(f.c, f.x, f.y, DB_R * (1 + (1 - a) * .6)); x.globalAlpha = 1; }
   // the lion and his balls
   const L = D.img.lion;
-  x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(D.sx + 8, D.sy + 70, 135, 55, 0, 0, 7); x.fill();   // 9.4.18 a shadow under the lion
-  x.save(); x.translate(D.sx, D.sy); x.rotate(D.ang + Math.PI / 2);
+  x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(D.sx + 8, D.sy + 70 / D.zl, 135 / D.zl, 55 / D.zl, 0, 0, 7); x.fill();   // 9.4.18 a shadow under the lion
+  x.save(); x.translate(D.sx, D.sy); x.rotate(D.ang + Math.PI / 2); x.scale(1 / D.zl, 1 / D.zl);
   if (L.complete) x.drawImage(L, -170, -190, 340, 340);
-  ball(D.ammo[0], 0, -150, DB_R); x.restore();
-  ball(D.ammo[1], D.sx, D.sy + 30, DB_R * .62);
+  ball(D.ammo[0], 0, -150, DB_R * D.zl); x.restore();
+  ball(D.ammo[1], D.sx, D.sy + 30 / D.zl, DB_R * .62);
   if (D.aim) { x.setLineDash([12, 14]); x.strokeStyle = 'rgba(255,240,200,.6)'; x.lineWidth = 4; x.beginPath(); x.moveTo(D.sx + Math.cos(D.ang) * 120, D.sy + Math.sin(D.ang) * 120); x.lineTo(D.sx + Math.cos(D.ang) * 900, D.sy + Math.sin(D.ang) * 900); x.stroke(); x.setLineDash([]); }
 }
 // for the self-test: aim at the nearest ball of my colour (or swap) and shoot
