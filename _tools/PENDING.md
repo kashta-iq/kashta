@@ -1,3 +1,5 @@
+# 9.4.18 (2026-12-03): did «عدل كلشي» — all saved code fixes + D1–D12 designs + item 14 (switch test: no leak after GC). STILL OPEN: 12 (round summary), 13 (drop/rejoin mid-move), 15 (stale invites / walkie errors).
+
 # DONE in 9.4.13 (all 7). Kazim's saved requests — do them with the next round of edits (he said: save now, don't edit yet)
 Saved 2026-11-30 (after 9.4.12)
 
