@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.19';
+const APP_VERSION = '9.4.20';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16231,7 +16231,8 @@ function dbLevel(lv, duel) {
 }
 // the track, in a 1000×1600 box (the screen is fitted to it); the shooter sits at (500, 860)
 // the tracks: a few of my own and the ones drawn from the original game's screens (smoothed through their corner points)
-const DB_PATHS = [0, 'A', 1, 'B', 4, 'C', 2, 'D', 5, 'E', 'F', 'G'];
+// 9.4.20 more tracks (ideas from the old marble games, our own lines): 25 in all, a new one each level before any repeats
+const DB_PATHS = [0, 'A', 'Q', 'H', 1, 'B', 'K', 4, 'C', 'L', 2, 'D', 'M', 5, 'E', 'N', 'F', 'O', 'G', 'P', 'I', 'R', 'S', 'T', 'U'];
 const DB_PTS = {
   A: [[70, 1560], [70, 300], [200, 130], [800, 130], [930, 300], [930, 1300], [800, 1460], [330, 1460], [215, 1330], [215, 440], [330, 285], [680, 285], [785, 430], [785, 760], [690, 860]],
   B: [[930, 70], [930, 1380], [855, 1510], [780, 1380], [780, 470], [610, 255], [290, 255], [100, 460], [100, 1360], [180, 1505], [260, 1360], [260, 760], [340, 620]],
@@ -16239,6 +16240,17 @@ const DB_PTS = {
   D: [[520, 1530], [850, 1500], [930, 1350], [930, 400], [800, 170], [300, 170], [80, 400], [80, 1250], [170, 1430], [300, 1400], [300, 520], [390, 390], [480, 520], [480, 1100], [580, 1260], [720, 1260]],
   E: [[940, 120], [300, 120], [90, 300], [90, 1300], [250, 1500], [750, 1500], [930, 1300], [930, 500], [780, 300], [420, 300], [260, 460], [260, 1150], [380, 1330], [620, 1330]],
 };
+DB_PTS.H = [[70, 1560], [70, 520], [190, 230], [500, 100], [810, 230], [930, 520], [930, 1300], [830, 1450], [720, 1320], [640, 620], [500, 470], [360, 620], [280, 1150], [220, 1300]];
+DB_PTS.I = [[200, 80], [920, 80], [920, 1520], [80, 1520], [80, 330], [400, 330]];
+DB_PTS.K = [[930, 1560], [930, 330], [790, 110], [210, 110], [70, 330], [70, 1250], [230, 1470], [600, 1470], [790, 1300], [790, 800], [650, 600], [420, 600], [300, 760], [310, 1020], [450, 1120]];
+DB_PTS.L = [[60, 230], [300, 230], [300, 80], [700, 80], [700, 230], [940, 230], [940, 760], [800, 760], [800, 1060], [940, 1060], [940, 1520], [60, 1520], [60, 1060], [200, 1060], [200, 760], [60, 760], [60, 420], [380, 420]];
+DB_PTS.M = [[640, 70], [930, 330], [930, 900], [640, 1490], [150, 1510], [70, 1300], [170, 760], [440, 300], [640, 330], [740, 560], [640, 760]];
+DB_PTS.N = [[60, 90], [840, 90], [925, 175], [840, 260], [180, 260], [90, 420], [90, 1320], [250, 1490], [750, 1490], [910, 1320], [910, 640], [760, 430], [350, 430], [230, 600], [230, 1180], [380, 1330], [620, 1330], [730, 1180], [730, 880]];
+DB_PTS.O = [[940, 1150], [940, 420], [760, 110], [240, 110], [60, 420], [60, 1270], [240, 1500], [700, 1500], [860, 1400], [820, 1260], [560, 1180], [330, 1180], [220, 990], [300, 800], [450, 800]];
+DB_PTS.P = [[70, 1560], [70, 420], [190, 130], [500, 80], [810, 130], [930, 420], [930, 1500], [790, 1500], [790, 520], [700, 300], [300, 300], [210, 520], [210, 1380], [350, 1380], [350, 700], [430, 480], [570, 480], [650, 700], [650, 820]];
+DB_PTS.Q = [[70, 140], [600, 140], [870, 300], [930, 620], [800, 860], [450, 900], [230, 1050], [230, 1300], [450, 1480], [900, 1480]];
+const DB_POLYK = {I: 1, L: 1};   // straight lines with sharp corners
+DB_PTS.R = DB_PTS.H.map(([x, y]) => [1000 - x, y]); DB_PTS.S = DB_PTS.K.map(([x, y]) => [1000 - x, y]); DB_PTS.T = DB_PTS.N.map(([x, y]) => [1000 - x, y]); DB_PTS.U = DB_PTS.P.map(([x, y]) => [1000 - x, y]);
 DB_PTS.F = DB_PTS.B.map(([x, y]) => [1000 - x, y]);   // the same ideas the other way round
 DB_PTS.G = DB_PTS.E.map(([x, y]) => [1000 - x, 1600 - y]);
 function dbSpline(V) {   // a smooth line through the points (Catmull-Rom)
@@ -16248,7 +16260,7 @@ function dbSpline(V) {   // a smooth line through the points (Catmull-Rom)
   P.push(V[V.length - 1]); return P;
 }
 function dbPathPts(k) {
-  if (DB_PTS[k]) return dbSpline(DB_PTS[k]);
+  if (DB_PTS[k]) { if (DB_POLYK[k]) { const P = []; dbPoly(P, DB_PTS[k]); return P; } return dbSpline(DB_PTS[k]); }
   const P = [], cx = 500, cy = 860;
   if (k === 0) { for (let t = 0; t <= 1; t += .002) { const a = t * Math.PI * 2 * 1.75 + Math.PI, r = 470 - t * 250; P.push([cx + r * Math.cos(a), cy + r * 1.45 * Math.sin(a)]); } }   // a spiral in
   else if (k === 1) { const rows = [[60, 260], [940, 260], [940, 560], [100, 560], [100, 1180], [900, 1180], [900, 1420], [300, 1420]]; dbPoly(P, rows); }   // the zig-zag
@@ -16329,13 +16341,17 @@ function dbStep(S, dt) {
   if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
   if (ch.length) {
+    // 9.4.20 the same-colour gaps before anything moves: if the back part closes one by pushing, it still blows up
+    const gapJ = []; for (let i = 0; i < ch.length - 1; i++) if (ch[i].c >= 0 && ch[i].c === ch[i + 1].c && ch[i].s - ch[i + 1].s > DB_D + .5) gapJ.push(ch[i + 1]);
+    let fired = false;
     if (v < 0) ch.forEach(b => { b.s += v; });   // the date: the whole chain goes back together
     else { const t = ch[ch.length - 1]; t.s += v;
       for (let i = ch.length - 2; i >= 0; i--) if (ch[i].s < ch[i + 1].s + DB_D) ch[i].s = ch[i + 1].s + DB_D; }
     // the same colour on both sides of a gap: the front part slides back to join (and blows up)
     for (let i = 0; i < ch.length - 1; i++) { const gap = ch[i].s - ch[i + 1].s;
       if (gap > DB_D + .5 && ch[i].c === ch[i + 1].c && ch[i].c >= 0) { const m = Math.min(gap - DB_D, 900 * dt / 1000); let k = i; while (k >= 0) { ch[k].s -= m; if (k > 0 && ch[k - 1].s - ch[k].s > DB_D + m + 1) break; k--; }
-        if (ch[i].s - ch[i + 1].s <= DB_D + .5) { D.combo++; dbMatch(S, i + 1, true); } break; } }
+        if (ch[i].s - ch[i + 1].s <= DB_D + .5) { fired = true; D.combo++; dbMatch(S, i + 1, true); } break; } }
+    if (!fired) for (const b of gapJ) { const j = ch.indexOf(b); if (j > 0 && ch[j - 1].c === b.c && ch[j - 1].s - b.s <= DB_D + .5) { D.combo++; dbMatch(S, j, true); break; } }
     // new balls come in behind
     if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push({c: D.spawn(), s: ch[ch.length - 1].s - DB_D}); D.left--; }
     if (L.timed && D.left <= 0) D.left = 999;
