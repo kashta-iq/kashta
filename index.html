@@ -408,6 +408,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .reward{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .reward span{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
 .ava img.face{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rndstk{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}.rndstk button{width:52px;height:52px;padding:2px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,120,.35)}.rndstk .stk,.rndstk img,.rndstk svg,.rndstk video{width:100%;height:100%;object-fit:contain}
 .bub.stkb{padding:0;background:transparent;border:0;box-shadow:none;animation:none}
 .bub.stkb::after{display:none}
 .bub.stkb .stk{width:92px;animation:stkIn .55s cubic-bezier(.2,1.6,.4,1) both}
@@ -6620,6 +6621,16 @@ function stickerEl(i, still) {
 
 // speech bubble / sticker over a seat: lives on <body> (not inside the table) so re-drawing the table after
 // a move never cuts the sticker's animation or sound short
+// 9.4.18 round summary: how long the round took + a row of quick stickers (the ones I used last first) before the next round
+let RND_T0 = Date.now();
+function rndExtra(say, close) {
+  const sec = Math.max(1, Math.round((Date.now() - RND_T0) / 1000)); RND_T0 = Date.now();
+  let rec = []; try { rec = JSON.parse(localStorage.getItem('kh_rstk') || '[]'); } catch (e) {}
+  const list = [...new Set([...rec, ...STK_ORDER])].filter(i => STICKERS[i] && stkOn(i)).slice(0, 5);
+  return h('div', {class: 'rndx'},
+    h('p', {class: 'hint', style: 'text-align:center;margin:4px 0'}, `⏱️ الجولة خذت ${sec >= 60 ? Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + ' دقيقة' : sec + ' ثانية'}`),
+    list.length ? h('div', {class: 'rndstk'}, list.map(i => h('button', {type: 'button', 'aria-label': STICKERS[i].t, onclick: () => { close(); setTimeout(() => say(0, 100 + i), 120); }}, stickerEl(i, true)))) : '');
+}
 function tableSay(root, sel, seat, i) {
   const av = root.querySelector(sel); if (!av) return;
   document.querySelectorAll(`.twbub[data-s="${seat}"]`).forEach(x => x.remove());
@@ -6630,6 +6641,7 @@ function tableSay(root, sel, seat, i) {
   b.style.top = Math.max(4, seat === 0 ? r.top - hh - 8 : r.bottom + 6) + 'px';
   if (stk) SFX.play('stk' + (i - 100), .9);
   if (stk && seat === 0 && typeof dmEvent === 'function') dmEvent('sticker');
+  if (stk && seat === 0) { try { const r = JSON.parse(localStorage.getItem('kh_rstk') || '[]').filter(x => x !== i - 100); r.unshift(i - 100); localStorage.setItem('kh_rstk', JSON.stringify(r.slice(0, 5))); } catch (e) {} }
   if (seat === 0 && !tableSay.quiet && typeof netSayOut === 'function') netSayOut(i);   // 8.6.2 online: my friends see it too
   const gone = () => { if (!root.isConnected || root.hidden || !document.body.contains(root)) b.remove(); };
   const t = setInterval(gone, 400);
@@ -7335,7 +7347,7 @@ function twLeave() { const on = TG && TG.ts; TW_ID++; TG = null; twEl.hidden = t
 function twMoveMs() { return 40000; }
 
 async function twNewGame() {
-  const id = TW_ID;
+  const id = TW_ID; RND_T0 = Date.now();
   TG.s = TWE.start(); TG.offCD = 0; TG.botCD = 0; TG.dice = null; TG.rem = []; TG.sel = null; TG.made = []; TG.undo = []; TG.last = null; TG.phase = 'open';
   twRender();
   // only the first round opens with the dice-off; after that the last round's winner starts
@@ -7489,7 +7501,7 @@ async function twGameOver(w, forced, how) {
         w === 1 && pts === 2 ? h('p', {style: 'text-align:center;font-size:18px;color:var(--gold)'}, 'غيّرها بالعافية 💪') : '',
         h('p', {style: 'text-align:center'}, `+${pts} ${pts === 2 ? 'نقطة' : 'نقطة'}${why}`),
         h('div', {class: 'twscore'}, h('span', {}, TG.pl[0].name, h('b', {}, TG.score[0])), h('i', {}, `لحد ${TG.target}`), h('span', {}, TG.pl[1].name, h('b', {}, TG.score[1]))),
-        h('div', {class: 'autobar'}, h('i', {})),
+        rndExtra(twSay, close), h('div', {class: 'autobar'}, h('i', {})),
         h('button', {type: 'button', class: 'btn gobtn', onclick: () => close()}, 'الجولة الجاية ▶'));
       setTimeout(close, 3000);
     }, {dismiss: false});
@@ -7896,7 +7908,7 @@ function twDie(n, cls, sk) {
 window.addEventListener('resize', () => { if (TG && !twEl.hidden) twRender(); });
 window.__twdbg = () => TG; window.__twGot = d => twGotDice(d);
 window.__twAuto = () => twAuto(); window.__twStart = () => twStartTurn();
-window.__tw = () => TG; window.__twStep = () => { if (!TG || TG.cur !== 0) return; if (TG.phase === 'roll') twDoRoll(); else if (TG.phase === 'move') twAuto(); };
+window.__twOverT = w => twGameOver(w); window.__twLaunch = o => launchTawla(o); window.__tw = () => TG; window.__twStep = () => { if (!TG || TG.cur !== 0) return; if (TG.phase === 'roll') twDoRoll(); else if (TG.phase === 'move') twAuto(); };
 
 // ===================== DOMINO (الدومنة العراقية) =====================
 // 28 tiles 0-0 … 6-6, 7 each. 2-3 players draw from the stock when stuck; 4 players (or 2v2) play it all out.
@@ -8037,7 +8049,7 @@ const dmTeam = p => DG.teams ? p % 2 : p;
 const dmScoreOf = p => DG.v === 'tayara' ? DG.total[p] : DG.teams ? DG.score[p % 2] : DG.score[p];
 
 async function dmNewRound() {
-  const id = DM_ID; if (DG) DG.nexting = false;
+  const id = DM_ID; RND_T0 = Date.now(); if (DG) DG.nexting = false;
   // a hand with 5 doubles, or 6 tiles of the same number, voids the deal: the round is dealt again (the game goes on)
   const voidHand = hd => hd.filter(t => DOME.isD(t)).length >= 5 || [0, 1, 2, 3, 4, 5, 6].some(n => hd.filter(t => t[0] === n || t[1] === n).length >= 6);
   let st = DOME.deal(DG.n, DG.rnd, DG.ts && DG.ts.me), voided = 0; st.fives = DG.v === 'fives'; st.tay = DG.v === 'tayara';
@@ -8192,7 +8204,7 @@ async function dmRoundOver(winner, reached) {
       s.append(h('h3', {style: 'text-align:center;font-size:28px'}, wTeam == null ? 'تعادل! محد ياخذ نقاط' : `${blocked ? 'سكّرت 🔒 ' : 'دومنة! '}${wTeam === 0 ? (DG.teams ? 'فريقك فاز بالجولة' : 'فزت بالجولة') : 'خسرت الجولة'}`),
         h('p', {style: 'text-align:center'}, wTeam == null ? '' : `+${pts} نقطة ${blocked ? '(أقل مجموع بالإيد)' : '(مجموع أحجار الخصوم)'}`),
         table, h('p', {class: 'hint', style: 'text-align:center'}, `اللعب لحد ${DG.target}`),
-        h('div', {class: 'autobar'}, h('i', {})),
+        rndExtra(dmSay, close), h('div', {class: 'autobar'}, h('i', {})),
         h('button', {type: 'button', class: 'btn gobtn', onclick: () => close()}, 'الجولة الجاية ▶'));
       setTimeout(close, 3000);
     }, {dismiss: false});
@@ -8399,7 +8411,7 @@ async function dmTayOver(w, kind) {
   if (!last) {
     await modal((s, close) => {
       s.append(h('h3', {style: 'text-align:center'}, why), h('p', {class: 'hint', style: 'text-align:center'}, extra ? '⚖️ تعادل! بالطيرة ماكو تعادل: جولة إضافية لتحديد الفائز' : `الجولة ${DG.round} من ${DG.rounds} · كل واحد تنسجل عليه أحجاره`), dmTayTable(),
-        h('div', {class: 'autobar'}, h('i', {})), h('button', {type: 'button', class: 'btn gobtn', onclick: () => close()}, 'الجولة الجاية ▶'));
+        rndExtra(dmSay, close), h('div', {class: 'autobar'}, h('i', {})), h('button', {type: 'button', class: 'btn gobtn', onclick: () => close()}, 'الجولة الجاية ▶'));
       setTimeout(close, 4500);
     }, {dismiss: false});
     if (DG && id === DM_ID) dmNewRound();
@@ -9259,7 +9271,7 @@ function khVoidRound() {
   }, {dismiss: false}).then(() => { if (KG && id === KH_ID) { KG.round--; KG.nextStarter = KG.starter; khNewRound(); } });
 }
 async function khNewRound() {
-  const id = KH_ID;
+  const id = KH_ID; RND_T0 = Date.now();
   KG.round++; KG.starter = KG.nextStarter != null ? KG.nextStarter : (KG.starter + 1) % KG.n; KG.nextStarter = null;
   if (KG.ts) {
     KG.phase = 'idle'; if (KG.st) khRender();
@@ -9853,7 +9865,7 @@ async function khRoundOver(winner) {
       const iw = winner === 0 || (KG.teams && winner === 2);
       s.append(h('h3', {style: 'text-align:center'}, iw ? 'فزت بالجولة 👏' : winner == null ? 'خلصت الجولة' : 'خسرت الجولة'), khResTable(),
         h('p', {class: 'hint', style: 'text-align:center'}, `خلصت الجولة ${KG.round} من ${KG.rounds} · الأقل نقاط يفوز`),
-        h('div', {class: 'autobar'}, h('i', {})),
+        rndExtra(khSay, close), h('div', {class: 'autobar'}, h('i', {})),
         h('button', {type: 'button', class: 'btn gobtn', onclick: () => close()}, 'الجولة الجاية ▶'));
       setTimeout(close, 3000);
     }, {dismiss: false});
@@ -10126,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.18';
+const APP_VERSION = '9.4.19';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -13993,6 +14005,12 @@ function vcSync() {
   const code = FB ? vcCode() : null;
   if (code === VC.code) return;
   if (VC.off) { try { VC.off(); } catch (e) {} VC.off = null; }
+  if (VC.code && code !== VC.code) {   // 9.4.18 left the room: nothing of it plays after
+    VC.gen = (VC.gen || 0) + 1; VC.q = Promise.resolve(); if (VC.cur) { try { VC.cur.pause(); } catch (e) {} VC.cur = null; }
+    if (VC.src) { try { VC.src.stop(); } catch (e) {} VC.src = null; }
+    document.querySelectorAll('.vctag').forEach(x => x.remove());
+    if (VC.rec) { const r = VC.rec; VC.rec = null; VC.short = true; clearTimeout(VC.cap); try { r.stop(); } catch (e) {} if (VC.btn) VC.btn.classList.remove('on'); }
+  }
   VC.code = code;
   if (!code) { if (VC.btn) VC.btn.hidden = true; return; }
   if (!VC.btn) {
@@ -14010,10 +14028,15 @@ function vcSync() {
 }
 setInterval(() => { try { vcSync(); } catch (e) {} }, 1000);
 async function vcStart() {
-  if (VC.rec) return;
+  if (VC.rec || VC.asking) return;
+  VC.down = true;   // 9.4.18 the finger is on the button
   const mime = vcMime(); if (mime == null || !navigator.mediaDevices) return toast('المايك ما يشتغل بهالجهاز');
   vcUnlock();
-  let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}}); } catch (e) { return toast('لازم تسمح للعبة تستخدم المايك 🎤', 2600); }
+  let stream; VC.asking = true;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}}); }
+  catch (e) { VC.asking = false; return toast(e && e.name === 'NotFoundError' ? 'ماكو مايك بهالجهاز 🎤' : 'المايك مسكّر: اسمح للعبة تستخدم المايك من إعدادات التلفون 🎤', 3200); }
+  VC.asking = false;
+  if (!VC.down || !VC.code) { stream.getTracks().forEach(t => t.stop()); if (!VC.down) toast('هسه المايك يشتغل: اضغط وخليك ضاغط وانت تحجي 🎤', 2200); return; }   // the finger went up while the phone asked
   const rec = new MediaRecorder(stream, Object.assign(mime ? {mimeType: mime} : {}, {audioBitsPerSecond: 24000}));
   VC.rec = rec; VC.chunks = []; VC.t0 = Date.now(); VC.btn.classList.add('on');
   rec.ondataavailable = e => { if (e.data && e.data.size) VC.chunks.push(e.data); };
@@ -14021,22 +14044,27 @@ async function vcStart() {
   rec.start(); VC.cap = setTimeout(() => vcStop(), 15000);
   try { SFX.play('click', .4); } catch (e) {}
 }
-function vcStop() { if (!VC.rec) return; clearTimeout(VC.cap); const r = VC.rec, short = Date.now() - VC.t0 < 400; VC.rec = null; VC.btn.classList.remove('on'); VC.short = short; try { r.stop(); } catch (e) {} }
+function vcStop() { VC.down = false; if (!VC.rec) return; clearTimeout(VC.cap); const r = VC.rec, short = Date.now() - VC.t0 < 400; VC.rec = null; VC.btn.classList.remove('on'); VC.short = short; try { r.stop(); } catch (e) {} }
 function vcSend(blob) {
   if (VC.short || !blob.size || !VC.code) { if (VC.short) toast('اضغط وخليك ضاغط وانت تحجي 🎤', 1800); return; }
   if (blob.size > 160000) return toast('الصوت طويل هواية');
   const fr = new FileReader(), code = VC.code;   // 9.4.18 the room at the moment it was recorded
-  fr.onload = () => { if (!code || VC.code !== code) return; const ref = FBX.push(fbr(`rooms/${code}/vc`), {u: FB.uid, n: (PROFILE.name || 'لاعب').slice(0, 20), d: fr.result, t: Date.now()});
-    toast('🎤 وصل صوتك', 1200); setTimeout(() => { try { FBX.remove(ref); } catch (e) {} }, 30000); };
+  fr.onload = () => { if (!code || VC.code !== code) return; let ref, ok = false;
+    try { ref = FBX.push(fbr(`rooms/${code}/vc`), {u: FB.uid, n: (PROFILE.name || 'لاعب').slice(0, 20), d: fr.result, t: Date.now()}); } catch (e) { return toast('ما وصل صوتك ❌ جرب مرة ثانية', 2200); }
+    Promise.resolve(ref).then(() => { ok = true; if (VC.code === code) toast('🎤 وصل صوتك', 1200); }, () => { ok = true; toast('ما وصل صوتك ❌ تأكد من النت', 2400); });
+    setTimeout(() => { if (!ok) toast('النت ضعيف: صوتك بعده ما وصل ⏳', 2400); }, 8000);   // 9.4.18 a real answer, not a guess
+    setTimeout(() => { try { FBX.remove(ref); } catch (e) {} }, 30000); };
+  fr.onerror = () => toast('ما وصل صوتك ❌', 1800);
   fr.readAsDataURL(blob);
 }
 function vcUnlock() { try { if (!VC.ctx) VC.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (VC.ctx.state === 'suspended') VC.ctx.resume(); } catch (e) {} }
 document.addEventListener('pointerdown', () => { if (VC.code) vcUnlock(); }, true);
 function vcPlay(x) {   // one after another, never two voices on top of each other
-  VC.q = VC.q.then(() => new Promise(res => {
+  const gen = VC.gen || 0;
+  VC.q = VC.q.then(() => new Promise(res => { if ((VC.gen || 0) !== gen) return res();   // 9.4.18 queued from a room I left
     const tag = h('div', {class: 'vctag'}, '🔊 ', h('b', {}, x.n), ' يحجي…'); document.body.append(tag);
     const done = () => { tag.remove(); res(); };
-    const a = new Audio(x.d); a.volume = 1; a.onended = done; a.onerror = () => vcPlayCtx(x).then(done, done);
+    const a = new Audio(x.d); VC.cur = a; a.volume = 1; a.onended = done; a.onerror = () => vcPlayCtx(x).then(done, done);
     a.play().catch(() => vcPlayCtx(x).then(done, done));
     setTimeout(done, 17000);
   }));
@@ -14044,7 +14072,7 @@ function vcPlay(x) {   // one after another, never two voices on top of each oth
 async function vcPlayCtx(x) {   // a phone that does not let a sound start by itself: through the audio unlocked by a tap
   vcUnlock(); if (!VC.ctx) throw new Error('noctx');
   const buf = await (await fetch(x.d)).arrayBuffer(), ab = await VC.ctx.decodeAudioData(buf);
-  return new Promise(res => { const s = VC.ctx.createBufferSource(); s.buffer = ab; s.connect(VC.ctx.destination); s.onended = res; s.start(); });
+  return new Promise(res => { const s = VC.ctx.createBufferSource(); VC.src = s; s.buffer = ab; s.connect(VC.ctx.destination); s.onended = res; s.start(); });
 }
 window.__vc = {start: () => vcStart(), stop: () => vcStop(), code: () => VC.code};
 // ---------- 8.5 نادي ربعك: a real club with a 4-digit code (it lives next to the game rooms, g: 'club') ----------
@@ -14450,6 +14478,10 @@ async function rsInvited(key, x) {
   if (NETR && NETR.code === x.code) { FBX.remove(ref); return; }
   try { SFX.play('chk', .6); } catch (e) {}
   modal((s, close) => {
+    // 9.4.18 the room started or closed while this window is open: the invite goes away by itself
+    const watch = async () => { if (!s.isConnected) return; let r = null; try { r = (await FBX.get(fbr('rooms/' + x.code))).val(); } catch (e) { return setTimeout(watch, 5000); }
+      if (!s.isConnected) return; if (!(r && (x.g === 'dealmon' ? r.g === 'dealmon' : r.st === 'lobby'))) { close(); FBX.remove(ref); toast(`دعوة ${x.n} خلصت: اللعبة بدت أو تسكّرت`, 2600); } else setTimeout(watch, 5000); };
+    setTimeout(watch, 5000);
     s.append(h('div', {class: 'rprof'}, h('img', {src: x.av || avatarURL('m', 1), alt: ''}), h('b', {}, x.n), h('small', {}, `يدعوك تلعبون ${x.gname || ''} 🎴`)),
       h('div', {class: 'btnrow', style: 'justify-content:center'},
         h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); if (inGame()) { toast('من تخلص لعبتك ترجعلك الدعوة 👍', 2600); RS.pend = [key, x]; return; } FBX.remove(ref); netJoin(x.code); }}, '✅ انضم'),
