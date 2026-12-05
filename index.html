@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.31';
+const APP_VERSION = '9.4.32';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15805,9 +15805,9 @@ const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاه
 const ARC_N = ARC_BOSS.length * 10, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
 const ARC_NAME = {zalabia: 'زلابية', da3bala: 'دعبلة'};
 const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;
-// 9.4.27 دعبلة: 220 levels; 181-220 have TWO chains, and the 4 chefs are the bosses of 190, 200, 210, 220
+// 9.4.32 دعبلة: 220 levels; 181-220: one chain with 🪨 stone balls and ⚡ surges; the 4 chefs (bosses of 190-220) throw flour
 const DB_TWB = ['حسن العكيلي', 'كاظم العكيلي', 'علي عاشور', 'فلاح سريعة'];
-const dbTwin = lv => lv > 180 && lv <= 220 ? lv - 181 : -1;   // 0..39
+const dbTwin = lv => -1;   // 9.4.32 the two-chain idea is off (the code stays): 181-220 are one chain again, with stones and surges
 const arcBossG = (g, lv) => arcBoss(lv);   // 1..18 for both games, 19..22 only reached in دعبلة
 const arcN = g => g === 'da3bala' ? ARC_N + DB_TWB.length * 10 : ARC_N;
 const arcBossN = b => b > ARC_BOSS.length ? DB_TWB[b - 19] : ARC_BOSS[b - 1];   // 1..6 on levels 10, 20 … 60
@@ -16242,6 +16242,7 @@ function dbLevel(lv, duel) {
     path: DB_PATHS[(lv - 1) % DB_PATHS.length], seed: lv * 52361};
   // 9.4.25 levels before 96 keep their old speed (they played fine); from 96 on it stays at the level-45 speed, and slower on the Zuma tracks
   L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)));
+  if (lv > 180 && !duel) { L.stones = true; L.surge = true; L.flip = [1, 4, 5][(lv - 181) % 3]; if (boss) L.flour = true; }   // 9.4.32
   if (tw >= 0) { const k = tw % 10, t = Math.floor(tw / 10); L.twin = tw; L.path = `W${k}a${t}`; L.path2 = `W${k}b${t}`; L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(1.3) * .62; }   // 9.4.28 slower: two chains need time   // 9.4.27 levels 181-220: two chains, a bit slower each
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
@@ -16303,8 +16304,8 @@ function dbPathPts(k) {
   return P;
 }
 function dbPoly(P, V) { for (let i = 0; i < V.length - 1; i++) { const [a, b] = [V[i], V[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4); for (let k = 0; k < n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } P.push(V[V.length - 1]); }
-function dbTrack(k) {   // points with their distance along the track
-  const P = dbPathPts(k), T = [{x: P[0][0], y: P[0][1], s: 0}];
+function dbTrack(k, f = 0) {   // points with their distance along the track (f: 1 mirrored, 2 upside down, 4 the other way round)
+  let P = dbPathPts(k).map(([x, y]) => [f & 1 ? 1000 - x : x, f & 2 ? 1600 - y : y]); if (f & 4) P = P.reverse(); const T = [{x: P[0][0], y: P[0][1], s: 0}];
   for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d < .5) continue; T.push({x: P[i][0], y: P[i][1], s: T[T.length - 1].s + d}); }
   return T;
 }
@@ -16319,7 +16320,7 @@ function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
   { const z = (DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)); DB_D = Math.round(108 / z); DB_R = DB_D / 2; }
   const zl = Math.pow((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)), .6);   // the lion shrinks a little too
-  const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.path2 ? Math.ceil(L.count / 2) : L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
+  const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path, L.flip || 0), chain: [], left: L.path2 ? Math.ceil(L.count / 2) : L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
   // 9.4.26 lanes: one chain, or two on the chef levels (each lane has its own track, chain, balls left, rush and date)
   D.lanes = [{T: D.T, len: D.len, chain: D.chain, left: D.left, rush: 0, back: 0}];
@@ -16334,8 +16335,9 @@ function dbStart(S, L) {
   D.col = () => { const pres = [...new Set(D.lanes.flatMap(l => l === D.cur ? D.chain : l.chain).map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
+  D.nb = s => { const c = D.spawn(); return L.stones && rnd() < .12 ? {c: -5, sc: c, s} : {c, s}; };   // 9.4.32 🪨 a stone hides its colour: one hit breaks it
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
-  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * (L.path2 ? .2 : .3) / DB_D)); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
+  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * (L.path2 ? .2 : .3) / DB_D)); i++) ln.chain.push(i < 4 ? {c: D.spawn(), s: -i * DB_D} : D.nb(-i * DB_D)); ln.left -= ln.chain.length; ln.rush = 6000; }
   dbUse(D, D.lanes[0]);
   D.ammo = [D.col(), D.col()];
   mgEl.innerHTML = ''; arcBg(S, S.lv);
@@ -16376,6 +16378,13 @@ function dbKeep(D) { const ln = D.cur; ln.chain = D.chain; ln.left = D.left; ln.
 function dbStep(S, dt) {
   const D = S.D, L = D.L; if (D.over) return;
   D.t += dt;
+  // 9.4.32 ⚡ every 22 s: a warning, then 3 s of double speed
+  if (L.surge && !D.lanes.some(l => l.rush > 0)) { D.sg = (D.sg || 0) + dt; if (D.sg > 17000 && !D.sgW) { D.sgW = true; mgSay('⚡ اندفاعة جاية!', 1500); try { SFX.play('tick', .6); } catch (e) {} }
+    D.sgOn = D.sg > 19000; if (D.sg > 22000) { D.sg = 0; D.sgW = false; D.sgOn = false; } }
+  // 9.4.32 the chef throws flour on a few balls: their colour hides till they get near the hole
+  if (L.flour) { D.fl = (D.fl || 0) + dt; if (D.fl > 13000) { D.fl = 0; const c0 = D.chain.filter(b => b.s > D.len * .1 && b.s < D.len * .6 && b.c >= 0 && !b.fl);
+      for (let n = 0; n < 5 && c0.length; n++) { const b = c0.splice(Math.floor(D.rnd() * c0.length), 1)[0]; b.fl = true; const q = dbAt(D, b.s); D.fx.push({x: q.x, y: q.y, puff: true, t: 600}); }
+      mgSay(`🧁 ${arcBossN(D.boss)} رمى طحين!`, 1400); } }
   for (const ln of D.lanes) { dbUse(D, ln); dbLaneStep(S, dt); dbKeep(D); }
   // the shots: the first ball they touch, on either track
   for (const sh of D.shots.slice()) {
@@ -16398,9 +16407,10 @@ function dbLaneStep(S, dt) {
   const head = ch.length ? ch[0].s : 0, near = head / D.len;
   // 9.4.31 the twin levels slow down earlier: from 60% of the track, down to half at the hole
   let v = (L.speed * (L.path2 ? (near > .6 ? 1 - .5 * Math.min(1, (near - .6) / .4) : 1) : near > .8 ? .55 : 1)) * dt / 1000;
+  if (L.surge && D.sgOn && D.rush <= 0 && D.back <= 0) v *= 2.1;   // 9.4.32 ⚡ the surge
   if (D.rush > 0) { D.rush -= dt; v = (L.path2 ? 380 : 900) * dt / 1000; if (head > D.len * (L.path2 ? .15 : .3)) D.rush = 0; }   // 9.4.29 the twin levels come in gently
   if (D.back > 0) { D.back -= dt; v = -220 * dt / 1000; }
-  if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
+  if (!ch.length && D.left > 0) { ch.push(D.nb(-DB_D)); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
   if (ch.length) {
     // 9.4.20 the same-colour gaps before anything moves: if the back part closes one by pushing, it still blows up
@@ -16415,7 +16425,7 @@ function dbLaneStep(S, dt) {
         if (ch[i].s - ch[i + 1].s <= DB_D + .5) { fired = true; D.combo++; dbMatch(S, i + 1, true); } break; } }
     if (!fired) for (const b of gapJ) { const j = ch.indexOf(b); if (j > 0 && ch[j - 1].c === b.c && ch[j - 1].s - b.s <= DB_D + .5) { D.combo++; dbMatch(S, j, true); break; } }
     // new balls come in behind
-    if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push({c: D.spawn(), s: ch[ch.length - 1].s - DB_D}); D.left--; }
+    if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push(D.nb(ch[ch.length - 1].s - DB_D)); D.left--; }
     if (L.timed && D.left <= 0) D.left = 999;
   }
 }
@@ -16436,6 +16446,9 @@ function dbHit(S, sh, i) {
     ch.splice(a, n); D.fx.push({x: sh.x, y: sh.y, zap: true, t: 500}); D.score += n * 20; try { SFX.play('hitchk', .7); } catch (e) {} dbHud(S); return;
   }
   if (sh.c === -1) { D.back = 2200; D.fx.push({x: sh.x, y: sh.y, date: true, t: 600}); mgSay('🌴 تمرة! السلسلة ترجع لورا', 1100); try { SFX.play('gift', .6); } catch (e) {} return; }
+  if (ch[i].c === -5) {   // 9.4.32 the stone breaks and shows its colour (the shot is spent)
+    ch[i].c = ch[i].sc; const q = dbAt(D, ch[i].s); D.fx.push({x: q.x, y: q.y, rock: true, t: 450}); try { SFX.play('hitchk', .5); } catch (e) {} D.combo = 0; dbMatch(S, i, false); return;
+  }
   // in front of or behind the ball it hit
   const p = dbAt(D, ch[i].s), p2 = dbAt(D, ch[i].s + 4), tx = p2.x - p.x, ty = p2.y - p.y, front = (sh.x - p.x) * tx + (sh.y - p.y) * ty > 0;
   const at = front ? i : i + 1, s = front ? ch[i].s + DB_D : ch[i].s;
@@ -16446,7 +16459,7 @@ function dbHit(S, sh, i) {
 }
 function dbMatch(S, i, chain) {   // the run of one colour around ball i (touching): 3 or more go
   const D = S.D, ch = D.chain; if (!ch[i]) return;
-  const c = ch[i].c; let a = i, b = i;
+  const c = ch[i].c; if (c < 0) return; let a = i, b = i;
   while (a > 0 && ch[a - 1].c === c && ch[a - 1].s - ch[a].s <= DB_D + 1) a--;
   while (b < ch.length - 1 && ch[b + 1].c === c && ch[b].s - ch[b + 1].s <= DB_D + 1) b++;
   const n = b - a + 1; if (n < 3) { if (chain) D.combo = 0; return; }
@@ -16474,14 +16487,18 @@ function dbDraw(S) {
   x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64 / D.zl, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
   if (D.boss && D.img['boss' + D.boss].complete) { const br = 48 / D.zl; x.save(); x.beginPath(); x.arc(e.x, e.y, br, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - br, e.y - br, br * 2, br * 2); x.restore(); } }
   // the balls
-  const ball = (c, px, py, r = DB_R) => { if (c === -3) { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.7, '#cfe8ff'); gr.addColorStop(1, '#6aa8ff'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.font = `${r * 1.2}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⚡', px, py + 2); x.textBaseline = 'alphabetic'; return; } const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
+  const stone = (px, py, r) => { const gr = x.createRadialGradient(px - r * .35, py - r * .35, r * .1, px, py, r); gr.addColorStop(0, '#c9c3b8'); gr.addColorStop(.6, '#857c70'); gr.addColorStop(1, '#4a433b'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(30,25,20,.7)'; x.lineWidth = Math.max(2, r * .07); x.beginPath(); x.moveTo(px - r * .5, py - r * .2); x.lineTo(px - r * .05, py + r * .05); x.lineTo(px + r * .15, py - r * .45); x.moveTo(px - r * .05, py + r * .05); x.lineTo(px + r * .1, py + r * .55); x.stroke(); };   // 9.4.32 🪨
+  const flour = (px, py, r) => { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#e9dcc0'); gr.addColorStop(.7, '#b79f74'); gr.addColorStop(1, '#7d6646'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    x.fillStyle = '#4a3820'; x.font = `bold ${r * 1.1}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', px, py + r * .05); x.textBaseline = 'alphabetic'; };   // 9.4.32 floured: the colour is hidden
+  const ball = (c, px, py, r = DB_R) => { if (c === -5) return stone(px, py, r); if (c === -3) { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.7, '#cfe8ff'); gr.addColorStop(1, '#6aa8ff'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.font = `${r * 1.2}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⚡', px, py + 2); x.textBaseline = 'alphabetic'; return; } const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
   for (const ln of D.lanes) { dbUse(D, ln);
   x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); x.moveTo(p.x + DB_R + 4, p.y + 10); x.ellipse(p.x + 4, p.y + 10, DB_R, DB_R * .8, 0, 0, 7); } x.fill();
-  for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); ball(b.c, p.x, p.y); } }
+  for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); if (b.fl && b.s < D.len * .78) flour(p.x, p.y, DB_R); else ball(b.c, p.x, p.y); } }
   dbUse(D, cur);
   for (const s of D.shots) ball(s.c, s.x, s.y);
   for (const f of D.fx) { const a = Math.max(0, f.t / 350); x.globalAlpha = Math.min(1, a);
-    if (f.boom || f.date || f.zap) { x.font = '90px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : f.zap ? '⚡' : '🌴', f.x, f.y + 30); }
+    if (f.boom || f.date || f.zap || f.rock || f.puff) { x.font = (f.rock || f.puff ? 60 : 90) + 'px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : f.zap ? '⚡' : f.rock ? '🪨' : f.puff ? '💨' : '🌴', f.x, f.y + 20); }
     else ball(f.c, f.x, f.y, DB_R * (1 + (1 - a) * .6)); x.globalAlpha = 1; }
   // the lion and his balls
   const L = D.img.lion;
