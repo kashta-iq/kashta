@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.27';
+const APP_VERSION = '9.4.28';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16242,7 +16242,7 @@ function dbLevel(lv, duel) {
     path: DB_PATHS[(lv - 1) % DB_PATHS.length], seed: lv * 52361};
   // 9.4.25 levels before 96 keep their old speed (they played fine); from 96 on it stays at the level-45 speed, and slower on the Zuma tracks
   L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)));
-  if (tw >= 0) { const k = tw % 10, t = Math.floor(tw / 10); L.twin = tw; L.path = `W${k}a${t}`; L.path2 = `W${k}b${t}`; L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(1.3) * .85; }   // 9.4.27 levels 181-220: two chains, a bit slower each
+  if (tw >= 0) { const k = tw % 10, t = Math.floor(tw / 10); L.twin = tw; L.path = `W${k}a${t}`; L.path2 = `W${k}b${t}`; L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(1.3) * .62; }   // 9.4.28 slower: two chains need time   // 9.4.27 levels 181-220: two chains, a bit slower each
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
@@ -16324,7 +16324,7 @@ function dbStart(S, L) {
   // 9.4.26 lanes: one chain, or two on the chef levels (each lane has its own track, chain, balls left, rush and date)
   D.lanes = [{T: D.T, len: D.len, chain: D.chain, left: D.left, rush: 0, back: 0}];
   if (L.path2) { const T2 = dbTrack(L.path2); D.lanes.push({T: T2, len: T2[T2.length - 1].s, chain: [], left: L.count - D.left, rush: 0, back: 0});
-    for (const ln of D.lanes) ln.left = Math.min(ln.left, Math.round(ln.len * 1.1 / DB_D));   // a short track gets fewer balls
+    for (const ln of D.lanes) ln.left = Math.min(ln.left, Math.round(ln.len * .8 / DB_D));   // 9.4.28 fewer: the whole chain fits in 80% of its track
     D.left = D.lanes[0].left; }
   const allT = D.lanes.flatMap(l => l.T);
   // the lion sits where the tracks are farthest away
@@ -16334,7 +16334,7 @@ function dbStart(S, L) {
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
-  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * .3 / DB_D)); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
+  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * (L.path2 ? .2 : .3) / DB_D)); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
   dbUse(D, D.lanes[0]);
   D.ammo = [D.col(), D.col()];
   mgEl.innerHTML = ''; arcBg(S, S.lv);
@@ -16396,7 +16396,7 @@ function dbLaneStep(S, dt) {
   // the speed: fast at the start, slower near the hole (the danger is to see it coming)
   const head = ch.length ? ch[0].s : 0, near = head / D.len;
   let v = (L.speed * (near > .8 ? .55 : 1)) * dt / 1000;
-  if (D.rush > 0) { D.rush -= dt; v = 900 * dt / 1000; if (head > D.len * .3) D.rush = 0; }
+  if (D.rush > 0) { D.rush -= dt; v = 900 * dt / 1000; if (head > D.len * (L.path2 ? .18 : .3)) D.rush = 0; }
   if (D.back > 0) { D.back -= dt; v = -220 * dt / 1000; }
   if (!ch.length && D.left > 0) { ch.push({c: D.spawn(), s: -DB_D}); D.left--; }   // all of it blown up: the next ones come in
   // the tail pushes, the balls ahead move when touched (a gap stops the front part)
