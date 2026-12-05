@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.26';
+const APP_VERSION = '9.4.27';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15805,10 +15805,11 @@ const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاه
 const ARC_N = ARC_BOSS.length * 10, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
 const ARC_NAME = {zalabia: 'زلابية', da3bala: 'دعبلة'};
 const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;
-// 9.4.26 دعبلة: the 4 chefs, on levels 105, 115, 125, 135 (again every 40) with TWO chains
+// 9.4.27 دعبلة: 220 levels; 181-220 have TWO chains, and the 4 chefs are the bosses of 190, 200, 210, 220
 const DB_TWB = ['حسن العكيلي', 'كاظم العكيلي', 'علي عاشور', 'فلاح سريعة'];
-const dbTwin = lv => lv >= 105 && lv % 10 === 5 ? ((lv - 105) / 10) % 4 : -1;
-const arcBossG = (g, lv) => arcBoss(lv) || (g === 'da3bala' && dbTwin(lv) >= 0 ? 19 + dbTwin(lv) : 0);
+const dbTwin = lv => lv > 180 && lv <= 220 ? lv - 181 : -1;   // 0..39
+const arcBossG = (g, lv) => arcBoss(lv);   // 1..18 for both games, 19..22 only reached in دعبلة
+const arcN = g => g === 'da3bala' ? ARC_N + DB_TWB.length * 10 : ARC_N;
 const arcBossN = b => b > ARC_BOSS.length ? DB_TWB[b - 19] : ARC_BOSS[b - 1];   // 1..6 on levels 10, 20 … 60
 function arcP(g) { PROFILE.arc = PROFILE.arc || {}; const a = PROFILE.arc[g] = PROFILE.arc[g] || {}; a.lv = a.lv || 1; a.st = a.st || {}; a.best = a.best || {}; return a; }
 const arcStars = g => Object.values(arcP(g).st).reduce((x, y) => x + y, 0);
@@ -15851,25 +15852,26 @@ function arcBg(S, lv) {   // زلابية: the sweets shop; دعبلة: the game
   // 9.4.18 Gemini's new backgrounds: the sweets shop with the gold frame / the old temple floor
   // 9.4.21 دعبلة: 11 old-temple floors, a new one every 3 levels
   const DBG = ['dbbg', 'dbbg6', 'dbbg5', 'dbbg3', 'dbbg7', 'dbbg4', 'dbbg1', 'dbbg8', 'dbbg2', 'dbbg9', 'dbbg10'];
-  const k = S.g === 'zalabia' ? 'zlbg' : DBG[Math.floor(((lv || 1) - 1) / 3) % DBG.length];
+  const k = S.g === 'zalabia' ? 'zlbg' : (lv || 1) > 180 ? 'dbbg10' : DBG[Math.floor(((lv || 1) - 1) / 3) % DBG.length];   // 9.4.27 the 40 twin levels: the lava temple
   mgEl.style.background = `#1b120a center/cover no-repeat url("${ARC_IMG(k)}")`;
 }
 function arcMap(S) {
   if (!mgAlive(S)) return; S.view = 'map'; clearInterval(S.liv);
   const A = S.A, g = S.g;
-  mgEl.innerHTML = ''; arcBg(S, Math.min(A.lv, ARC_N));
+  if (A.lv === ARC_N && A.st[ARC_N] && arcN(g) > ARC_N) A.lv = ARC_N + 1;   // 9.4.27 already beat 180: the new levels open
+  mgEl.innerHTML = ''; arcBg(S, Math.min(A.lv, arcN(S.g)));
   // the road: level 1 at the bottom, winding up
-  const STEP = 92, H = ARC_N * STEP + 140, pos = lv => [50 + 30 * Math.sin(lv * .85), H - 70 - (lv - 1) * STEP];
+  const STEP = 92, H = arcN(S.g) * STEP + 140, pos = lv => [50 + 30 * Math.sin(lv * .85), H - 70 - (lv - 1) * STEP];
   const road = h('div', {class: 'arcroad', style: `height:${H}px`});
-  let d = ''; for (let lv = 1; lv <= ARC_N; lv++) { const [x, y] = pos(lv); if (lv === 1) d = `M${x} ${y}`; else { const [px, py] = pos(lv - 1); d += ` C${px} ${py - STEP / 2} ${x} ${y + STEP / 2} ${x} ${y}`; } }
+  let d = ''; for (let lv = 1; lv <= arcN(S.g); lv++) { const [x, y] = pos(lv); if (lv === 1) d = `M${x} ${y}`; else { const [px, py] = pos(lv - 1); d += ` C${px} ${py - STEP / 2} ${x} ${y + STEP / 2} ${x} ${y}`; } }
   road.innerHTML = `<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="${d}" fill="none" stroke="rgba(30,12,4,.55)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:34px"/><path d="${d}" fill="none" stroke="#e8be64" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px;opacity:.75"/></svg>`;
-  for (let lv = 1; lv <= ARC_N; lv++) {
+  for (let lv = 1; lv <= arcN(S.g); lv++) {
     const st = A.st[lv] || 0, open = lv <= A.lv || !!window.__OWNER, b = arcBossG(S.g, lv), [x, y] = pos(lv);
     road.append(h('button', {type: 'button', class: 'arcnode' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), style: `left:${x}%;top:${y}px`, onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
       b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, String(lv)), open && st ? h('small', {}, '★'.repeat(st) + '☆'.repeat(3 - st)) : '', b ? h('em', {}, arcBossN(b)) : ''));
   }
   const lifeEl = h('small', {class: 'arclifet'});
-  mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()), h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${ARC_N * 3}`, lifeEl), h('div', {class: 'arcmap'}, road));
+  mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()), h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${arcN(S.g) * 3}`, lifeEl), h('div', {class: 'arcmap'}, road));
   const tick = () => { lifeEl.textContent = lives().n < LIFE_MAX ? ` · روح جديدة بعد ${lifeLeft()}` : ''; };
   tick(); S.liv = setInterval(() => { if (!mgAlive(S) || S.view !== 'map') return clearInterval(S.liv); tick(); }, 1000);
   const cur = road.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 50);
@@ -15906,7 +15908,7 @@ function arcDone(S, won, score, L) {
     if (st > old) coins += (st - old) * 10;
     if (!old && arcBossG(S.g, lv)) coins += 50;
     A.st[lv] = Math.max(old, st); A.best[lv] = Math.max(A.best[lv] || 0, score);
-    if (lv === A.lv && lv < ARC_N) A.lv = lv + 1;
+    if (lv === A.lv && lv < arcN(S.g)) A.lv = lv + 1;
     if (coins) PROFILE.coins += coins;
     saveProfile();
   } else loseLife();
@@ -15919,7 +15921,7 @@ function arcDone(S, won, score, L) {
       h('p', {style: 'text-align:center'}, `النقاط: ${score.toLocaleString('en')}`),
       coins ? h('p', {style: 'text-align:center;color:#ffe08a;font-weight:800'}, `+${coins} كشتة 🪙`) : '',
       h('div', {class: 'btnrow', style: 'justify-content:center'},
-        won && lv < ARC_N ? h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); arcIntro(S, lv + 1); }}, 'المرحلة الجاية ▶') : '',
+        won && lv < arcN(S.g) ? h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); arcIntro(S, lv + 1); }}, 'المرحلة الجاية ▶') : '',
         h('button', {type: 'button', class: 'btn primary', onclick: () => { close(); arcIntro(S, lv); }}, 'عيدها ↻'),
         h('button', {type: 'button', class: 'btn', onclick: () => { close(); arcMap(S); }}, 'الخريطة')));
   }, {dismiss: false});
@@ -16239,8 +16241,8 @@ function dbLevel(lv, duel) {
   const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : (lv >= 96 ? 75 : 30 + Math.round(lv * .8)) + (boss ? 12 : 0),   // 9.4.25 from 96 on: fewer balls (it was 107+)
     path: DB_PATHS[(lv - 1) % DB_PATHS.length], seed: lv * 52361};
   // 9.4.25 levels before 96 keep their old speed (they played fine); from 96 on it stays at the level-45 speed, and slower on the Zuma tracks
-  L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(DB_ZOOM[L.path] || 1);
-  if (tw >= 0) { L.twin = tw; L.path = 'W' + tw + 'a'; L.path2 = 'W' + tw + 'b'; L.speed *= .85; }   // 9.4.26 two chains: a bit slower each
+  L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)));
+  if (tw >= 0) { const k = tw % 10, t = Math.floor(tw / 10); L.twin = tw; L.path = `W${k}a${t}`; L.path2 = `W${k}b${t}`; L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(1.3) * .85; }   // 9.4.27 levels 181-220: two chains, a bit slower each
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
@@ -16274,16 +16276,12 @@ DB_PTS.ZE = [[107,  1560], [101,  752], [117,  325], [232,  182], [481,  140], [
 DB_PTS.ZF = [[40,  135], [481,  135], [730,  182], [845,  325], [874,  752], [845,  1275], [749,  1394], [634,  1370], [554,  1287], [439,  1294], [356,  1441], [222,  1441], [126,  1322], [107,  752], [117,  372], [174,  289], [232,  349], [232,  752], [241,  1228], [299,  1322], [366,  1228], [439,  1085], [577,  1066], [673,  1199], [726,  1256], [765,  1156], [772,  752], [765,  396], [673,  254], [538,  242], [458,  313]];   // switch
 DB_PTS.ZG = [[891,  1560], [891,  752], [853,  396], [692,  206], [481,  147], [270,  230], [165,  420], [140,  990], [145,  1346], [193,  1418], [247,  1358], [251,  752], [293,  444], [462,  301], [653,  349], [778,  515], [799,  871], [799,  1370], [753,  1446], [696,  1370], [688,  871], [644,  610], [538,  420], [404,  468], [343,  658], [339,  1085], [347,  1322]];   // long
 DB_PTS.ZH = [[960,  1180], [711,  1418], [385,  1477], [155,  1299], [88,  824], [155,  349], [385,  154], [634,  182], [807,  396], [860,  800], [803,  1180], [644,  1322], [423,  1334], [251,  1204], [203,  824], [251,  468], [404,  301], [596,  325], [711,  515], [749,  824], [692,  1085], [596,  1156], [529,  1097]];   // pit
-// 9.4.26 the twin-chain tracks (two per boss level)
-DB_PTS.W0a = [[90, 50], [90, 1350], [190, 1500], [360, 1500], [420, 1390], [360, 1270], [240, 1250], [240, 330], [330, 200]];
-DB_PTS.W1a = [[60, 80], [940, 80], [940, 270], [160, 270], [160, 460], [700, 460]];
-DB_PTS.W1b = [[940, 1520], [60, 1520], [60, 1330], [840, 1330], [840, 1140], [300, 1140]];
-DB_PTS.W2a = [[500, 60], [860, 130], [940, 800], [860, 1460], [500, 1530], [140, 1460], [60, 800], [130, 220], [300, 110]];
-DB_PTS.W2b = [[650, 330], [770, 520], [780, 1100], [680, 1290], [500, 1340], [320, 1290], [220, 1100], [220, 520], [330, 350], [440, 320]];
-DB_PTS.W3a = [[60, 60], [330, 60], [330, 330], [90, 330], [90, 620], [330, 620], [330, 900], [90, 900], [90, 1200], [330, 1200], [330, 1480], [120, 1480]];
-DB_PTS.W0b = DB_PTS.W0a.map(([x, y]) => [1000 - x, y]); DB_PTS.W3b = DB_PTS.W3a.map(([x, y]) => [1000 - x, y]);
-const DB_POLYK = {W1a: 1, W1b: 1, W3a: 1, W3b: 1, I: 1, L: 1, ZA: 1, ZB: 1, ZC: 1};   // straight lines with sharp corners
-const DB_ZOOM = {W0a: 1.3, W1a: 1.3, W2a: 1.3, W3a: 1.3, ZA: 1.26, ZB: 1.4, ZC: 1.23, ZD: 1.3, ZE: 1.2, ZF: 1.33, ZG: 1.32, ZH: 1.12};   // 9.4.22 the Zuma tracks: balls as big as their lanes allow
+// 9.4.27 the twin tracks of levels 181-220: 10 pairs, each in 4 orientations (as is, mirrored, flipped, turned round)
+const DB_TWP = {"0":[[[90,50],[90,1350],[190,1500],[360,1500],[420,1390],[360,1270],[240,1250],[240,330],[330,200]],[[910,50],[910,1350],[810,1500],[640,1500],[580,1390],[640,1270],[760,1250],[760,330],[670,200]],""],"1":[[[60,80],[940,80],[940,270],[160,270],[160,460],[700,460]],[[940,1520],[60,1520],[60,1330],[840,1330],[840,1140],[300,1140]],"ab"],"2":[[[500,60],[860,130],[940,800],[860,1460],[500,1530],[140,1460],[60,800],[130,220],[300,110]],[[650,330],[770,520],[780,1100],[680,1290],[500,1340],[320,1290],[220,1100],[220,520],[330,350],[440,320]],""],"3":[[[60,60],[330,60],[330,330],[90,330],[90,620],[330,620],[330,900],[90,900],[90,1200],[330,1200],[330,1480],[120,1480]],[[940,60],[670,60],[670,330],[910,330],[910,620],[670,620],[670,900],[910,900],[910,1200],[670,1200],[670,1480],[880,1480]],"ab"],"4":[[[60,60],[60,1400],[200,1530],[800,1530],[940,1400],[940,60]],[[230,1300],[230,420],[330,260],[670,260],[770,420],[770,1300]],""],"5":[[[60,60],[60,1530],[195,1530],[195,70],[330,70],[330,1100]],[[940,60],[940,1530],[805,1530],[805,70],[670,70],[670,1100]],"ab"],"6":[[[349,152],[362,146],[376,141],[389,137],[403,133],[417,131],[430,128],[444,127],[457,126],[471,126],[485,126],[498,127],[512,129],[525,132],[538,135],[551,139],[564,143],[577,148],[590,154],[603,160],[615,167],[628,174],[640,183],[652,191],[663,200],[675,210],[686,221],[697,231],[708,243],[719,255],[729,267],[739,280],[748,293],[758,307],[767,321],[776,335],[784,350],[792,366],[800,381],[808,397],[815,414],[821,430],[828,447],[834,464],[840,482],[845,499],[850,517],[854,535],[859,554],[863,572],[866,591],[869,609],[872,628],[874,647],[876,665],[877,684],[879,703],[879,722],[880,741],[880,760],[879,779],[878,797],[877,816],[876,834],[874,853],[872,871],[869,889],[866,907],[863,925],[859,942],[855,959],[851,976],[846,993],[841,1009],[836,1025],[830,1041],[824,1056],[818,1072],[812,1086],[805,1101],[798,1115],[791,1128],[783,1141],[776,1154],[768,1167],[759,1179],[751,1190],[742,1201],[733,1212],[724,1222],[715,1231],[706,1240],[696,1249],[687,1257],[677,1265],[667,1272],[657,1278],[647,1285],[637,1290],[627,1295],[616,1300],[606,1304],[595,1307],[585,1310],[575,1312],[564,1314],[554,1316],[543,1316],[533,1317],[522,1316],[512,1316],[501,1314],[491,1313],[481,1310],[471,1308],[461,1304],[451,1301],[441,1296],[431,1292],[422,1287],[412,1281],[403,1275],[394,1268],[385,1262],[376,1254],[368,1246],[359,1238],[351,1230],[343,1221],[335,1212],[327,1202],[320,1192],[313,1182],[306,1171],[299,1160],[293,1149],[287,1137],[281,1126],[275,1114],[270,1101],[265,1089],[260,1076],[255,1063],[251,1050],[247,1037],[243,1024],[240,1010],[237,997],[234,983],[231,969],[229,955],[227,941],[225,927],[224,913],[222,899],[222,885],[221,871],[221,857],[221,843],[221,829],[222,816],[222,802],[223,788],[225,775],[226,761],[228,748],[231,735],[233,722],[236,709],[239,697],[242,684],[245,672],[249,660],[253,648],[257,637],[261,626],[266,615],[270,604],[275,594],[280,583],[286,574],[291,564],[297,555],[302,546],[308,537],[314,529],[321,521],[327,514],[334,507],[340,500],[347,493],[354,487],[361,481],[368,476],[375,471],[382,466],[389,462],[396,458],[404,455],[411,452],[418,449],[426,447],[433,445],[440,443],[448,442],[455,441],[463,440],[470,440],[477,441],[485,441],[492,442],[499,444],[506,445],[513,447],[520,450],[527,453],[534,456],[540,459],[547,463],[554,467],[560,471],[566,476],[572,481],[578,486],[584,491],[590,497],[595,503],[601,509],[606,516],[611,522],[616,529],[621,536],[626,544],[630,551],[634,559],[638,567],[642,575],[646,583],[649,592],[653,600],[656,609]],[[651,1448],[638,1454],[624,1459],[611,1463],[597,1467],[583,1469],[570,1472],[556,1473],[543,1474],[529,1474],[515,1474],[502,1473],[488,1471],[475,1468],[462,1465],[449,1461],[436,1457],[423,1452],[410,1446],[397,1440],[385,1433],[372,1426],[360,1417],[348,1409],[337,1400],[325,1390],[314,1379],[303,1369],[292,1357],[281,1345],[271,1333],[261,1320],[252,1307],[242,1293],[233,1279],[224,1265],[216,1250],[208,1234],[200,1219],[192,1203],[185,1186],[179,1170],[172,1153],[166,1136],[160,1118],[155,1101],[150,1083],[146,1065],[141,1046],[137,1028],[134,1009],[131,991],[128,972],[126,953],[124,935],[123,916],[121,897],[121,878],[120,859],[120,840],[121,821],[122,803],[123,784],[124,766],[126,747],[128,729],[131,711],[134,693],[137,675],[141,658],[145,641],[149,624],[154,607],[159,591],[164,575],[170,559],[176,544],[182,528],[188,514],[195,499],[202,485],[209,472],[217,459],[224,446],[232,433],[241,421],[249,410],[258,399],[267,388],[276,378],[285,369],[294,360],[304,351],[313,343],[323,335],[333,328],[343,322],[353,315],[363,310],[373,305],[384,300],[394,296],[405,293],[415,290],[425,288],[436,286],[446,284],[457,284],[467,283],[478,284],[488,284],[499,286],[509,287],[519,290],[529,292],[539,296],[549,299],[559,304],[569,308],[578,313],[588,319],[597,325],[606,332],[615,338],[624,346],[632,354],[641,362],[649,370],[657,379],[665,388],[673,398],[680,408],[687,418],[694,429],[701,440],[707,451],[713,463],[719,474],[725,486],[730,499],[735,511],[740,524],[745,537],[749,550],[753,563],[757,576],[760,590],[763,603],[766,617],[769,631],[771,645],[773,659],[775,673],[776,687],[778,701],[778,715],[779,729],[779,743],[779,757],[779,771],[778,784],[778,798],[777,812],[775,825],[774,839],[772,852],[769,865],[767,878],[764,891],[761,903],[758,916],[755,928],[751,940],[747,952],[743,963],[739,974],[734,985],[730,996],[725,1006],[720,1017],[714,1026],[709,1036],[703,1045],[698,1054],[692,1063],[686,1071],[679,1079],[673,1086],[666,1093],[660,1100],[653,1107],[646,1113],[639,1119],[632,1124],[625,1129],[618,1134],[611,1138],[604,1142],[596,1145],[589,1148],[582,1151],[574,1153],[567,1155],[560,1157],[552,1158],[545,1159],[537,1160],[530,1160],[523,1159],[515,1159],[508,1158],[501,1156],[494,1155],[487,1153],[480,1150],[473,1147],[466,1144],[460,1141],[453,1137],[446,1133],[440,1129],[434,1124],[428,1119],[422,1114],[416,1109],[410,1103],[405,1097],[399,1091],[394,1084],[389,1078],[384,1071],[379,1064],[374,1056],[370,1049],[366,1041],[362,1033],[358,1025],[354,1017],[351,1008],[347,1000],[344,991]],""],"7":[[[100,60],[940,60],[940,1540],[60,1540],[60,250]],[[500,320],[820,800],[500,1280],[180,800],[400,450]],"a"],"8":[[[60,60],[340,240],[60,430],[340,620],[60,810],[340,1000],[60,1190],[340,1380],[120,1530]],[[940,60],[660,240],[940,430],[660,620],[940,810],[660,1000],[940,1190],[660,1380],[880,1530]],""],"9":[[[700,60],[200,80],[60,400],[60,1200],[200,1520],[700,1540]],[[900,250],[900,1350],[760,1350],[760,350],[620,350]],"b"]};
+const DB_POLYK = {I: 1, L: 1, ZA: 1, ZB: 1, ZC: 1};   // straight lines with sharp corners
+for (let k = 0; k < 10; k++) for (let t = 0; t < 4; t++) { const [a, b, pl] = DB_TWP[k], f = ([x, y]) => [t & 1 ? 1000 - x : x, t & 2 ? 1600 - y : y];
+  DB_PTS[`W${k}a${t}`] = a.map(f); DB_PTS[`W${k}b${t}`] = b.map(f); if (pl.includes('a')) DB_POLYK[`W${k}a${t}`] = 1; if (pl.includes('b')) DB_POLYK[`W${k}b${t}`] = 1; }
+const DB_ZOOM = {ZA: 1.26, ZB: 1.4, ZC: 1.23, ZD: 1.3, ZE: 1.2, ZF: 1.33, ZG: 1.32, ZH: 1.12};   // 9.4.22 the Zuma tracks: balls as big as their lanes allow
 DB_PTS.R = DB_PTS.H.map(([x, y]) => [1000 - x, y]); DB_PTS.S = DB_PTS.K.map(([x, y]) => [1000 - x, y]); DB_PTS.T = DB_PTS.N.map(([x, y]) => [1000 - x, y]); DB_PTS.U = DB_PTS.P.map(([x, y]) => [1000 - x, y]);
 DB_PTS.F = DB_PTS.B.map(([x, y]) => [1000 - x, y]);   // the same ideas the other way round
 DB_PTS.G = DB_PTS.E.map(([x, y]) => [1000 - x, 1600 - y]);
@@ -16319,13 +16317,15 @@ function dbAt(D, s) {   // the point at a distance (s < 0: still in the tunnel a
 let DB_R = 54, DB_D = 108;   // 9.4.21 set again for each level (smaller on the Zuma tracks)   // a ball's radius and size in the box
 function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
-  { const z = DB_ZOOM[L.path] || 1; DB_D = Math.round(108 / z); DB_R = DB_D / 2; }
-  const zl = Math.pow(DB_ZOOM[L.path] || 1, .6);   // the lion shrinks a little too
+  { const z = (DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)); DB_D = Math.round(108 / z); DB_R = DB_D / 2; }
+  const zl = Math.pow((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)), .6);   // the lion shrinks a little too
   const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.path2 ? Math.ceil(L.count / 2) : L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
   // 9.4.26 lanes: one chain, or two on the chef levels (each lane has its own track, chain, balls left, rush and date)
   D.lanes = [{T: D.T, len: D.len, chain: D.chain, left: D.left, rush: 0, back: 0}];
-  if (L.path2) { const T2 = dbTrack(L.path2); D.lanes.push({T: T2, len: T2[T2.length - 1].s, chain: [], left: L.count - D.left, rush: 0, back: 0}); }
+  if (L.path2) { const T2 = dbTrack(L.path2); D.lanes.push({T: T2, len: T2[T2.length - 1].s, chain: [], left: L.count - D.left, rush: 0, back: 0});
+    for (const ln of D.lanes) ln.left = Math.min(ln.left, Math.round(ln.len * 1.1 / DB_D));   // a short track gets fewer balls
+    D.left = D.lanes[0].left; }
   const allT = D.lanes.flatMap(l => l.T);
   // the lion sits where the tracks are farthest away
   let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < allT.length; i += 3) { const d = Math.hypot(allT[i].x - x, allT[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .02 + Math.abs(y - 850) * .02; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
@@ -16334,7 +16334,7 @@ function dbStart(S, L) {
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
-  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
+  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * .3 / DB_D)); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
   dbUse(D, D.lanes[0]);
   D.ammo = [D.col(), D.col()];
   mgEl.innerHTML = ''; arcBg(S, S.lv);
