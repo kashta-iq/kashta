@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.25';
+const APP_VERSION = '9.4.26';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -15683,23 +15683,25 @@ function solTime(S) { const el = mgEl.querySelector('.soltime'); if (!el || !S.l
 const solCanFound = (S, c) => { const f = S.found[c.s]; return f.length ? f[f.length - 1].r === c.r - 1 : c.r === 1; };
 const solCanTab = (S, c, col) => { const t = S.tab[col]; if (!t.length) return c.r === 13; const top = t[t.length - 1]; return top.up && top.r === c.r + 1 && solRed(top) !== solRed(c); };
 // a tap on a card: the best place for it (and the cards on it)
+const solIsF = from => typeof from === 'string' && from[0] === 'f';   // 9.4.26 a card can come back down from the piles on top
 function solTap(S, from, idx) {
   if (S.over) return;
   let run;
-  if (from === 'w') { if (!S.waste.length) return; run = [S.waste[S.waste.length - 1]]; }
+  if (solIsF(from)) { const f = S.found[+from[1]]; if (!f.length) return; run = [f[f.length - 1]]; }
+  else if (from === 'w') { if (!S.waste.length) return; run = [S.waste[S.waste.length - 1]]; }
   else { const t = S.tab[from]; if (!t[idx] || !t[idx].up) return; run = t.slice(idx); }
   const c = run[0], one = run.length === 1;
   let to = null;
-  if (one && solCanFound(S, c)) to = 'f';
+  if (one && !solIsF(from) && solCanFound(S, c)) to = 'f';
   else { const cols = [0, 1, 2, 3, 4, 5, 6].filter(k => k !== from && solCanTab(S, c, k));
     // a king already at the bottom of its column does not jump to another empty one
     const ok = cols.filter(k => !(c.r === 13 && !S.tab[k].length && from !== 'w' && idx === 0));
     to = ok.find(k => S.tab[k].length) ?? ok[0] ?? null; }
   if (to === null) { try { SFX.play('no', .4); } catch (e) {} const el = mgEl.querySelector(`[data-sol="${from}:${idx}"]`); if (el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 350); } return; }
   solSave(S);
-  if (from === 'w') S.waste.pop(); else S.tab[from].splice(idx);
+  if (solIsF(from)) S.found[+from[1]].pop(); else if (from === 'w') S.waste.pop(); else S.tab[from].splice(idx);
   if (to === 'f') S.found[c.s].push(c); else S.tab[to].push(...run);
-  if (from !== 'w') { const t = S.tab[from]; if (t.length && !t[t.length - 1].up) t[t.length - 1].up = true; }
+  if (typeof from === 'number') { const t = S.tab[from]; if (t.length && !t[t.length - 1].up) t[t.length - 1].up = true; }
   S.moves++; S.hint = null; try { SFX.play(to === 'f' ? 'bank' : 'cardplay', .45); } catch (e) {}
   solAfter(S);
 }
@@ -15709,20 +15711,20 @@ function solSave(S) { (S.undo = S.undo || []).push(solSnap(S)); if (S.undo.lengt
 function solUndo(S) { if (S.over || S.auto || !(S.undo || []).length) return; Object.assign(S, JSON.parse(S.undo.pop())); S.hint = null; try { SFX.play('chk', .5); } catch (e) {} solRender(S); }
 function solMoveTo(S, from, idx, to) {   // to: 'f' or a column number
   if (S.over) return false;
-  let run; if (from === 'w') { if (!S.waste.length) return false; run = [S.waste[S.waste.length - 1]]; } else { const t = S.tab[from]; if (!t[idx] || !t[idx].up) return false; run = t.slice(idx); }
+  let run; if (solIsF(from)) { const f = S.found[+from[1]]; if (!f.length || to === 'f') return false; run = [f[f.length - 1]]; } else if (from === 'w') { if (!S.waste.length) return false; run = [S.waste[S.waste.length - 1]]; } else { const t = S.tab[from]; if (!t[idx] || !t[idx].up) return false; run = t.slice(idx); }
   const c = run[0];
   if (to === 'f' ? !(run.length === 1 && solCanFound(S, c)) : (to === from || !solCanTab(S, c, to))) return false;
   solSave(S);
-  if (from === 'w') S.waste.pop(); else S.tab[from].splice(idx);
+  if (solIsF(from)) S.found[+from[1]].pop(); else if (from === 'w') S.waste.pop(); else S.tab[from].splice(idx);
   if (to === 'f') S.found[c.s].push(c); else S.tab[to].push(...run);
-  if (from !== 'w') { const t = S.tab[from]; if (t.length && !t[t.length - 1].up) t[t.length - 1].up = true; }
+  if (typeof from === 'number') { const t = S.tab[from]; if (t.length && !t[t.length - 1].up) t[t.length - 1].up = true; }
   S.moves++; S.hint = null; try { SFX.play(to === 'f' ? 'bank' : 'cardplay', .45); } catch (e) {}
   solAfter(S); return true;
 }
 // drag: the card (and the ones on it) follow the finger; let go over a column or the piles on top. A short tap sends it to its best place.
 function solDrag(S, e, from, idx) {
   if (S.over) return;
-  const src = from === 'w' ? [mgEl.querySelector('[data-sol^="w:"]')] : [...mgEl.querySelectorAll(`.solcol[data-col="${from}"] .kc`)].slice(idx);
+  const src = solIsF(from) ? [mgEl.querySelector(`[data-sol="${from}:0"]`)] : from === 'w' ? [mgEl.querySelector('[data-sol^="w:"]')] : [...mgEl.querySelectorAll(`.solcol[data-col="${from}"] .kc`)].slice(idx);
   if (!src[0]) return;
   const r0 = src[0].getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let moved = false, ghost = null;
   const move = ev => {
@@ -15773,10 +15775,12 @@ function solHint(S) {
     if ((run.length === 1 && solCanFound(S, c)) || [0, 1, 2, 3, 4, 5, 6].some(k => k !== f && solCanTab(S, c, k) && !(c.r === 13 && i === 0 && f !== 'w' && !S.tab[k].length))) { S.hint = f + ':' + i; solRender(S); return; } }
   S.hint = 'stock'; solRender(S); toast(S.stock.length || S.waste.length ? 'اسحب من الكومة' : 'ما بقت حركات 😕', 1500);
 }
+window.__solT = S => solRender(S);   // for the self-test
 function solRender(S) {
   if (!mgAlive(S)) return;
   const back = () => mgCardEl(null, 'solback', true);
-  const fnd = h('div', {class: 'solfnd'}, ...S.found.map((f, s) => f.length ? mgCardEl(f[f.length - 1]) : h('div', {class: 'kc solslot'}, ['♠', '♥', '♦', '♣'][s])));
+  const fnd = h('div', {class: 'solfnd'}, ...S.found.map((f, s) => { if (!f.length) return h('div', {class: 'kc solslot'}, ['♠', '♥', '♦', '♣'][s]);
+    const el = mgCardEl(f[f.length - 1]); el.setAttribute('data-sol', 'f' + s + ':0'); el.onpointerdown = e => { e.preventDefault(); solDrag(S, e, 'f' + s, 0); }; return el; }));
   const stock = h('button', {type: 'button', class: 'solstock' + (S.hint === 'stock' ? ' hint' : ''), 'aria-label': 'اسحب من الكومة', onclick: () => solStock(S)}, S.stock.length ? back() : h('div', {class: 'kc solslot'}, '↻'));
   const wv = S.waste.slice(-S.draw), waste = h('div', {class: 'solwaste'}, ...wv.map((c, i) => { const top = i === wv.length - 1, el = mgCardEl(c, top ? 'tap' : '');
     if (top) { el.setAttribute('data-sol', 'w:' + (S.waste.length - 1)); el.onpointerdown = e => { e.preventDefault(); solDrag(S, e, 'w', S.waste.length - 1); }; if (S.hint === 'w:' + (S.waste.length - 1)) el.classList.add('hint'); } return el; }));
@@ -15800,7 +15804,12 @@ const ARC_IMG = k => ngI('ar_' + k) || `cards/ar/${k}.webp`;
 const ARC_BOSS = ['كاظم العكيلي', 'علي فليح', 'محمد طاهر', 'حسين الحمراني', 'حكم البهادلي', 'علي الهلالي', 'ستموني', 'ياسر بهاء', 'علي الشرقي', 'سيد حمزة', 'علي المالكي', 'حسين الشرقي', 'زيد الابراهيمي', 'حسين درنتي', 'محمد طبيعة', 'علي المياحي', 'كرار المجخم', 'برهم'];   // a new boss = 10 more levels
 const ARC_N = ARC_BOSS.length * 10, LIFE_MAX = 5, LIFE_MS = 20 * 60000, LIFE_COST = 300;
 const ARC_NAME = {zalabia: 'زلابية', da3bala: 'دعبلة'};
-const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;   // 1..6 on levels 10, 20 … 60
+const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;
+// 9.4.26 دعبلة: the 4 chefs, on levels 105, 115, 125, 135 (again every 40) with TWO chains
+const DB_TWB = ['حسن العكيلي', 'كاظم العكيلي', 'علي عاشور', 'فلاح سريعة'];
+const dbTwin = lv => lv >= 105 && lv % 10 === 5 ? ((lv - 105) / 10) % 4 : -1;
+const arcBossG = (g, lv) => arcBoss(lv) || (g === 'da3bala' && dbTwin(lv) >= 0 ? 19 + dbTwin(lv) : 0);
+const arcBossN = b => b > ARC_BOSS.length ? DB_TWB[b - 19] : ARC_BOSS[b - 1];   // 1..6 on levels 10, 20 … 60
 function arcP(g) { PROFILE.arc = PROFILE.arc || {}; const a = PROFILE.arc[g] = PROFILE.arc[g] || {}; a.lv = a.lv || 1; a.st = a.st || {}; a.best = a.best || {}; return a; }
 const arcStars = g => Object.values(arcP(g).st).reduce((x, y) => x + y, 0);
 function lives() {
@@ -15855,9 +15864,9 @@ function arcMap(S) {
   let d = ''; for (let lv = 1; lv <= ARC_N; lv++) { const [x, y] = pos(lv); if (lv === 1) d = `M${x} ${y}`; else { const [px, py] = pos(lv - 1); d += ` C${px} ${py - STEP / 2} ${x} ${y + STEP / 2} ${x} ${y}`; } }
   road.innerHTML = `<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="${d}" fill="none" stroke="rgba(30,12,4,.55)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:34px"/><path d="${d}" fill="none" stroke="#e8be64" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px;opacity:.75"/></svg>`;
   for (let lv = 1; lv <= ARC_N; lv++) {
-    const st = A.st[lv] || 0, open = lv <= A.lv || !!window.__OWNER, b = arcBoss(lv), [x, y] = pos(lv);
+    const st = A.st[lv] || 0, open = lv <= A.lv || !!window.__OWNER, b = arcBossG(S.g, lv), [x, y] = pos(lv);
     road.append(h('button', {type: 'button', class: 'arcnode' + (open ? '' : ' lock') + (b ? ' boss' : '') + (lv === A.lv ? ' cur' : ''), style: `left:${x}%;top:${y}px`, onclick: () => open ? arcIntro(S, lv) : toast('🔒 خلص المرحلة اللي قبلها أول')},
-      b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, String(lv)), open && st ? h('small', {}, '★'.repeat(st) + '☆'.repeat(3 - st)) : '', b ? h('em', {}, ARC_BOSS[b - 1]) : ''));
+      b ? h('img', {src: ARC_IMG('boss' + b), alt: ''}) : '', h('b', {}, String(lv)), open && st ? h('small', {}, '★'.repeat(st) + '☆'.repeat(3 - st)) : '', b ? h('em', {}, arcBossN(b)) : ''));
   }
   const lifeEl = h('small', {class: 'arclifet'});
   mgEl.append(arcTopBar(S, ARC_NAME[g], () => mgLeave()), h('div', {class: 'arcsum'}, `⭐ ${arcStars(g)} من ${ARC_N * 3}`, lifeEl), h('div', {class: 'arcmap'}, road));
@@ -15867,9 +15876,9 @@ function arcMap(S) {
 }
 function arcIntro(S, lv) {
   if (lives().n <= 0 && !window.__OWNER) return arcRefill(() => arcIntro(S, lv));
-  const L = S.g === 'zalabia' ? zlLevel(lv) : dbLevel(lv), b = arcBoss(lv);
+  const L = S.g === 'zalabia' ? zlLevel(lv) : dbLevel(lv), b = arcBossG(S.g, lv);
   modal((s, close) => {
-    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, ARC_BOSS[b - 1]), h('small', {}, 'زعيم المرحلة: اغلبه إذا تكدر 😏')) : '',
+    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, arcBossN(b)), h('small', {}, 'زعيم المرحلة: اغلبه إذا تكدر 😏')) : '',
       h('h3', {style: 'text-align:center'}, `المرحلة ${lv}`), h('p', {style: 'text-align:center;font-size:17px'}, L.goalText),
       h('p', {class: 'hint', style: 'text-align:center'}, '⭐ النجوم حسب النقاط · الخسارة تاخذ روح ❤️'),
       h('div', {class: 'btnrow', style: 'justify-content:center'}, h('button', {type: 'button', class: 'btn gold', onclick: () => { close(); arcPlay(S, lv); }}, '▶ العب'), h('button', {type: 'button', class: 'btn', onclick: () => close()}, 'رجوع')));
@@ -15895,16 +15904,16 @@ function arcDone(S, won, score, L) {
   let coins = 0;
   if (won) {
     if (st > old) coins += (st - old) * 10;
-    if (!old && arcBoss(lv)) coins += 50;
+    if (!old && arcBossG(S.g, lv)) coins += 50;
     A.st[lv] = Math.max(old, st); A.best[lv] = Math.max(A.best[lv] || 0, score);
     if (lv === A.lv && lv < ARC_N) A.lv = lv + 1;
     if (coins) PROFILE.coins += coins;
     saveProfile();
   } else loseLife();
   try { SFX.play(won ? 'win' : 'lose', .7); } catch (e) {}
-  const b = arcBoss(lv);
+  const b = arcBossG(S.g, lv);
   modal((s, close) => {
-    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, won ? `غلبت ${ARC_BOSS[b - 1]} 💪` : `${ARC_BOSS[b - 1]} غلبك 😂`)) : '',
+    s.append(b ? h('div', {class: 'arcbossin'}, h('img', {src: ARC_IMG('boss' + b), alt: ''}), h('b', {}, won ? `غلبت ${arcBossN(b)} 💪` : `${arcBossN(b)} غلبك 😂`)) : '',
       h('h3', {style: 'font-size:28px;text-align:center'}, won ? 'فزت 🏆' : 'خسرت 💔'),
       won ? h('div', {class: 'arcstars'}, ...[1, 2, 3].map(i => h('i', {class: i <= st ? 'on' : ''}, '★'))) : h('p', {style: 'text-align:center'}, L.failText || 'خلصت الحركات'),
       h('p', {style: 'text-align:center'}, `النقاط: ${score.toLocaleString('en')}`),
@@ -16226,11 +16235,12 @@ window.__zlBot = () => { const S = MGS, Z = S && S.Z; if (!Z || Z.busy || S.over
 // ====================================================================================
 const DB_BG = lv => lv <= 15 ? 'bg_rasheed' : lv <= 30 ? 'bg_samarra' : lv <= 45 ? 'bg_marshes' : 'bg_babylon';
 function dbLevel(lv, duel) {
-  const boss = arcBoss(lv);
+  const boss = arcBossG('da3bala', lv), tw = duel ? -1 : dbTwin(lv);
   const L = {lv, cols: lv <= 5 ? 4 : lv <= 20 ? 5 : 6, count: duel ? 400 : (lv >= 96 ? 75 : 30 + Math.round(lv * .8)) + (boss ? 12 : 0),   // 9.4.25 from 96 on: fewer balls (it was 107+)
     path: DB_PATHS[(lv - 1) % DB_PATHS.length], seed: lv * 52361};
   // 9.4.25 levels before 96 keep their old speed (they played fine); from 96 on it stays at the level-45 speed, and slower on the Zuma tracks
   L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(DB_ZOOM[L.path] || 1);
+  if (tw >= 0) { L.twin = tw; L.path = 'W' + tw + 'a'; L.path2 = 'W' + tw + 'b'; L.speed *= .85; }   // 9.4.26 two chains: a bit slower each
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
   return L;
@@ -16264,8 +16274,16 @@ DB_PTS.ZE = [[107,  1560], [101,  752], [117,  325], [232,  182], [481,  140], [
 DB_PTS.ZF = [[40,  135], [481,  135], [730,  182], [845,  325], [874,  752], [845,  1275], [749,  1394], [634,  1370], [554,  1287], [439,  1294], [356,  1441], [222,  1441], [126,  1322], [107,  752], [117,  372], [174,  289], [232,  349], [232,  752], [241,  1228], [299,  1322], [366,  1228], [439,  1085], [577,  1066], [673,  1199], [726,  1256], [765,  1156], [772,  752], [765,  396], [673,  254], [538,  242], [458,  313]];   // switch
 DB_PTS.ZG = [[891,  1560], [891,  752], [853,  396], [692,  206], [481,  147], [270,  230], [165,  420], [140,  990], [145,  1346], [193,  1418], [247,  1358], [251,  752], [293,  444], [462,  301], [653,  349], [778,  515], [799,  871], [799,  1370], [753,  1446], [696,  1370], [688,  871], [644,  610], [538,  420], [404,  468], [343,  658], [339,  1085], [347,  1322]];   // long
 DB_PTS.ZH = [[960,  1180], [711,  1418], [385,  1477], [155,  1299], [88,  824], [155,  349], [385,  154], [634,  182], [807,  396], [860,  800], [803,  1180], [644,  1322], [423,  1334], [251,  1204], [203,  824], [251,  468], [404,  301], [596,  325], [711,  515], [749,  824], [692,  1085], [596,  1156], [529,  1097]];   // pit
-const DB_POLYK = {I: 1, L: 1, ZA: 1, ZB: 1, ZC: 1};   // straight lines with sharp corners
-const DB_ZOOM = {ZA: 1.26, ZB: 1.4, ZC: 1.23, ZD: 1.3, ZE: 1.2, ZF: 1.33, ZG: 1.32, ZH: 1.12};   // 9.4.22 the Zuma tracks: balls as big as their lanes allow
+// 9.4.26 the twin-chain tracks (two per boss level)
+DB_PTS.W0a = [[90, 50], [90, 1350], [190, 1500], [360, 1500], [420, 1390], [360, 1270], [240, 1250], [240, 330], [330, 200]];
+DB_PTS.W1a = [[60, 80], [940, 80], [940, 270], [160, 270], [160, 460], [700, 460]];
+DB_PTS.W1b = [[940, 1520], [60, 1520], [60, 1330], [840, 1330], [840, 1140], [300, 1140]];
+DB_PTS.W2a = [[500, 60], [860, 130], [940, 800], [860, 1460], [500, 1530], [140, 1460], [60, 800], [130, 220], [300, 110]];
+DB_PTS.W2b = [[650, 330], [770, 520], [780, 1100], [680, 1290], [500, 1340], [320, 1290], [220, 1100], [220, 520], [330, 350], [440, 320]];
+DB_PTS.W3a = [[60, 60], [330, 60], [330, 330], [90, 330], [90, 620], [330, 620], [330, 900], [90, 900], [90, 1200], [330, 1200], [330, 1480], [120, 1480]];
+DB_PTS.W0b = DB_PTS.W0a.map(([x, y]) => [1000 - x, y]); DB_PTS.W3b = DB_PTS.W3a.map(([x, y]) => [1000 - x, y]);
+const DB_POLYK = {W1a: 1, W1b: 1, W3a: 1, W3b: 1, I: 1, L: 1, ZA: 1, ZB: 1, ZC: 1};   // straight lines with sharp corners
+const DB_ZOOM = {W0a: 1.3, W1a: 1.3, W2a: 1.3, W3a: 1.3, ZA: 1.26, ZB: 1.4, ZC: 1.23, ZD: 1.3, ZE: 1.2, ZF: 1.33, ZG: 1.32, ZH: 1.12};   // 9.4.22 the Zuma tracks: balls as big as their lanes allow
 DB_PTS.R = DB_PTS.H.map(([x, y]) => [1000 - x, y]); DB_PTS.S = DB_PTS.K.map(([x, y]) => [1000 - x, y]); DB_PTS.T = DB_PTS.N.map(([x, y]) => [1000 - x, y]); DB_PTS.U = DB_PTS.P.map(([x, y]) => [1000 - x, y]);
 DB_PTS.F = DB_PTS.B.map(([x, y]) => [1000 - x, y]);   // the same ideas the other way round
 DB_PTS.G = DB_PTS.E.map(([x, y]) => [1000 - x, 1600 - y]);
@@ -16303,21 +16321,25 @@ function dbStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
   { const z = DB_ZOOM[L.path] || 1; DB_D = Math.round(108 / z); DB_R = DB_D / 2; }
   const zl = Math.pow(DB_ZOOM[L.path] || 1, .6);   // the lion shrinks a little too
-  const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
+  const D = S.D = {zl, L, rnd, pid, T: dbTrack(L.path), chain: [], left: L.path2 ? Math.ceil(L.count / 2) : L.count, score: 0, combo: 0, shots: [], fx: [], ang: -Math.PI / 2, ammo: [], back: 0, over: false, t: 0, lastShot: 0, nShots: 0, sx: 500, sy: 860};
   D.len = D.T[D.T.length - 1].s;
-  // the lion sits where the track is farthest away
-  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < D.T.length; i += 3) { const d = Math.hypot(D.T[i].x - x, D.T[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .02 + Math.abs(y - 850) * .02; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
+  // 9.4.26 lanes: one chain, or two on the chef levels (each lane has its own track, chain, balls left, rush and date)
+  D.lanes = [{T: D.T, len: D.len, chain: D.chain, left: D.left, rush: 0, back: 0}];
+  if (L.path2) { const T2 = dbTrack(L.path2); D.lanes.push({T: T2, len: T2[T2.length - 1].s, chain: [], left: L.count - D.left, rush: 0, back: 0}); }
+  const allT = D.lanes.flatMap(l => l.T);
+  // the lion sits where the tracks are farthest away
+  let bd = -1; for (let y = 520; y <= 1300; y += 20) for (let x = 260; x <= 740; x += 20) { let m = 1e9; for (let i = 0; i < allT.length; i += 3) { const d = Math.hypot(allT[i].x - x, allT[i].y - y); if (d < m) m = d; } m -= Math.abs(x - 500) * .02 + Math.abs(y - 850) * .02; if (m > bd) { bd = m; D.sx = x; D.sy = y; } }
   S.over2 = false;
-  D.col = () => { const pres = [...new Set(D.chain.map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
+  D.col = () => { const pres = [...new Set(D.lanes.flatMap(l => l === D.cur ? D.chain : l.chain).map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
-  for (let i = 0; i < Math.min(L.count, 30); i++) D.chain.push({c: D.spawn(), s: -i * DB_D}), D.left--;
-  D.rush = 6000;
+  for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30); i++) ln.chain.push({c: D.spawn(), s: -i * DB_D}); ln.left -= ln.chain.length; ln.rush = 6000; }
+  dbUse(D, D.lanes[0]);
   D.ammo = [D.col(), D.col()];
   mgEl.innerHTML = ''; arcBg(S, S.lv);
   const cv = h('canvas', {class: 'dbcv'});
-  const b = arcBoss(S.lv);
+  const b = arcBossG('da3bala', S.lv);
   mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `المرحلة ${S.lv}`, () => arcQuit(S)), S.duel ? h('div', {class: 'arcduel'}) : '', h('div', {class: 'dbhud'}, h('b', {class: 'dbleft'}), h('small', {}, 'النقاط ', h('em', {class: 'dbsc'}, '0'))), h('div', {class: 'dbwrap'}, cv));
   D.cv = cv; D.cx = cv.getContext('2d');
   D.img = {}; ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'mdate', 'mbomb', 'lion'].concat(b ? ['boss' + b] : []).forEach(k => { const im = new Image(); im.src = ARC_IMG(k); D.img[k] = im; });
@@ -16336,7 +16358,7 @@ function dbStart(S, L) {
 function dbHud(S) {
   const D = S.D; const sc = mgEl.querySelector('.dbsc'), lf = mgEl.querySelector('.dbleft'); if (!sc) return;
   sc.textContent = D.score.toLocaleString('en');
-  lf.textContent = D.L.timed ? `⏱ ${Math.max(0, Math.ceil((D.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `${D.left + D.chain.length} كرة باقي`;
+  lf.textContent = D.L.timed ? `⏱ ${Math.max(0, Math.ceil((D.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `${D.lanes.reduce((a, l) => a + (l === D.cur ? D.left + D.chain.length : l.left + l.chain.length), 0)} كرة باقي`;
   if (S.duel) arcDuelScore(S, D.score);
 }
 function dbShoot(S) {
@@ -16347,9 +16369,29 @@ function dbShoot(S) {
   D.ammo.push(nx);
   D.shots.push({x: D.sx + Math.cos(D.ang) * 120 / D.zl, y: D.sy + Math.sin(D.ang) * 120 / D.zl, vx: Math.cos(D.ang), vy: Math.sin(D.ang), c});
 }
+// 9.4.26 the engine works on one lane at a time: D.T / D.chain / D.left ... point at the lane in use
+function dbUse(D, ln) { D.cur = ln; D.T = ln.T; D.len = ln.len; D.chain = ln.chain; D.left = ln.left; D.rush = ln.rush; D.back = ln.back; }
+function dbKeep(D) { const ln = D.cur; ln.chain = D.chain; ln.left = D.left; ln.rush = D.rush; ln.back = D.back; }
 function dbStep(S, dt) {
   const D = S.D, L = D.L; if (D.over) return;
   D.t += dt;
+  for (const ln of D.lanes) { dbUse(D, ln); dbLaneStep(S, dt); dbKeep(D); }
+  // the shots: the first ball they touch, on either track
+  for (const sh of D.shots.slice()) {
+    for (let k = 0; k < 3 && !sh.gone; k++) { sh.x += sh.vx * 1100 * dt / 1000; sh.y += sh.vy * 1100 * dt / 1000; for (const ln of D.lanes) { dbUse(D, ln); const hit = dbShotHit(S, sh); dbKeep(D); if (hit) break; } }
+    if (sh.gone) continue;
+    if (sh.x < -60 || sh.x > 1060 || sh.y < -60 || sh.y > 1660) { D.shots.splice(D.shots.indexOf(sh), 1); continue; }
+  }
+  D.fx = D.fx.filter(f => (f.t -= dt) > 0);
+  // the end
+  const pid = S.pid;
+  if (D.lanes.some(l => l.chain.length && l.chain[0].s >= l.len)) { D.over = true; try { SFX.play('lose', .6); } catch (e) {} setTimeout(() => S.pid === pid && arcDone(S, false, D.score, L), 900); return; }
+  if (L.timed && Date.now() - S.duel.t0 >= L.timed) { D.over = true; return arcDone(S, true, D.score, L); }
+  if (D.lanes.every(l => !l.chain.length && l.left <= 0) && !L.timed) { D.over = true; const bonus = 500; D.score += bonus; dbHud(S); mgSay('خلصت السلسلة 🦁 +500', 1300); setTimeout(() => S.pid === pid && arcDone(S, true, D.score, L), 1100); }
+  if (D.t % 500 < dt) dbHud(S);
+}
+function dbLaneStep(S, dt) {
+  const D = S.D, L = D.L;
   const ch = D.chain;
   // the speed: fast at the start, slower near the hole (the danger is to see it coming)
   const head = ch.length ? ch[0].s : 0, near = head / D.len;
@@ -16374,19 +16416,6 @@ function dbStep(S, dt) {
     if (D.left > 0 && ch[ch.length - 1].s >= 0) { ch.push({c: D.spawn(), s: ch[ch.length - 1].s - DB_D}); D.left--; }
     if (L.timed && D.left <= 0) D.left = 999;
   }
-  // the shots
-  for (const sh of D.shots.slice()) {
-    for (let k = 0; k < 3; k++) { sh.x += sh.vx * 1100 * dt / 1000; sh.y += sh.vy * 1100 * dt / 1000; if (dbShotHit(S, sh)) break; }
-    if (sh.gone) continue;
-    if (sh.x < -60 || sh.x > 1060 || sh.y < -60 || sh.y > 1660) { D.shots.splice(D.shots.indexOf(sh), 1); continue; }
-  }
-  D.fx = D.fx.filter(f => (f.t -= dt) > 0);
-  // the end
-  const pid = S.pid;
-  if (ch.length && ch[0].s >= D.len) { D.over = true; try { SFX.play('lose', .6); } catch (e) {} setTimeout(() => S.pid === pid && arcDone(S, false, D.score, L), 900); return; }
-  if (L.timed && Date.now() - S.duel.t0 >= L.timed) { D.over = true; return arcDone(S, true, D.score, L); }
-  if (!ch.length && D.left <= 0 && !L.timed) { D.over = true; const bonus = 500; D.score += bonus; dbHud(S); mgSay('خلصت السلسلة 🦁 +500', 1300); setTimeout(() => S.pid === pid && arcDone(S, true, D.score, L), 1100); }
-  if (D.t % 500 < dt) dbHud(S);
 }
 function dbShotHit(S, sh) {   // the shot moves in small steps, so a fast one never jumps over a ball
   const D = S.D, ch = D.chain; let hit = -1, hd = 1e9;
@@ -16432,20 +16461,22 @@ function dbDraw(S) {
   x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 1000, 1600);
   // the track
   x.lineCap = 'round'; x.lineJoin = 'round';
-  const tp = () => { x.beginPath(); D.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); };   // 9.4.18 a carved stone channel in the temple floor
+  const cur = D.cur, tp = () => { x.beginPath(); for (const ln of D.lanes) ln.T.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); };   // 9.4.18 a carved stone channel in the temple floor
   x.save(); x.translate(0, 10); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = DB_D + 22; tp(); x.stroke(); x.restore();
   x.strokeStyle = '#c9a874'; x.lineWidth = DB_D + 18; tp(); x.stroke();
   x.strokeStyle = '#8a6a42'; x.lineWidth = DB_D + 8; tp(); x.stroke();
   x.strokeStyle = '#4e3822'; x.lineWidth = DB_D + 2; tp(); x.stroke();
   
   // the hole (the boss waits there)
-  const e = D.T[D.T.length - 1];
+  for (const ln of D.lanes) { const e = ln.T[ln.T.length - 1];
   x.fillStyle = '#120804'; x.beginPath(); x.arc(e.x, e.y, 64 / D.zl, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#e8be64'; x.lineWidth = 6; x.stroke();
-  if (D.boss && D.img['boss' + D.boss].complete) { const br = 48 / D.zl; x.save(); x.beginPath(); x.arc(e.x, e.y, br, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - br, e.y - br, br * 2, br * 2); x.restore(); }
+  if (D.boss && D.img['boss' + D.boss].complete) { const br = 48 / D.zl; x.save(); x.beginPath(); x.arc(e.x, e.y, br, 0, Math.PI * 2); x.clip(); x.drawImage(D.img['boss' + D.boss], e.x - br, e.y - br, br * 2, br * 2); x.restore(); } }
   // the balls
   const ball = (c, px, py, r = DB_R) => { if (c === -3) { const gr = x.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.7, '#cfe8ff'); gr.addColorStop(1, '#6aa8ff'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.font = `${r * 1.2}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⚡', px, py + 2); x.textBaseline = 'alphabetic'; return; } const im = D.img[c === -1 ? 'mdate' : c === -2 ? 'mbomb' : 'm' + (c + 1)]; if (im && im.complete) x.drawImage(im, px - r, py - r, r * 2, r * 2); else { x.fillStyle = '#888'; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } };
+  for (const ln of D.lanes) { dbUse(D, ln);
   x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); x.moveTo(p.x + DB_R + 4, p.y + 10); x.ellipse(p.x + 4, p.y + 10, DB_R, DB_R * .8, 0, 0, 7); } x.fill();
-  for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); ball(b.c, p.x, p.y); }
+  for (const b of D.chain) if (b.s > -DB_D / 2) { const p = dbAt(D, b.s); ball(b.c, p.x, p.y); } }
+  dbUse(D, cur);
   for (const s of D.shots) ball(s.c, s.x, s.y);
   for (const f of D.fx) { const a = Math.max(0, f.t / 350); x.globalAlpha = Math.min(1, a);
     if (f.boom || f.date || f.zap) { x.font = '90px serif'; x.textAlign = 'center'; x.fillText(f.boom ? '💥' : f.zap ? '⚡' : '🌴', f.x, f.y + 30); }
@@ -16462,13 +16493,16 @@ function dbDraw(S) {
 // for the self-test: aim at the nearest ball of my colour (or swap) and shoot
 window.__dbBot = () => { const S = MGS, D = S && S.D; if (!D || D.over) return false;
   if (Date.now() - D.lastShot < 420) return true;
-  const ch = D.chain, val = c => { let best = null, bv = -1; ch.forEach((b, i) => { if (b.s < 40 || b.s > D.len - 30) return; if (c >= 0 && b.c !== c) return;
+  const val = c => { const ch = D.chain; return val0(c, ch); }, val0 = (c, ch) => { let best = null, bv = -1; ch.forEach((b, i) => { if (b.s < 40 || b.s > D.len - 30) return; if (c >= 0 && b.c !== c) return;
       const p = dbAt(D, b.s), dx = p.x - D.sx, dy = p.y - D.sy, L2 = Math.hypot(dx, dy);
       if (ch.some(o => { if (o === b || o.s < 0) return false; const q = dbAt(D, o.s), t = ((q.x - D.sx) * dx + (q.y - D.sy) * dy) / L2; if (t <= 0 || t >= L2 - DB_D * .5) return false; return Math.abs((q.x - D.sx) * dy - (q.y - D.sy) * dx) / L2 < DB_D * .85 && o.c !== c; })) return;   // something else is in the way
       const pair = c >= 0 && ((ch[i + 1] && ch[i + 1].c === c) || (ch[i - 1] && ch[i - 1].c === c)); const v = (pair ? 2 : 1) + b.s / D.len; if (v > bv) { bv = v; best = b; } }); return [best, bv]; };
-  let [b, v] = val(D.ammo[0]); const [b2, v2] = val(D.ammo[1]);
-  if (v2 > v + .5) { D.ammo.reverse(); [b, v] = [b2, v2]; }
-  if (b) { const p = dbAt(D, b.s); D.ang = Math.atan2(p.y - D.sy, p.x - D.sx); dbShoot(S); }
+  // 9.4.26 every lane: the best target over both tracks
+  const cur = D.cur; let best = null;
+  for (const ln of D.lanes) { dbUse(D, ln); let [b, v] = val(D.ammo[0]); const [b2, v2] = val(D.ammo[1]); let sw = false; if (v2 > v + .5) { [b, v] = [b2, v2]; sw = true; }
+    if (b && (!best || v + (b.s / ln.len) > best.v)) best = {p: dbAt(D, b.s), v: v + b.s / ln.len, sw}; }
+  dbUse(D, cur);
+  if (best) { if (best.sw) D.ammo.reverse(); D.ang = Math.atan2(best.p.y - D.sy, best.p.x - D.sx); dbShoot(S); }
   return true; };
 window.__arcT = {S: () => MGS, zlLevel, dbLevel, zlStart, dbStart};
 window.__arc = () => MGS && (MGS.Z || MGS.D) ? {k: MGS.k, lv: MGS.lv, over: !!MGS.over2, score: (MGS.Z || MGS.D).score, moves: MGS.Z && MGS.Z.moves, view: MGS.view} : null;
