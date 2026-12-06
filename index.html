@@ -10138,7 +10138,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.4.32';
+const APP_VERSION = '9.4.33';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16382,7 +16382,8 @@ function dbStep(S, dt) {
   if (L.surge && !D.lanes.some(l => l.rush > 0)) { D.sg = (D.sg || 0) + dt; if (D.sg > 17000 && !D.sgW) { D.sgW = true; mgSay('⚡ اندفاعة جاية!', 1500); try { SFX.play('tick', .6); } catch (e) {} }
     D.sgOn = D.sg > 19000; if (D.sg > 22000) { D.sg = 0; D.sgW = false; D.sgOn = false; } }
   // 9.4.32 the chef throws flour on a few balls: their colour hides till they get near the hole
-  if (L.flour) { D.fl = (D.fl || 0) + dt; if (D.fl > 13000) { D.fl = 0; const c0 = D.chain.filter(b => b.s > D.len * .1 && b.s < D.len * .6 && b.c >= 0 && !b.fl);
+  if (L.flour) { D.fl = (D.fl || 0) + dt; if (D.fl > 13000) { D.fl = 0; D.chain.forEach(b => { b.fl = false; });   // 9.4.33 the old flour blows off: only the new batch is hidden
+      const c0 = D.chain.filter(b => b.s > D.len * .1 && b.s < D.len * .6 && b.c >= 0 && !b.fl);
       for (let n = 0; n < 5 && c0.length; n++) { const b = c0.splice(Math.floor(D.rnd() * c0.length), 1)[0]; b.fl = true; const q = dbAt(D, b.s); D.fx.push({x: q.x, y: q.y, puff: true, t: 600}); }
       mgSay(`🧁 ${arcBossN(D.boss)} رمى طحين!`, 1400); } }
   for (const ln of D.lanes) { dbUse(D, ln); dbLaneStep(S, dt); dbKeep(D); }
