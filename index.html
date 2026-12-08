@@ -10146,7 +10146,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.3';
+const APP_VERSION = '9.5.4';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16704,8 +16704,8 @@ const FD_TH = [   // 👾 aliens shoot lasers, ☄️ rocks split, 🤖 robots f
 const FD_EN = [{hp: 1, pts: 10}, {hp: 2, pts: 20}, {hp: 4, pts: 40}];
 function fdLevel(lv, duel) {
   const boss = duel ? 0 : arcBoss(lv);
-  const waves = duel ? 99 : Math.min(5, 2 + Math.floor(lv / 8)) + (boss ? 0 : 0);
-  const rows = Math.min(5, 2 + Math.floor(lv / 6)), cols = Math.min(7, 5 + Math.floor(lv / 15));
+  const waves = duel ? 99 : Math.min(9, 3 + Math.floor(lv / 5));   // 9.5.4 more waves
+  const rows = Math.min(6, 3 + Math.floor(lv / 8)), cols = Math.min(7, 5 + Math.floor(lv / 10));
   const tough = Math.min(2, Math.floor(lv / 12));   // which chickens can turn up
   const fire = Math.max(500, 1500 - lv * 18);   // ms between eggs (for the whole flock)
   const total = waves * rows * cols;
@@ -16716,7 +16716,7 @@ function fdLevel(lv, duel) {
 }
 function fdStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
-  const F = S.F = {L, rnd, pid, score: 0, over: false, t: 0, px: 500, tx: 500, shield: 3, pow: 1, bul: [], eggs: [], drops: [], en: [], fx: [], wave: 0, fireT: 0, eggT: 1500, inv: 0, stars: Array.from({length: 70}, () => ({x: rnd() * 1000, y: rnd() * 1600, s: 1 + rnd() * 2.5, v: 30 + rnd() * 90}))};
+  const F = S.F = {L, rnd, pid, score: 0, over: false, t: 0, px: 500, tx: 500, py: 1440, ty: 1440, shield: 3, pow: 1, bul: [], eggs: [], drops: [], en: [], fx: [], wave: 0, fireT: 0, eggT: 1500, inv: 0, stars: Array.from({length: 70}, () => ({x: rnd() * 1000, y: rnd() * 1600, s: 1 + rnd() * 2.5, v: 30 + rnd() * 90}))};
   S.over2 = false;
   mgEl.innerHTML = ''; arcBg(S, S.lv);
   const cv = h('canvas', {class: 'dbcv'});
@@ -16729,11 +16729,11 @@ function fdStart(S, L) {
   const fit = () => { const w = cv.parentElement.clientWidth, hgt = cv.parentElement.clientHeight; const sc = Math.min(w / 1000, hgt / 1600); cv.width = Math.round(1000 * sc * devicePixelRatio); cv.height = Math.round(1600 * sc * devicePixelRatio); cv.style.width = 1000 * sc + 'px'; cv.style.height = 1600 * sc + 'px'; F.css = sc; F.k = sc * devicePixelRatio; };
   fit(); requestAnimationFrame(fit); setTimeout(fit, 300); try { new ResizeObserver(fit).observe(cv.parentElement); } catch (e) {}
   // the ship follows the finger (left-right), it fires by itself
-  const mv = e => { const r = cv.getBoundingClientRect(); F.tx = Math.max(60, Math.min(940, (e.clientX - r.left) / F.css)); };
+  const mv = e => { const r = cv.getBoundingClientRect(); F.tx = Math.max(60, Math.min(940, (e.clientX - r.left) / F.css)); F.ty = Math.max(900, Math.min(1480, (e.clientY - r.top) / F.css - 90)); };   // 9.5.4 left, right, forward, back (the ship stays a bit above the finger)
   cv.addEventListener('pointerdown', e => { e.preventDefault(); mv(e); F.drag = true; });
   cv.addEventListener('pointermove', e => { if (F.drag || e.pointerType === 'mouse') mv(e); });
   cv.addEventListener('pointerup', () => { F.drag = false; });
-  const kd = e => { if (e.key === 'ArrowLeft') F.tx = Math.max(60, F.tx - 90); if (e.key === 'ArrowRight') F.tx = Math.min(940, F.tx + 90); };
+  const kd = e => { if (e.key === 'ArrowLeft') F.tx = Math.max(60, F.tx - 90); if (e.key === 'ArrowRight') F.tx = Math.min(940, F.tx + 90); if (e.key === 'ArrowUp') F.ty = Math.max(900, F.ty - 90); if (e.key === 'ArrowDown') F.ty = Math.min(1480, F.ty + 90); };
   document.addEventListener('keydown', kd);
   fdWave(S);
   let last = performance.now();
@@ -16766,7 +16766,7 @@ function fdHud(S) {
 function fdHit(S) {
   const F = S.F, L = F.L; if (F.inv > 0) return; F.inv = 1400;
   try { SFX.play('lose', .45); } catch (e) {} if (navigator.vibrate) try { navigator.vibrate(90); } catch (e) {}
-  F.fx.push({x: F.px, y: 1450, t: 600, txt: '💥'}); F.pow = Math.max(1, F.pow - 1);
+  F.fx.push({x: F.px, y: F.py, t: 600, txt: '💥'}); F.pow = Math.max(1, F.pow - 1);
   if (L.timed) { F.score = Math.max(0, F.score - 100); fdHud(S); return; }
   F.shield--; fdHud(S);
   if (F.shield <= 0) { F.over = true; const pid = S.pid; setTimeout(() => S.pid === pid && arcDone(S, false, F.score, L), 900); }
@@ -16776,11 +16776,11 @@ function fdStep(S, dt) {
   const s = dt / 1000; F.t += dt; if (F.inv > 0) F.inv -= dt;
   if (L.timed && Date.now() - S.duel.t0 >= L.timed) { F.over = true; return arcDone(S, true, F.score, L); }
   for (const st of F.stars) { st.y += st.v * s; if (st.y > 1600) { st.y = 0; st.x = F.rnd() * 1000; } }
-  F.px += (F.tx - F.px) * Math.min(1, s * 14);
+  F.px += (F.tx - F.px) * Math.min(1, s * 14); F.py += (F.ty - F.py) * Math.min(1, s * 12);
   // my guns
   if ((F.fireT -= dt) <= 0) { F.fireT = 230;
     const sp = F.pow === 1 ? [0] : F.pow === 2 ? [-.12, .12] : [-.22, 0, .22];
-    for (const a of sp) F.bul.push({x: F.px + a * 120, y: 1390, vx: Math.sin(a) * 900, vy: -Math.cos(a) * 1300});
+    for (const a of sp) F.bul.push({x: F.px + a * 120, y: F.py - 50, vx: Math.sin(a) * 900, vy: -Math.cos(a) * 1300});
     try { if (F.t % 4 < 1) SFX.play('click', .12); } catch (e) {} }
   F.bul = F.bul.filter(b => { b.x += b.vx * s; b.y += b.vy * s; return b.y > -40 && b.x > -40 && b.x < 1040; });
   // the flock: into place, sway, now and then one dives
@@ -16799,7 +16799,7 @@ function fdStep(S, dt) {
   if ((F.eggT -= dt) <= 0 && (F.en.length || F.boss)) { F.eggT = L.fire * (.6 + F.rnd() * .8);
     if (F.boss && F.boss.y > 200) { const n = 3 + Math.min(4, Math.floor(L.boss / 2)); for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .28; F.eggs.push({x: F.boss.x, y: F.boss.y + 90, vx: Math.sin(a) * 330, vy: Math.cos(a) * 330 + 120}); } }
     const fl = F.en.filter(e => !e.rock); if (fl.length) { const c = fl[Math.floor(F.rnd() * fl.length)]; F.eggs.push({x: c.x, y: c.y + 30, vx: 0, vy: 330 + L.speed}); } }
-  F.eggs = F.eggs.filter(g => { g.x += g.vx * s; g.y += g.vy * s; if (Math.hypot(g.x - F.px, g.y - 1440) < 55) { fdHit(S); return false; } return g.y < 1650; });
+  F.eggs = F.eggs.filter(g => { g.x += g.vx * s; g.y += g.vy * s; if (Math.hypot(g.x - F.px, g.y - F.py) < 55) { fdHit(S); return false; } return g.y < 1650; });
   // the boss ship
   const B = F.boss;
   if (B) { B.t += dt; B.y += (B.ty - B.y) * Math.min(1, s * 1.5); B.x += B.dir * (140 + L.boss * 12) * s; if (B.x > 820) B.dir = -1; if (B.x < 180) B.dir = 1;
@@ -16814,11 +16814,11 @@ function fdStep(S, dt) {
         F.boss = null; F.score += 400 + L.boss * 50; F.fx.push({x: B.x, y: B.y, t: 900, txt: '💥💥'}); try { SFX.play('win', .5); } catch (x) {} mgSay(`💪 غلبت ${arcBossN(L.boss)}!`, 1300); } }
   }
   F.bul = F.bul.filter(b => !b.gone);
-  F.en = F.en.filter(e => { if (e.dead) return false; if (Math.hypot(e.x - F.px, e.y - 1440) < (e.rock ? 40 + e.rock * 15 : 70)) { fdHit(S); return false; } return true; });
+  F.en = F.en.filter(e => { if (e.dead) return false; if (Math.hypot(e.x - F.px, e.y - F.py) < (e.rock ? 40 + e.rock * 15 : 70)) { fdHit(S); return false; } return true; });
   // what falls: ⚡ more guns, 🛡️ a shield back, 💎 points
-  F.drops = F.drops.filter(d => { d.y += 280 * s; if (Math.hypot(d.x - F.px, d.y - 1440) < 70) {
+  F.drops = F.drops.filter(d => { d.y += 280 * s; if (Math.hypot(d.x - F.px, d.y - F.py) < 70) {
       if (d.k === 'pow') { F.pow = Math.min(3, F.pow + 1); mgSay('⚡ سلاح أقوى!', 900); } else if (d.k === 'shield') { if (L.timed) F.score += 50; else F.shield = Math.min(5, F.shield + 1); mgSay('🛡️ درع!', 900); } else F.score += 5;
-      try { SFX.play('coin', .4); } catch (e) {} fdHud(S); return false; } return d.y < 1650; });
+      try { SFX.play(d.k === 'food' ? 'coin' : 'bank', .55); } catch (e) {} fdHud(S); return false; } return d.y < 1650; });   // 9.5.4 power-ups: the solitaire 'bank' sound
   F.fx = F.fx.filter(f => (f.t -= dt) > 0);
   // the wave is done
   if (!F.en.length && !F.boss && !F.over && !(F.rocks > 0)) {
@@ -16853,8 +16853,8 @@ function fdDraw(S) {
   for (const d of F.drops) em(d.k === 'pow' ? '⚡' : d.k === 'shield' ? '🛡️' : '💎', 56, d.x, d.y);
   x.fillStyle = '#9ff'; for (const b of F.bul) { x.fillRect(b.x - 4, b.y - 16, 8, 30); }
   // my ship
-  if (!(F.inv > 0 && Math.floor(F.t / 90) % 2)) { const SH = IM('fd_ship'); if (SH) x.drawImage(SH, F.px - 62, 1440 - 78, 124, 155); else { x.save(); x.translate(F.px, 1440); x.rotate(-Math.PI / 4); em('🚀', 110, 0, 0); x.restore(); }
-    if (!SH) { x.fillStyle = 'rgba(255,170,60,.85)'; x.beginPath(); x.ellipse(F.px, 1515 + Math.sin(F.t / 40) * 6, 14, 26, 0, 0, 7); x.fill(); } }
+  if (!(F.inv > 0 && Math.floor(F.t / 90) % 2)) { const SH = IM('fd_ship'); if (SH) x.drawImage(SH, F.px - 62, F.py - 78, 124, 155); else { x.save(); x.translate(F.px, F.py); x.rotate(-Math.PI / 4); em('🚀', 110, 0, 0); x.restore(); }
+    if (!SH) { x.fillStyle = 'rgba(255,170,60,.85)'; x.beginPath(); x.ellipse(F.px, F.py + 75 + Math.sin(F.t / 40) * 6, 14, 26, 0, 0, 7); x.fill(); } }
   x.textAlign = 'center'; x.textBaseline = 'middle';
   for (const f of F.fx) { x.globalAlpha = Math.min(1, f.t / 250); x.font = '64px serif'; x.fillText(f.txt, f.x, f.y); } x.globalAlpha = 1;
   x.textBaseline = 'alphabetic';
@@ -16869,7 +16869,7 @@ MG.fadaa = {name: 'حرب الفضاء', solo: true, players: () => 1, fixed: ()
     'اللي يطيح منهم: ⚡ سلاح أقوى (لحد 3 طلقات)، 🛡️ درع، 💎 نقاط.', 'كل مرحلة إلها أعداء: 👾 كائنات فضائية ترمي ليزر، ☄️ نيازك تنقسم من تضربها، 🤖 روبوتات ترمي صواريخ، 🐝 زنابير ترمي إبر.', 'كل 10 مراحل زعيم من الشلة بسفينة كبيرة إلها عمر، يرمي كثير ويطلّع مساعدين.']};
 
 // ---------- 9.5.1 مغامرات حمودي: لعبة ركض وقفز بأسلوب ماريو. 8 عوالم × 4 مراحل، ووحش العجاج بآخر كل عالم ----------
-const RK_T = 80, RK_H = 13, RK_VW = 720, RK_VH = RK_H * RK_T;
+const RK_T = 80, RK_H = 13, RK_VW = 640, RK_VH = 720;   // 9.5.4 a closer view (8 x 9 tiles) that follows the hero up and down
 const RK_WN = ['شارع بغداد', 'الأهوار', 'أطلال الصحراء', 'بغداد بالليل'];
 // tiles: 1 ground, 2 brick, 3 coin box, 4 power box, 5 used box, 6 pipe, 7 hard block
 function rkLevel(lv, duel) {
@@ -17103,7 +17103,8 @@ function rkDraw(S) {
   const bg = IM('rk_bg' + ((L.w - 1) % 4 + 1));
   if (bg) { const bw = RK_VH * bg.naturalWidth / bg.naturalHeight, off = -((R.cam * .35) % bw); for (let k = -1; k < 3; k++) { const bx = off + k * bw; if (bx > RK_VW || bx + bw < 0) continue; x.save(); if (k & 1) { x.translate(bx + bw, 0); x.scale(-1, 1); x.drawImage(bg, 0, 0, bw, RK_VH); } else x.drawImage(bg, bx, 0, bw, RK_VH); x.restore(); } }
   if (L.w > 4) { x.fillStyle = 'rgba(40,0,60,.18)'; x.fillRect(0, 0, RK_VW, RK_VH); }   // worlds 5-8: the same places, a darker hour
-  x.save(); x.translate(-Math.round(R.cam), 0);
+  const ty = Math.max(0, Math.min(RK_H * RK_T - RK_VH, p.y + p.h / 2 - RK_VH * .58)); R.camY = R.camY == null ? ty : R.camY + (ty - R.camY) * .12;
+  x.save(); x.translate(-Math.round(R.cam), -Math.round(R.camY));
   const c0 = Math.floor(R.cam / T) - 1, c1 = c0 + Math.ceil(RK_VW / T) + 3;
   // pipes
   const pi = IM('rk_pipe'); for (const [px, top] of L.pipes) { if (px < c0 - 2 || px > c1) continue; const hh = (11 - top) * T + 6; if (pi) x.drawImage(pi, px * T - 6, top * T - 8, 2 * T + 12, hh + 8); else { x.fillStyle = '#b8653a'; x.fillRect(px * T, top * T, 2 * T, hh); } }
@@ -17130,7 +17131,7 @@ function rkDraw(S) {
     x.save(); x.translate(e.x + e.w / 2, e.y + e.h); if (e.dead === 1) x.scale(1, -1); if (e.vx > 0) x.scale(-1, 1); if (e.t === 'shell' && Math.abs(e.vx) > 1) x.rotate(Math.sin(R.t * 30) * .15);
     if (e.flat) x.globalAlpha = Math.max(0, e.dead / .6); x.drawImage(im, -ew / 2, e.dead === 1 ? 0 : -eh, ew, eh); x.restore(); }
   const B = R.boss; if (B) { const im = IM('rk_boss'); if (im) { x.save(); x.translate(B.x + B.w / 2, B.y + B.h); if (B.vx > 0) x.scale(-1, 1); if (B.inv > 0 && Math.floor(R.t * 20) % 2) x.globalAlpha = .4; const bh = B.h * 1.2, bw = bh * im.naturalWidth / im.naturalHeight; x.drawImage(im, -bw / 2, -bh, bw, bh); x.restore(); }
-    x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(R.cam + 110, 20, 500, 20); x.fillStyle = '#e0a84a'; x.fillRect(R.cam + 110, 20, 500 * Math.max(0, B.hp) / B.max, 20); x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(R.cam + 110, 20, 500, 20); }
+    x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(R.cam + 70, R.camY + 20, 500, 20); x.fillStyle = '#e0a84a'; x.fillRect(R.cam + 70, R.camY + 20, 500 * Math.max(0, B.hp) / B.max, 20); x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(R.cam + 70, R.camY + 20, 500, 20); }
   x.fillStyle = '#d9b77a'; for (const s of R.sand) { x.beginPath(); x.arc(s.x, s.y, 20, 0, 7); x.fill(); }
   const fbi = IM('rk_fire'); for (const b of R.fb) if (fbi) { x.save(); x.translate(b.x + 13, b.y + 13); x.rotate(R.t * 12 * Math.sign(b.vx)); x.drawImage(fbi, -22, -22, 44, 44); x.restore(); }
   // the hero
