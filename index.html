@@ -415,7 +415,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hydp .hyup{left:56px;top:0;border-radius:12px 12px 0 0}.hydp .hydn{left:56px;top:112px;border-radius:0 0 12px 12px}.hydp .hylf{left:0;top:56px;border-radius:12px 0 0 12px}.hydp .hyrt{left:112px;top:56px;border-radius:0 12px 12px 0}
 .hydp i{display:block;margin:auto;width:0;height:0;border:11px solid transparent}.hyup i{border-bottom:16px solid #cfd3da;margin-top:6px}.hydn i{border-top:16px solid #cfd3da;margin-top:20px}.hylf i{border-right:16px solid #cfd3da;margin-left:8px}.hyrt i{border-left:16px solid #cfd3da;margin-left:24px}
 .hyhud small{display:none}.hyhud{padding:3px 14px!important;min-height:0!important;margin:2px auto!important;transform:scale(.82)}
-.rkpad{direction:ltr;display:flex;justify-content:space-between;padding:6px 10px 12px;gap:10px}.rkpad>div{display:flex;gap:10px}.rkpad button{width:74px;height:64px;border-radius:18px;font-size:28px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,215,120,.4);touch-action:none;user-select:none;-webkit-user-select:none}.rkpad .rkj{width:96px;background:rgba(232,179,60,.35)}.rkpad .rkf{background:rgba(255,90,40,.28)}
+.rkpad{direction:ltr;display:flex;justify-content:space-between;padding:6px 10px 12px;gap:10px}.rkpad>div{display:flex;gap:10px}.rkpad button{width:64px;height:64px;border-radius:18px;font-size:28px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,215,120,.4);touch-action:none;user-select:none;-webkit-user-select:none}.rkpad .rkd{width:58px}.rkpad .rkj{width:96px;background:rgba(232,179,60,.35)}.rkpad .rkf{background:rgba(255,90,40,.28)}
 .rndstk{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}.rndstk button{width:52px;height:52px;padding:2px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,120,.35)}.rndstk .stk,.rndstk img,.rndstk svg,.rndstk video{width:100%;height:100%;object-fit:contain}
 .bub.stkb{padding:0;background:transparent;border:0;box-shadow:none;animation:none}
 .bub.stkb::after{display:none}
@@ -10146,7 +10146,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.5';
+const APP_VERSION = '9.5.6';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16915,8 +16915,10 @@ function rkLevel(lv, duel) {
   let flagX = 0, gateX, arena = 0;
   if (!boss) { for (let k = 0; k < 8; k++) for (let j = 0; j <= k; j++) set(endX + k, 10 - j, 7); flagX = endX + 11; gateX = endX + 17; }
   else { arena = W - 11; gateX = W - 3; for (let y = 0; y < 11; y++) set(arena - 1, y, 0); }
+  // 9.5.6 tunnels: one pipe leads under the ground to a coin room, out of a pipe further on
+  let warp = null; const wp = pipes.find(q => q[0] > 18 && 11 - q[1] <= 3); if (wp) { const ex = [...pipes].reverse().find(q => q[0] > wp[0] + 14 && q[0] < endX - 2); if (ex) warp = {a: wp, b: ex}; }
   const nBox = Array.from(g).filter(v => v === 3).length, max = (coins.length + nBox) * 100 + en.length * 100 + (boss ? 5000 : 3000) + 2000;
-  return {lv, w, st, boss, W, g, coins, en, pipes, flagX, gateX, arena, seed: lv * 7, time: 300, timed: duel ? 150000 : 0,
+  return {lv, w, st, boss, W, g, coins, en, pipes, warp, flagX, gateX, arena, seed: lv * 7, time: 300, timed: duel ? 150000 : 0,
     bossHp: 3 + Math.floor(w / 2), s2: Math.round(max * .35), s3: Math.round(max * .6),
     goalText: `العالم ${w}-${st} · ${RK_WN[(w - 1) % 4]}\n${boss ? 'اغلب وحش العجاج 🌪️ (اقفز على راسه)' : 'وصّل للعلم والبوابة 🏁'}`, failText: 'حمودي خسر 😢'};
 }
@@ -16924,19 +16926,19 @@ function rkStart(S, L) {
   const pid = S.pid, T = RK_T;
   const R = S.R = {L, g: L.g.slice(), coins: new Set(L.coins.map(([a, b]) => a + ',' + b)), en: L.en.map(e => rkFoe(e.t, e.x, e.y)), items: [], fx: [], fb: [], sand: [], bump: [],
     p: {x: 3 * T, y: 11 * T - 80, w: 50, h: 80, vx: 0, vy: 0, big: false, fire: false, star: 0, inv: 0, face: 1, on: false, run: 0},
-    cam: 0, score: 0, nc: 0, time: L.time, over: false, k: {}, t: 0, boss: null, done: false};
+    cam: 0, score: 0, nc: 0, time: L.time, over: false, k: {}, t: 0, boss: null, done: false, W: L.W, pipes: L.pipes, room: false};
   S.over2 = false;
   mgEl.innerHTML = ''; mgEl.style.background = '#111';
   const cv = h('canvas', {class: 'dbcv'});
   const btn = (t, k, cls = '') => h('button', {type: 'button', class: cls, 'aria-label': k, onpointerdown: e => { e.preventDefault(); R.k[k] = true; if (k === 'f') R.fq = true; }, onpointerup: () => { R.k[k] = false; }, onpointerleave: () => { R.k[k] = false; }, onpointercancel: () => { R.k[k] = false; }}, t);
   mgEl.append(arcTopBar(S, S.duel ? '⚔️ تحدي' : `${L.w}-${L.st}`, () => arcQuit(S)), S.duel ? h('div', {class: 'arcduel'}) : '',
     h('div', {class: 'dbhud'}, h('b', {class: 'dbleft'}), h('small', {}, 'النقاط ', h('em', {class: 'dbsc'}, '0'))), h('div', {class: 'dbwrap'}, cv),
-    h('div', {class: 'rkpad'}, h('div', {}, btn('◀', 'l'), btn('▶', 'r')), h('div', {}, btn('🔥', 'f', 'rkf'), btn('⤴', 'j', 'rkj'))));
+    h('div', {class: 'rkpad'}, h('div', {}, btn('◀', 'l'), btn('▼', 'd', 'rkd'), btn('▶', 'r')), h('div', {}, btn('🔥', 'f', 'rkf'), btn('⤴', 'j', 'rkj'))));
   R.cv = cv; R.cx = cv.getContext('2d');
   R.im = {}; ['rk_h0', 'rk_h1', 'rk_h2', 'rk_h3', 'rk_h4', 'rk_h5', 'rk_e1', 'rk_e2', 'rk_e3', 'rk_e4', 'rk_boss', 'rk_gnd', 'rk_brk', 'rk_box', 'rk_boxe', 'rk_coin', 'rk_kub', 'rk_pep', 'rk_tea', 'rk_fire', 'rk_pipe', 'rk_flag', 'rk_gate', 'rk_bg' + ((L.w - 1) % 4 + 1)].forEach(k => { const im = new Image(); im.src = ARC_IMG(k); R.im[k] = im; });
   const fit = () => { const w = cv.parentElement.clientWidth, hgt = cv.parentElement.clientHeight; const sc = Math.min(w / RK_VW, hgt / RK_VH); cv.width = Math.round(RK_VW * sc * devicePixelRatio); cv.height = Math.round(RK_VH * sc * devicePixelRatio); cv.style.width = RK_VW * sc + 'px'; cv.style.height = RK_VH * sc + 'px'; R.kk = sc * devicePixelRatio; };
   fit(); requestAnimationFrame(fit); setTimeout(fit, 300); try { new ResizeObserver(fit).observe(cv.parentElement); } catch (e) {}
-  const KM = {ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'j', ' ': 'j', z: 'f', x: 'f'};
+  const KM = {ArrowLeft: 'l', ArrowRight: 'r', ArrowDown: 'd', ArrowUp: 'j', ' ': 'j', z: 'f', x: 'f'};
   const kd = e => { const k = KM[e.key]; if (k) { e.preventDefault(); if (k === 'f' && !R.k.f) R.fq = true; R.k[k] = true; } }, ku = e => { const k = KM[e.key]; if (k) R.k[k] = false; };
   document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
   let last = performance.now(); R.t0 = Date.now();
@@ -16949,7 +16951,7 @@ function rkFoe(t, x, y) {
   const sz = {jar: [64, 72], tur: [76, 66], shell: [64, 50], pig: [76, 62]}[t];
   return {t, x, y: y - (t === 'pig' ? 0 : sz[1]), w: sz[0], h: sz[1], vx: t === 'pig' ? -120 : -85, vy: 0, by: y, on: false, act: false, dead: 0, ph: Math.random() * 6, kick: 0};
 }
-const rkSolid = (R, cx, cy) => cx < 0 || cx >= R.L.W ? true : cy < 0 || cy >= RK_H ? false : R.g[cx * RK_H + cy] > 0;
+const rkSolid = (R, cx, cy) => cx < 0 || cx >= R.W ? true : cy < 0 || cy >= RK_H ? false : R.g[cx * RK_H + cy] > 0;
 function rkMove(R, b, dt, head) {   // move a body through the tiles; head(cx, cy) when it hits one from below
   const T = RK_T; let hitW = false;
   b.x += b.vx * dt;
@@ -16969,7 +16971,21 @@ function rkHud(S) {
   lf.textContent = R.L.timed ? `⏱ ${Math.max(0, Math.ceil((R.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `🪙 ${R.nc}  ·  ⏱ ${Math.max(0, Math.ceil(R.time))}`;
   if (S.duel) arcDuelScore(S, R.score);
 }
-function rkSfx(n, v = .5) { try { SFX.play(n, v); } catch (e) {} }
+// 9.5.6 8-bit sounds made in code (the feel of the old platform games, our own notes)
+const RK_SND = {jump: [['square', 330, 660, .14]], coin: [['square', 988, 988, .07], ['square', 1319, 1319, .22, .07]], stomp: [['square', 220, 90, .1]],
+  power: [['square', 392, 392, .07], ['square', 523, 523, .07, .07], ['square', 659, 659, .07, .14], ['square', 784, 784, .07, .21], ['square', 1047, 1047, .14, .28]],
+  bump: [['triangle', 160, 120, .08]], brick: [['sawtooth', 300, 60, .18]], pipe: [['square', 600, 150, .12], ['square', 600, 150, .12, .15], ['square', 600, 150, .12, .3]],
+  fire: [['square', 900, 300, .06]], hurt: [['square', 500, 200, .1], ['square', 400, 150, .15, .12]], die: [['square', 660, 600, .12], ['square', 500, 470, .12, .15], ['square', 400, 120, .5, .3]],
+  flag: [['square', 523, 523, .1], ['square', 659, 659, .1, .1], ['square', 784, 784, .1, .2], ['square', 1047, 1047, .1, .3], ['square', 784, 784, .1, .4], ['square', 1047, 1047, .35, .5]],
+  boss: [['sawtooth', 110, 70, .5]], win: [['square', 784, 784, .12], ['square', 988, 988, .12, .12], ['square', 1175, 1175, .12, .24], ['square', 1568, 1568, .4, .36]]};
+function rkBeep(k) {
+  try { const o = JSON.parse(localStorage.getItem('kashta-snd') || 'null'); if (o && o.game === false) return; } catch (e) {}
+  try { const AC = window.AudioContext || window.webkitAudioContext; const c = window.__rkAC || (window.__rkAC = new AC()); if (c.state === 'suspended') c.resume();
+    for (const [w, f0, f1, d, at = 0] of RK_SND[k] || []) { const t = c.currentTime + at, os = c.createOscillator(), g = c.createGain(); os.type = w; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d);
+      g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + d); os.connect(g); g.connect(c.destination); os.start(t); os.stop(t + d + .02); } } catch (e) {}
+}
+const RK_MAP = {click: 'jump', coin: 'coin', chk: 'stomp', turn: 'power', hitchk: 'brick', lose: 'die', win: 'win'};
+function rkSfx(n, v = .5) { rkBeep(RK_MAP[n] || n); }
 function rkPop(R, x, y, txt) { R.fx.push({x, y, txt, t: .8}); }
 function rkTile(S, cx, cy) {   // the hero's head hit a tile
   const R = S.R, T = RK_T, i = cx * RK_H + cy, v = R.g[i];
@@ -16977,12 +16993,12 @@ function rkTile(S, cx, cy) {   // the hero's head hit a tile
   for (const e of R.en) if (!e.dead && e.on && Math.abs(e.x + e.w / 2 - (cx + .5) * T) < T && Math.abs(e.y + e.h - cy * T) < 8) { e.dead = 1; e.vy = -500; R.score += 100; }
   if (v === 3) { R.g[i] = 5; R.nc++; R.score += 100; R.fx.push({coin: true, x: cx * T + T / 2, y: cy * T - T / 2, t: .5}); rkSfx('coin'); }
   else if (v === 4) { R.g[i] = 5; const k = R.p.big ? 'pep' : 'kub'; R.items.push({k: (cx * 7 + cy) % 9 === 0 ? 'tea' : k, x: cx * T + 10, y: cy * T, w: 60, h: 60, vx: 0, vy: 0, rise: cy * T - T + 10, on: false}); rkSfx('turn'); }
-  else if (v === 2) { if (R.p.big) { R.g[i] = 0; R.score += 50; for (let k = 0; k < 4; k++) R.fx.push({brick: true, x: cx * T + T / 2, y: cy * T + T / 2, vx: (k % 2 ? 1 : -1) * (120 + k * 40), vy: -500 - (k > 1 ? 200 : 0), t: 1}); rkSfx('hitchk', .6); } else rkSfx('click', .4); }
-  else rkSfx('click', .3);
+  else if (v === 2) { if (R.p.big) { R.g[i] = 0; R.score += 50; for (let k = 0; k < 4; k++) R.fx.push({brick: true, x: cx * T + T / 2, y: cy * T + T / 2, vx: (k % 2 ? 1 : -1) * (120 + k * 40), vy: -500 - (k > 1 ? 200 : 0), t: 1}); rkSfx('hitchk', .6); } else rkBeep('bump'); }
+  else rkBeep('bump');
 }
 function rkHurt(S) {
   const R = S.R, p = R.p; if (p.inv > 0 || p.star > 0 || R.over) return;
-  if (p.big) { p.big = false; p.fire = false; p.y += 70; p.h = 80; p.inv = 2; rkSfx('lose', .3); return; }
+  if (p.big) { p.big = false; p.fire = false; p.y += 70; p.h = 80; p.inv = 2; rkBeep('hurt'); return; }
   rkDie(S);
 }
 function rkDie(S) {
@@ -16995,6 +17011,19 @@ function rkWin(S) {
   const tb = Math.max(0, Math.ceil(R.time)) * 10; R.score += tb; rkHud(S); rkSfx('win', .7);
   mgSay(`🏁 وصلت! بونص الوقت +${tb}`, 1400);
   const pid = S.pid; setTimeout(() => S.pid === pid && arcDone(S, true, R.score, R.L), 1500);
+}
+function rkRoomIn(S) {   // 9.5.6 the coin room under the ground
+  const R = S.R, T = RK_T, W = 20, g = new Uint8Array(W * RK_H), set = (x, y, v) => { g[x * RK_H + y] = v; };
+  for (let x = 0; x < W; x++) { set(x, 0, 2); set(x, 11, 2); set(x, 12, 2); } for (let y = 0; y < RK_H; y++) set(0, y, 2);
+  for (let x = 3; x <= 13; x++) set(x, 8, 2);
+  for (let y = 9; y <= 10; y++) { set(16, y, 6); set(17, y, 6); }
+  const coins = new Set(); for (let x = 3; x <= 13; x++) for (const y of [4, 5, 6]) coins.add(x + ',' + y); for (let x = 3; x <= 13; x += 2) coins.add(x + ',' + 10);
+  R.main = {g: R.g, coins: R.coins, pipes: R.pipes, W: R.W}; R.g = g; R.coins = coins; R.pipes = [Object.assign([16, 9], {exit: true})]; R.W = W; R.room = true; R.items = []; R.fb = [];
+  R.p.x = 2 * T; R.p.y = T; R.p.vy = 0; R.cam = 0; R.camY = null; mgSay('🕳️ نفق! جمّع العملات واطلع من الأنبوب ▼', 1500);
+}
+function rkRoomOut(S) {
+  const R = S.R, T = RK_T, b = R.L.warp.b; Object.assign(R, R.main, {room: false}); R.items = []; R.fb = [];
+  R.p.x = b[0] * T + T - R.p.w / 2; R.p.y = b[1] * T - R.p.h; R.p.vy = -500; R.cam = Math.max(0, Math.min(R.W * T - RK_VW, R.p.x - RK_VW * .42)); R.camY = null; rkBeep('pipe');
 }
 function rkStep(S, dt) {
   const R = S.R, L = R.L, p = R.p, T = RK_T; R.t += dt;
@@ -17009,25 +17038,34 @@ function rkStep(S, dt) {
     return;
   }
   if (!L.timed) { R.time -= dt; if (R.time <= 0) return rkDie(S); }
+  if (R.pa) {   // sinking into a pipe
+    R.pa.t -= dt; p.y += 160 * dt; p.vx = 0; if (R.pa.t > 0) return;
+    const out = R.pa.out; R.pa = null;
+    if (!R.room) rkRoomIn(S); else rkRoomOut(S, out); return;
+  }
+  if (R.k.d && p.on && !R.lock) { const cxm = p.x + p.w / 2;
+    const q = R.room ? R.pipes.find(q => q.exit) : L.warp && L.warp.a;
+    if (q && cxm > q[0] * T + 22 && cxm < q[0] * T + 2 * T - 22 && Math.abs(p.y + p.h - q[1] * T) < 4) { R.pa = {t: .55, top: q[1] * T}; rkBeep('pipe'); return; } }
   if (p.inv > 0) p.inv -= dt; if (p.star > 0) p.star -= dt;
   // the hero
   const dir = (R.k.r ? 1 : 0) - (R.k.l ? 1 : 0);
   if (dir) { p.vx += dir * (p.on ? 2600 : 1700) * dt; p.face = dir; } else { const f = (p.on ? 2400 : 600) * dt; p.vx = Math.abs(p.vx) <= f ? 0 : p.vx - Math.sign(p.vx) * f; }
   p.vx = Math.max(-430, Math.min(430, p.vx));
-  if (R.k.j && p.on && !p.jl) { p.vy = -1180 - Math.abs(p.vx) * .18; p.jl = true; rkSfx('click', .35); }
+  if (R.k.j && p.on && !p.jl) { p.vy = -1180 - Math.abs(p.vx) * .18; p.jl = true; rkBeep('jump'); }
   if (!R.k.j) { p.jl = false; if (p.vy < -420) p.vy = -420; }
   p.vy = Math.min(1500, p.vy + 2900 * dt);
   rkMove(R, p, dt, (cx, cy) => rkTile(S, cx, cy));
-  if (p.x < R.cam) { p.x = R.cam; if (p.vx < 0) p.vx = 0; }
+  if (p.x < 0) { p.x = 0; if (p.vx < 0) p.vx = 0; }
+  if (R.lock && p.x < R.cam) { p.x = R.cam; if (p.vx < 0) p.vx = 0; }   // 9.5.6 he can walk back (not in the monster's yard)
   if (p.on) p.run += Math.abs(p.vx) * dt;
   if (p.y > RK_H * T + 60) return rkDie(S);
   // fire
-  if (R.fq) { R.fq = false; if (p.fire && R.fb.length < 2) { R.fb.push({x: p.x + (p.face > 0 ? p.w : -24), y: p.y + 30, w: 26, h: 26, vx: 700 * p.face, vy: 200, t: 2}); rkSfx('click', .3); } }
+  if (R.fq) { R.fq = false; if (p.fire && R.fb.length < 2) { R.fb.push({x: p.x + (p.face > 0 ? p.w : -24), y: p.y + 30, w: 26, h: 26, vx: 700 * p.face, vy: 200, t: 2}); rkBeep('fire'); } }
   R.fb = R.fb.filter(b => { b.vy = Math.min(900, b.vy + 2400 * dt); const wasDown = b.vy > 0; const hw = rkMove(R, b, dt); if (b.on && wasDown) b.vy = -480; b.t -= dt; if (hw || b.t <= 0 || b.y > RK_H * T) { R.fx.push({txt: '💨', x: b.x, y: b.y, t: .3}); return false; } return true; });
   // the camera
   const lock = L.boss && p.x > L.arena * T;
   if (lock) R.lock = true;
-  R.cam = R.lock ? Math.max(R.cam, L.W * T - RK_VW) : Math.max(R.cam, Math.min(L.W * T - RK_VW, p.x - RK_VW * .42));
+  const tc = R.lock ? R.W * T - RK_VW : Math.max(0, Math.min(R.W * T - RK_VW, p.x - RK_VW * .42)); R.cam += (tc - R.cam) * Math.min(1, dt * 12);
   // coins in the air
   for (let cx = Math.floor(p.x / T); cx <= Math.floor((p.x + p.w) / T); cx++) for (let cy = Math.floor(p.y / T); cy <= Math.floor((p.y + p.h) / T); cy++) { const k = cx + ',' + cy; if (R.coins.has(k)) { R.coins.delete(k); R.nc++; R.score += 100; rkSfx('coin', .35); } }
   // items
@@ -17043,7 +17081,7 @@ function rkStep(S, dt) {
     return true;
   });
   // enemies
-  for (const e of R.en) {
+  if (!R.room) for (const e of R.en) {
     if (e.gone) continue;
     if (e.dead) { if (e.dead === 1) { e.vy += 2200 * dt; e.y += e.vy * dt; if (e.y > RK_H * T + 200) e.gone = true; } else { e.dead -= dt; if (e.dead <= 0) e.gone = true; } continue; }
     if (!e.act) { if (e.x < R.cam + RK_VW + 120) e.act = true; else continue; }
@@ -17053,7 +17091,7 @@ function rkStep(S, dt) {
       if (e.t !== 'shell' && e.on && e.t === 'tur') { const fx = Math.floor((e.vx > 0 ? e.x + e.w + 2 : e.x - 2) / T), fy = Math.floor((e.y + e.h + 4) / T); if (!rkSolid(R, fx, fy)) e.vx = -e.vx; }   // turtles turn at edges
       if (e.y > RK_H * T + 100) { e.gone = true; continue; } }
     if (e.kick > 0) e.kick -= dt;
-    if (e.x < R.cam - 300) { e.gone = true; continue; }
+    if (e.x < R.cam - 900) continue;   // far behind: waits
     // a moving shell knocks the others out
     if (e.t === 'shell' && Math.abs(e.vx) > 300) for (const o of R.en) if (o !== e && !o.dead && !o.gone && o.act && Math.abs(o.x - e.x) < 60 && Math.abs(o.y + o.h - e.y - e.h) < 50) { o.dead = 1; o.vy = -500; R.score += 200; rkPop(R, o.x, o.y, '+200'); rkSfx('chk', .4); }
     // fireballs
@@ -17074,7 +17112,7 @@ function rkStep(S, dt) {
     }
   }
   // the sand monster
-  if (L.boss && R.lock && !R.boss && !R.bossDone) { R.boss = {x: (L.W - 5) * T, y: 11 * T - 190, w: 170, h: 190, vx: -160, vy: 0, hp: L.bossHp, max: L.bossHp, inv: 0, jt: 2.2, st: 1.6, on: false}; mgSay('🌪️ وحش العجاج طلع!', 1500); rkSfx('turn', .7); }
+  if (L.boss && R.lock && !R.boss && !R.bossDone) { R.boss = {x: (L.W - 5) * T, y: 11 * T - 190, w: 170, h: 190, vx: -160, vy: 0, hp: L.bossHp, max: L.bossHp, inv: 0, jt: 2.2, st: 1.6, on: false}; mgSay('🌪️ وحش العجاج طلع!', 1500); rkBeep('boss'); }
   const B = R.boss;
   if (B) {
     B.inv -= dt; B.jt -= dt; B.st -= dt;
@@ -17093,7 +17131,7 @@ function rkStep(S, dt) {
   R.sand = R.sand.filter(s => { s.vy += 1500 * dt; s.x += s.vx * dt; s.y += s.vy * dt; if (Math.hypot(s.x - (p.x + p.w / 2), s.y - (p.y + p.h / 2)) < 50) { rkHurt(S); return false; } return s.y < 11 * T; });
   // the end
   if (!L.boss && p.x + p.w >= L.flagX * T + T / 2 - 4) { const top = 2 * T, hgt = Math.max(0, Math.min(1, (11 * T - (p.y + p.h)) / (9 * T))), bonus = [100, 400, 800, 2000, 5000][Math.min(4, Math.floor(hgt * 5))];
-    R.score += bonus; rkPop(R, p.x, p.y, '+' + bonus); R.flag = {slide: true, fy: top}; p.x = L.flagX * T + T / 2 - p.w; rkSfx('turn', .7); }
+    R.score += bonus; rkPop(R, p.x, p.y, '+' + bonus); R.flag = {slide: true, fy: top}; p.x = L.flagX * T + T / 2 - p.w; rkBeep('flag'); }
   if (L.boss && R.bossDone && p.x > L.gateX * T - 20) rkWin(S);
   if (R.t % .4 < dt) rkHud(S);
 }
@@ -17101,23 +17139,24 @@ function rkDraw(S) {
   const R = S.R, L = R.L, x = R.cx, T = RK_T, p = R.p, IM = k => { const i = R.im[k]; return i && i.complete && i.naturalWidth ? i : null; };
   if (!x || !R.kk) return;
   x.setTransform(R.kk, 0, 0, R.kk, 0, 0);
-  const sky = ['#f7b27a', '#a9d8f2', '#f0dfb4', '#141c3d'][(L.w - 1) % 4]; x.fillStyle = sky; x.fillRect(0, 0, RK_VW, RK_VH);
-  const bg = IM('rk_bg' + ((L.w - 1) % 4 + 1));
+  const sky = R.room ? '#0b0f22' : ['#f7b27a', '#a9d8f2', '#f0dfb4', '#141c3d'][(L.w - 1) % 4]; x.fillStyle = sky; x.fillRect(0, 0, RK_VW, RK_VH);
+  const bg = R.room ? null : IM('rk_bg' + ((L.w - 1) % 4 + 1));
   if (bg) { const bw = RK_VH * bg.naturalWidth / bg.naturalHeight, off = -((R.cam * .35) % bw); for (let k = -1; k < 3; k++) { const bx = off + k * bw; if (bx > RK_VW || bx + bw < 0) continue; x.save(); if (k & 1) { x.translate(bx + bw, 0); x.scale(-1, 1); x.drawImage(bg, 0, 0, bw, RK_VH); } else x.drawImage(bg, bx, 0, bw, RK_VH); x.restore(); } }
   if (L.w > 4) { x.fillStyle = 'rgba(40,0,60,.18)'; x.fillRect(0, 0, RK_VW, RK_VH); }   // worlds 5-8: the same places, a darker hour
   const ty = Math.max(0, Math.min(RK_H * RK_T - RK_VH, p.y + p.h / 2 - RK_VH * .58)); R.camY = R.camY == null ? ty : R.camY + (ty - R.camY) * .12;
   x.save(); x.translate(-Math.round(R.cam), -Math.round(R.camY));
   const c0 = Math.floor(R.cam / T) - 1, c1 = c0 + Math.ceil(RK_VW / T) + 3;
   // pipes
-  const pi = IM('rk_pipe'); for (const [px, top] of L.pipes) { if (px < c0 - 2 || px > c1) continue; const hh = (11 - top) * T + 6; if (pi) x.drawImage(pi, px * T - 6, top * T - 8, 2 * T + 12, hh + 8); else { x.fillStyle = '#b8653a'; x.fillRect(px * T, top * T, 2 * T, hh); } }
+  const pi = IM('rk_pipe'); for (const [px, top] of R.pipes) { if (px < c0 - 2 || px > c1) continue; const hh = (11 - top) * T + 6; if (pi) x.drawImage(pi, px * T - 6, top * T - 8, 2 * T + 12, hh + 8); else { x.fillStyle = '#b8653a'; x.fillRect(px * T, top * T, 2 * T, hh); } }
   // tiles
   const timg = {1: 'rk_gnd', 2: 'rk_brk', 3: 'rk_box', 4: 'rk_box', 5: 'rk_boxe', 7: 'rk_gnd'};
-  for (let cx = Math.max(0, c0); cx < Math.min(L.W, c1); cx++) for (let cy = 0; cy < RK_H; cy++) {
+  for (let cx = Math.max(0, c0); cx < Math.min(R.W, c1); cx++) for (let cy = 0; cy < RK_H; cy++) {
     const v = R.g[cx * RK_H + cy]; if (!v || v === 6) continue;
     const bp = R.bump.find(b => b.cx === cx && b.cy === cy), dy = bp ? -Math.sin(bp.t / .15 * Math.PI) * 14 : 0;
     if (v === 1 && cy > 0 && R.g[cx * RK_H + cy - 1] === 1) { x.fillStyle = '#9b6b3e'; x.fillRect(cx * T, cy * T, T, T); x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(cx * T + (cy % 2) * 40, cy * T + 30, 24, 14); continue; }   // the earth under the top
     const im = IM(timg[v]); if (im) x.drawImage(im, cx * T, cy * T + dy, T, T); else { x.fillStyle = '#a65'; x.fillRect(cx * T, cy * T + dy, T, T); }
     if (v === 7) { x.fillStyle = 'rgba(60,30,10,.28)'; x.fillRect(cx * T, cy * T, T, T); }
+    if (R.room) { x.fillStyle = 'rgba(30,60,200,.45)'; x.fillRect(cx * T, cy * T, T, T); }
   }
   // coins
   const ci = IM('rk_coin'); for (const k of R.coins) { const [cx, cy] = k.split(',').map(Number); if (cx < c0 || cx > c1) continue; const sx = Math.abs(Math.cos(R.t * 3 + cx)); if (ci) x.drawImage(ci, cx * T + T / 2 - 26 * sx, cy * T + 14, 52 * sx, 52); }
@@ -17125,10 +17164,12 @@ function rkDraw(S) {
   if (!L.boss) { const fx0 = L.flagX * T + T / 2; x.fillStyle = '#7a4a1e'; x.fillRect(fx0 - 5, 2 * T, 10, 9 * T); x.fillStyle = '#ffd36b'; x.beginPath(); x.arc(fx0, 2 * T - 6, 12, 0, 7); x.fill();
     const fi = IM('rk_flag'), fy = R.flag ? R.flag.fy : 2 * T + 10; if (fi) { const fw = 1.7 * T, fh = fw * fi.naturalHeight / fi.naturalWidth; x.save(); x.beginPath(); x.rect(fx0 + 4, fy - 10, fw, fh); x.clip(); x.drawImage(fi, fx0 - fw * .12, fy - 6, fw, fh); x.restore(); } }
   if (!L.boss || R.bossDone) { const gi = IM('rk_gate'); if (gi) { const gw = 3.4 * T, gh = gw * gi.naturalHeight / gi.naturalWidth; x.drawImage(gi, L.gateX * T - gw / 2 + T / 2, 11 * T - gh, gw, gh); } }
+  // the tunnel pipe: a small ▼ when you stand near it
+  const wq = R.room ? R.pipes[0] : L.warp && L.warp.a; if (wq && Math.abs(p.x - (wq[0] + 1) * T) < 3 * T) { x.fillStyle = '#ffd36b'; x.font = 'bold 40px sans-serif'; x.textAlign = 'center'; x.fillText('▼', (wq[0] + 1) * T, wq[1] * T - 40 - Math.abs(Math.sin(R.t * 4)) * 14); }
   // items, enemies, boss, shots
   for (const it of R.items) { const im = IM('rk_' + it.k); if (im) x.drawImage(im, it.x - 4, it.y - 4, it.w + 8, it.h + 8); }
   const EIM = {jar: 'rk_e1', tur: 'rk_e2', shell: 'rk_e3', pig: 'rk_e4'};
-  for (const e of R.en) { if (!e.act || e.gone) continue; const im = IM(EIM[e.t]); if (!im) continue;
+  if (!R.room) for (const e of R.en) { if (!e.act || e.gone) continue; const im = IM(EIM[e.t]); if (!im) continue;
     const r = im.naturalWidth / im.naturalHeight, eh = e.flat ? e.h * .4 : e.h * 1.15, ew = eh * r * (e.flat ? 2.6 : 1);
     x.save(); x.translate(e.x + e.w / 2, e.y + e.h); if (e.dead === 1) x.scale(1, -1); if (e.vx > 0) x.scale(-1, 1); if (e.t === 'shell' && Math.abs(e.vx) > 1) x.rotate(Math.sin(R.t * 30) * .15);
     if (e.flat) x.globalAlpha = Math.max(0, e.dead / .6); x.drawImage(im, -ew / 2, e.dead === 1 ? 0 : -eh, ew, eh); x.restore(); }
@@ -17141,6 +17182,7 @@ function rkDraw(S) {
   const hi = IM(R.done && R.flag && p.x > L.gateX * T - 40 ? 'rk_h5' : fr);
   if (hi && !(p.inv > 0 && Math.floor(R.t * 16) % 2)) { const hh = p.h * 1.12 * hi.naturalHeight / 200, hw = hh * hi.naturalWidth / hi.naturalHeight; x.save();   // 9.5.3 every frame at the same scale
     x.translate(p.x + p.w / 2, p.y + p.h); if (p.face < 0) x.scale(-1, 1);
+    if (R.pa) { x.beginPath(); x.rect(-400, -1000, 800, R.pa.top - (p.y + p.h) + 1000); x.clip(); }   // half in the pipe
     if (p.star > 0) x.filter = `hue-rotate(${Math.floor(R.t * 600) % 360}deg) brightness(1.2)`; else if (p.fire) x.filter = 'sepia(.35) saturate(1.6)';
     x.drawImage(hi, -hw / 2, -hh, hw, hh); x.restore(); }
   // pop-ups
@@ -17153,7 +17195,7 @@ MG.rakda = {name: 'مغامرات حمودي', solo: true, players: () => 1, fix
   rules: ['◀ ▶ تمشي، ⤴ تقفز (اضغط أكثر حتى تقفز أعلى). اقفز على الأعداء حتى تغلبهم، ووصّل للعلم 🏁 بآخر المرحلة: كل ما مسكته أعلى تاخذ نقاط أكثر.',
     'اضرب صناديق النجمة ⭐ من جوة: تطلع عملة أو قوة. 🧆 الكبة تكبّرك (وتكدر تكسر الطابوق)، 🌶️ الفلفل يخليك ترمي نار بزر 🔥، و🍵 الشاي الذهبي محد يكدر عليك فترة.',
     'الجرة تندعس، السلحفاة تختبي بقوقعتها وتكدر تركلها فتطيّح الباقين، والحمام يطير. إذا انضربت وانت كبير تصغر، وإذا انت صغير تخسر روح ❤️.',
-    '8 عوالم كل عالم 4 مراحل، وبآخر كل عالم وحش العجاج 🌪️: اقفز على راسه حتى تغلبه.']};
+    'بكل مرحلة أنبوب واحد سري: وكف فوگه ودوس ▼ حتى تنزل لنفق مليان عملات، وتطلع من أنبوب لگدام.', '8 عوالم كل عالم 4 مراحل، وبآخر كل عالم وحش العجاج 🌪️: اقفز على راسه حتى تغلبه.']};
 
 const MO_IMG = k => ngI('mo_' + k) || `cards/mo/${k}.webp`;
 const moShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
