@@ -10146,7 +10146,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.4';
+const APP_VERSION = '9.5.5';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16702,6 +16702,7 @@ const FD_TH = [   // 👾 aliens shoot lasers, ☄️ rocks split, 🤖 robots f
   {n: 'الروبوتات', ic: '🤖', u: ['🤖', '🚁', '🛸'], shot: 'missile'},
   {n: 'الزنابير', ic: '🐝', u: ['🦟', '🐝', '🦗'], shot: 'sting'}];
 const FD_EN = [{hp: 1, pts: 10}, {hp: 2, pts: 20}, {hp: 4, pts: 40}];
+const fdHpMul = lv => 1 + Math.floor(lv / 10);   // 9.5.5 tougher as the guns get stronger
 function fdLevel(lv, duel) {
   const boss = duel ? 0 : arcBoss(lv);
   const waves = duel ? 99 : Math.min(9, 3 + Math.floor(lv / 5));   // 9.5.4 more waves
@@ -16710,7 +16711,7 @@ function fdLevel(lv, duel) {
   const fire = Math.max(500, 1500 - lv * 18);   // ms between eggs (for the whole flock)
   const total = waves * rows * cols;
   const theme = (lv - 1) % 4, th = FD_TH[theme];
-  return {lv, boss, waves, rows, cols, tough, fire, theme, speed: 60 + Math.min(lv, 50) * 1.6, timed: duel ? 120000 : 0, seed: lv * 104729, bossHp: boss ? 60 + boss * 25 : 0,
+  return {lv, boss, waves, rows, cols, tough, fire, theme, speed: 60 + Math.min(lv, 50) * 1.6, timed: duel ? 120000 : 0, seed: lv * 104729, bossHp: boss ? Math.round((60 + boss * 25) * (1 + lv / 15)) : 0,
     s2: total * 14, s3: total * 20 + (boss ? 400 : 0),
     goalText: duel ? 'جمّع أكثر نقاط بدقيقتين' : boss ? `صفّي ${th.n} ${th.ic} واغلب سفينة ${arcBossN(boss)} 🚀` : th.rock ? `كسّر ${waves} موجات نيازك ☄️` : `صفّي ${waves} موجات من ${th.n} ${th.ic}`, failText: 'سفينتك انضربت 💥'};
 }
@@ -16753,7 +16754,7 @@ function fdWave(S) {
     for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
       const top = L.rows - 1 - r; const kind = Math.max(0, Math.min(L.tough, top >= 2 ? 2 : top >= 1 ? 1 : 0) - (F.rnd() < .3 ? 1 : 0));
       const k = FD_EN[kind];
-      F.en.push({hx: x0 + c * gap, hy: 170 + r * 115, x: x0 + c * gap, y: -100 - r * 60 - c * 20, e: F.th.u[kind], im: 'fd_' + ['a', '', 'r', 'w'][L.timed ? (F.wave - 1) % 4 : L.theme] + (kind + 1), hp: k.hp, pts: k.pts, dive: 0, ph: F.rnd() * 6});
+      F.en.push({hx: x0 + c * gap, hy: 170 + r * 115, x: x0 + c * gap, y: -100 - r * 60 - c * 20, e: F.th.u[kind], im: 'fd_' + ['a', '', 'r', 'w'][L.timed ? (F.wave - 1) % 4 : L.theme] + (kind + 1), hp: k.hp * fdHpMul(L.lv), pts: k.pts, dive: 0, ph: F.rnd() * 6});
     } }
   if (!L.timed) mgSay(`موجة ${F.wave} من ${L.waves}: ${F.th.n} ${F.th.ic}${L.boss ? ' + الزعيم' : ''}`, 1300);
 }
@@ -16779,8 +16780,9 @@ function fdStep(S, dt) {
   F.px += (F.tx - F.px) * Math.min(1, s * 14); F.py += (F.ty - F.py) * Math.min(1, s * 12);
   // my guns
   if ((F.fireT -= dt) <= 0) { F.fireT = 230;
-    const sp = F.pow === 1 ? [0] : F.pow === 2 ? [-.12, .12] : [-.22, 0, .22];
-    for (const a of sp) F.bul.push({x: F.px + a * 120, y: F.py - 50, vx: Math.sin(a) * 900, vy: -Math.cos(a) * 1300});
+    // 9.5.5 the gun grows: 1, 2, 3 lanes; then the next colour (stronger, bigger shots) from 1 lane again
+    const tier = Math.floor((F.pow - 1) / 3), lanes = (F.pow - 1) % 3 + 1, sp = lanes === 1 ? [0] : lanes === 2 ? [-.12, .12] : [-.22, 0, .22];
+    for (const a of sp) F.bul.push({x: F.px + a * 120, y: F.py - 50, vx: Math.sin(a) * 900, vy: -Math.cos(a) * 1300, tier, dmg: tier + 1});
     try { if (F.t % 4 < 1) SFX.play('click', .12); } catch (e) {} }
   F.bul = F.bul.filter(b => { b.x += b.vx * s; b.y += b.vy * s; return b.y > -40 && b.x > -40 && b.x < 1040; });
   // the flock: into place, sway, now and then one dives
@@ -16791,8 +16793,8 @@ function fdStep(S, dt) {
     else { const tx = e.hx + sway, ty = e.hy + Math.sin(F.t / 500 + e.ph) * 10; e.x += (tx - e.x) * Math.min(1, s * 3); e.y += (ty - e.y) * Math.min(1, s * 2.5); }
   }
   if (F.rocks > 0 && (F.rockT = (F.rockT || 0) - dt) <= 0) { F.rockT = 900 - Math.min(500, L.lv * 8); F.rocks--;
-    F.en.push({rock: 3, x: 120 + F.rnd() * 760, y: -90, vx: (F.rnd() - .5) * 160, vy: 150 + L.speed * .8, rot: 0, vr: (F.rnd() - .5) * 3, hp: 3, pts: 15}); }
-  for (const e of F.en) if (e.rock) { e.x += e.vx * s; e.y += e.vy * s; e.rot += e.vr * s; if (e.x < 50 || e.x > 950) e.vx *= -1; if (e.y > 1700) e.dead = true; }
+    F.en.push({rock: 3, x: 120 + F.rnd() * 760, y: -90, vx: (F.rnd() - .5) * 160, vy: 150 + L.speed * .8, rot: 0, vr: (F.rnd() - .5) * 3, hp: 3 * fdHpMul(L.lv), pts: 15}); }
+  for (const e of F.en) if (e.rock) { e.x += e.vx * s; e.y += e.vy * s; e.rot += e.vr * s; if (e.x < 50 || e.x > 950) e.vx *= -1; if (e.y > 1700) { e.y = -90; e.x = 120 + F.rnd() * 760; } }   // 9.5.5 the wave ends only when you kill them all
   const fly = F.en.filter(e => !e.rock);
   if (fly.length && F.rnd() < s * (.25 + L.lv / 120)) { const c = fly[Math.floor(F.rnd() * fly.length)]; if (!c.dive && c.y > 100) c.dive = 1; }
   // eggs
@@ -16807,17 +16809,17 @@ function fdStep(S, dt) {
   // my bullets on them
   for (const b of F.bul) {
     if (b.gone) continue;
-    for (const e of F.en) if (!e.dead && Math.hypot(b.x - e.x, b.y - e.y) < (e.rock ? 22 + e.rock * 18 : 48)) { b.gone = true; if (--e.hp <= 0) { e.dead = true; F.score += e.pts;
-        if (e.rock > 1) for (const d of [-1, 1]) F.en.push({rock: e.rock - 1, x: e.x + d * 20, y: e.y, vx: d * (120 + F.rnd() * 100), vy: e.vy * .9, rot: 0, vr: d * 3, hp: e.rock - 1, pts: 5 * (e.rock - 1) + 5}); F.fx.push({x: e.x, y: e.y, t: 450, txt: '💥'}); try { SFX.play('chk', .25); } catch (x) {}
+    for (const e of F.en) if (!e.dead && Math.hypot(b.x - e.x, b.y - e.y) < (e.rock ? 22 + e.rock * 18 : 48)) { b.gone = true; if ((e.hp -= b.dmg || 1) <= 0) { e.dead = true; F.score += e.pts;
+        if (e.rock > 1) for (const d of [-1, 1]) F.en.push({rock: e.rock - 1, x: e.x + d * 20, y: e.y, vx: d * (120 + F.rnd() * 100), vy: e.vy * .9, rot: 0, vr: d * 3, hp: (e.rock - 1) * fdHpMul(L.lv), pts: 5 * (e.rock - 1) + 5}); F.fx.push({x: e.x, y: e.y, t: 450, txt: '💥'}); try { SFX.play('chk', .25); } catch (x) {}
         const r = F.rnd(); if (r < .06) F.drops.push({x: e.x, y: e.y, k: 'pow'}); else if (r < .09) F.drops.push({x: e.x, y: e.y, k: 'shield'}); else if (r < .3) F.drops.push({x: e.x, y: e.y, k: 'food'}); } else F.fx.push({x: e.x, y: e.y, t: 150, txt: '✨'}); break; }
-    if (!b.gone && B && Math.abs(b.x - B.x) < 120 && Math.abs(b.y - B.y) < 90) { b.gone = true; B.hp--; F.score += 2; if (B.hp <= 0) {
+    if (!b.gone && B && Math.abs(b.x - B.x) < 120 && Math.abs(b.y - B.y) < 90) { b.gone = true; B.hp -= b.dmg || 1; F.score += 2; if (B.hp <= 0) {
         F.boss = null; F.score += 400 + L.boss * 50; F.fx.push({x: B.x, y: B.y, t: 900, txt: '💥💥'}); try { SFX.play('win', .5); } catch (x) {} mgSay(`💪 غلبت ${arcBossN(L.boss)}!`, 1300); } }
   }
   F.bul = F.bul.filter(b => !b.gone);
   F.en = F.en.filter(e => { if (e.dead) return false; if (Math.hypot(e.x - F.px, e.y - F.py) < (e.rock ? 40 + e.rock * 15 : 70)) { fdHit(S); return false; } return true; });
   // what falls: ⚡ more guns, 🛡️ a shield back, 💎 points
   F.drops = F.drops.filter(d => { d.y += 280 * s; if (Math.hypot(d.x - F.px, d.y - F.py) < 70) {
-      if (d.k === 'pow') { F.pow = Math.min(3, F.pow + 1); mgSay('⚡ سلاح أقوى!', 900); } else if (d.k === 'shield') { if (L.timed) F.score += 50; else F.shield = Math.min(5, F.shield + 1); mgSay('🛡️ درع!', 900); } else F.score += 5;
+      if (d.k === 'pow') { const was = Math.floor((F.pow - 1) / 3); F.pow = Math.min(12, F.pow + 1); const tr = Math.floor((F.pow - 1) / 3); mgSay(tr > was ? `⚡ سلاح جديد: ${['', 'أحمر 🔴', 'أخضر 🟢', 'ذهبي 🟡'][tr]}!` : '⚡ سلاح أقوى!', 1100); } else if (d.k === 'shield') { if (L.timed) F.score += 50; else F.shield = Math.min(5, F.shield + 1); mgSay('🛡️ درع!', 900); } else F.score += 5;
       try { SFX.play(d.k === 'food' ? 'coin' : 'bank', .55); } catch (e) {} fdHud(S); return false; } return d.y < 1650; });   // 9.5.4 power-ups: the solitaire 'bank' sound
   F.fx = F.fx.filter(f => (f.t -= dt) > 0);
   // the wave is done
@@ -16851,7 +16853,7 @@ function fdDraw(S) {
     else if (sh === 'sting') { x.strokeStyle = '#222'; x.lineWidth = 5; x.beginPath(); x.moveTo(g.x, g.y - 22); x.lineTo(g.x, g.y + 14); x.stroke(); x.fillStyle = '#ffcc33'; x.beginPath(); x.arc(g.x, g.y - 24, 6, 0, 7); x.fill(); }
     else { const gl = x.createRadialGradient(g.x, g.y, 2, g.x, g.y, 22); gl.addColorStop(0, '#eaffd0'); gl.addColorStop(.45, '#5dff5d'); gl.addColorStop(1, 'rgba(60,255,60,0)'); x.fillStyle = gl; x.beginPath(); x.arc(g.x, g.y, 22, 0, 7); x.fill(); } }
   for (const d of F.drops) em(d.k === 'pow' ? '⚡' : d.k === 'shield' ? '🛡️' : '💎', 56, d.x, d.y);
-  x.fillStyle = '#9ff'; for (const b of F.bul) { x.fillRect(b.x - 4, b.y - 16, 8, 30); }
+  for (const b of F.bul) { const t = b.tier || 0, w = 8 + t * 5, l = 30 + t * 10; x.fillStyle = ['#9ff', '#ff5050', '#5dff6a', '#ffd34a'][t]; x.shadowColor = x.fillStyle; x.shadowBlur = 6 + t * 6; x.fillRect(b.x - w / 2, b.y - l / 2, w, l); } x.shadowBlur = 0;
   // my ship
   if (!(F.inv > 0 && Math.floor(F.t / 90) % 2)) { const SH = IM('fd_ship'); if (SH) x.drawImage(SH, F.px - 62, F.py - 78, 124, 155); else { x.save(); x.translate(F.px, F.py); x.rotate(-Math.PI / 4); em('🚀', 110, 0, 0); x.restore(); }
     if (!SH) { x.fillStyle = 'rgba(255,170,60,.85)'; x.beginPath(); x.ellipse(F.px, F.py + 75 + Math.sin(F.t / 40) * 6, 14, 26, 0, 0, 7); x.fill(); } }
@@ -16956,7 +16958,7 @@ function rkMove(R, b, dt, head) {   // move a body through the tiles; head(cx, c
   else if (b.vx < 0) { const cx = Math.floor(b.x / T); for (let cy = y0; cy <= y1; cy++) if (rkSolid(R, cx, cy)) { b.x = (cx + 1) * T; hitW = true; break; } }
   b.y += b.vy * dt; b.on = false;
   const x0 = Math.floor((b.x + 4) / T), x1 = Math.floor((b.x + b.w - 5) / T);
-  if (b.vy > 0) { const cy = Math.floor((b.y + b.h - 1) / T); for (let cx = x0; cx <= x1; cx++) if (rkSolid(R, cx, cy)) { b.y = cy * T - b.h; b.vy = 0; b.on = true; break; } }
+  if (b.vy >= 0) { const cy = Math.floor((b.y + b.h) / T); for (let cx = x0; cx <= x1; cx++) if (rkSolid(R, cx, cy)) { b.y = cy * T - b.h; b.vy = 0; b.on = true; break; } }   // 9.5.5 touching the ground = on it (no flicker)
   else if (b.vy < 0) { const cy = Math.floor(b.y / T); const hs = []; for (let cx = x0; cx <= x1; cx++) if (rkSolid(R, cx, cy)) hs.push(cx);
     if (hs.length) { b.y = (cy + 1) * T; b.vy = 0; if (head) { const mid = (b.x + b.w / 2) / T; hs.sort((a, c) => Math.abs(a + .5 - mid) - Math.abs(c + .5 - mid)); head(hs[0], cy); } } }
   return hitW;
