@@ -414,7 +414,7 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hydp button:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
 .hydp .hyup{left:56px;top:0;border-radius:12px 12px 0 0}.hydp .hydn{left:56px;top:112px;border-radius:0 0 12px 12px}.hydp .hylf{left:0;top:56px;border-radius:12px 0 0 12px}.hydp .hyrt{left:112px;top:56px;border-radius:0 12px 12px 0}
 .hydp i{display:block;margin:auto;width:0;height:0;border:11px solid transparent}.hyup i{border-bottom:16px solid #cfd3da;margin-top:6px}.hydn i{border-top:16px solid #cfd3da;margin-top:20px}.hylf i{border-right:16px solid #cfd3da;margin-left:8px}.hyrt i{border-left:16px solid #cfd3da;margin-left:24px}
-.hyhud{padding:3px 14px!important;min-height:0!important;margin:2px auto!important;transform:scale(.82)}
+.hyhud small{display:none}.hyhud{padding:3px 14px!important;min-height:0!important;margin:2px auto!important;transform:scale(.82)}
 .rkpad{direction:ltr;display:flex;justify-content:space-between;padding:6px 10px 12px;gap:10px}.rkpad>div{display:flex;gap:10px}.rkpad button{width:74px;height:64px;border-radius:18px;font-size:28px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,215,120,.4);touch-action:none;user-select:none;-webkit-user-select:none}.rkpad .rkj{width:96px;background:rgba(232,179,60,.35)}.rkpad .rkf{background:rgba(255,90,40,.28)}
 .rndstk{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}.rndstk button{width:52px;height:52px;padding:2px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,120,.35)}.rndstk .stk,.rndstk img,.rndstk svg,.rndstk video{width:100%;height:100%;object-fit:contain}
 .bub.stkb{padding:0;background:transparent;border:0;box-shadow:none;animation:none}
@@ -10146,7 +10146,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.2';
+const APP_VERSION = '9.5.3';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16552,26 +16552,20 @@ MG.da3bala = {name: 'دعبلة', solo: true, players: () => 1, fixed: () => 1, 
     'اضغط على الأسد حتى تبدّل الكرة الجاية. 🌴 التمرة ترجّع السلسلة لورا، و💣 القنبلة تفجّر اللي حواليها، و⚡ كرة الكهرباء (تاخذها من تفجّر مجموعتين ورا بعض) تفجّر 5 كرات لاصكة.', 'إذا وصلت الكرات للحفرة تخسر روح ❤️. كل 10 مراحل زعيم من الشلة ينتظرك بالحفرة.', 'النجوم حسب النقاط، والدبل والثلاثية تضاعف النقاط.']};
 
 // ---------- 9.5.0 الحية: حية نوكيا القديمة، 60 مرحلة، وعلى الزعيم حية ثانية بوجه واحد من الشلة ----------
-const HY_W = 20, HY_H = 30, HY_C = 50;   // the grid: 20 x 30 cells of 50 (a 1000 x 1500 board)
-const HY_WALLS = [   // the inside walls, one set per level (repeats every 8)
-  [],
-  [[5, 10, 14, 10], [5, 20, 14, 20]],
-  [[4, 6, 4, 23], [15, 6, 15, 23]],
-  [[3, 14, 16, 14], [9, 5, 9, 9], [9, 19, 9, 24]],
-  [[3, 4, 8, 4], [11, 4, 16, 4], [3, 25, 8, 25], [11, 25, 16, 25], [9, 12, 10, 17]],
-  [[5, 5, 5, 12], [14, 5, 14, 12], [5, 17, 5, 24], [14, 17, 14, 24], [8, 14, 11, 14]],
-  [[2, 8, 12, 8], [7, 15, 17, 15], [2, 22, 12, 22]],
-  [[4, 4, 4, 10], [4, 4, 10, 4], [15, 25, 15, 19], [15, 25, 9, 25], [9, 14, 10, 15]],
-];
+const HY_W = 12, HY_H = 18, HY_C = 1000 / 12;   // 9.5.3 a smaller board you can really fill (12 x 18)
+const HY_WP = [[2, 4, 4, 4], [7, 4, 9, 4], [2, 13, 4, 13], [8, 12, 9, 12], [5, 8, 6, 8], [2, 8, 2, 10], [9, 7, 9, 9], [4, 1, 4, 2], [9, 15, 9, 16], [3, 16, 4, 16]];
+const HY_WALLS_ALL = [...HY_WP, ...HY_WP.map(([a, b, c, d]) => [11 - a, b, 11 - c, d])];   // the walls pile up: one more each level
 function hyLevel(lv, duel) {
   const boss = duel ? 0 : arcBoss(lv), border = duel ? false : lv > 3;
-  const goal = duel ? 999 : 8 + Math.min(22, Math.floor(lv / 2)) + (boss ? 4 : 0);
-  const tick = Math.max(78, 175 - Math.min(lv, 50) * 1.8 - (boss ? 6 : 0));   // ms per step: faster as you go
-  const walls = duel ? [] : HY_WALLS[(lv - 1) % HY_WALLS.length];
-  const par = goal * 9;   // seconds: under this you get a time bonus
+  const walls = duel ? [] : HY_WALLS_ALL.slice(0, Math.min(HY_WALLS_ALL.length, lv - 1));
+  const cells = new Set(); for (const [x1, y1, x2, y2] of walls) { const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1); let x = x1, y = y1; for (;;) { cells.add(x + ',' + y); if (x === x2 && y === y2) break; x += dx; y += dy; } }
+  const free = HY_W * HY_H - cells.size - (border ? 2 * (HY_W + HY_H) - 4 : 0);
+  const goal = duel ? 999 : Math.round(free * (.15 + .3 * Math.min(1, (lv - 1) / 45)) + (boss ? 6 : 0));   // how long the snake must get
+  const tick = Math.max(85, 190 - Math.min(lv, 50) * 1.8 - (boss ? 6 : 0));
+  const apples = Math.ceil((goal - 3) / 2), par = apples * 8;
   return {lv, goal, tick, walls, border, boss, par, timed: duel ? 120000 : 0, seed: lv * 7919,
-    s2: goal * 10 + par * 2, s3: goal * 10 + par * 4,
-    goalText: duel ? 'جمّع أكثر نقاط بدقيقتين' : `كُل ${goal} 🍎${boss ? ' قبل ما توقع بحية الزعيم' : ''}`, failText: 'الحية اصطدمت 💥'};
+    s2: apples * 10 + par * 2, s3: apples * 10 + par * 4,
+    goalText: duel ? 'جمّع أكثر نقاط بدقيقتين' : `كبّر الحية لحد ما يصير طولها ${goal} 🐍 (كل 🍎 تطوّلها 2)${boss ? '\nولا تصطدم بحية الزعيم' : ''}`, failText: 'الحية اصطدمت 💥'};
 }
 function hyStart(S, L) {
   const pid = S.pid, rnd = arcRng(L.seed);
@@ -16580,11 +16574,11 @@ function hyStart(S, L) {
   const key = (x, y) => x + ',' + y;
   if (L.border) { for (let x = 0; x < HY_W; x++) { H.block.add(key(x, 0)); H.block.add(key(x, HY_H - 1)); } for (let y = 0; y < HY_H; y++) { H.block.add(key(0, y)); H.block.add(key(HY_W - 1, y)); } }
   for (const [x1, y1, x2, y2] of L.walls) { const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1); let x = x1, y = y1; for (;;) { H.block.add(key(x, y)); if (x === x2 && y === y2) break; x += dx; y += dy; } }
-  H.snake = [[10, 26], [10, 27], [10, 28]].map(([x, y]) => ({x, y})); H.dir = [0, -1]; H.next = [];
+  H.snake = [[6, 14], [6, 15], [6, 16]].map(([x, y]) => ({x, y})); H.grow = 0; H.dir = [0, -1]; H.next = [];
   for (const p of H.snake) for (const [ox, oy] of [[0, 0], [-1, 0], [1, 0]]) H.block.delete(key(p.x + ox, p.y));
-  for (let y = 22; y < HY_H - 1; y++) H.block.delete(key(10, y));   // a clear way out at the start
+  for (let y = 10; y < HY_H - 1; y++) H.block.delete(key(6, y));   // a clear way out at the start
   H.key = key;
-  if (L.boss) H.rival = {body: [[4, 3], [3, 3], [2, 3]].map(([x, y]) => ({x, y})), dir: [1, 0], acc: 0};
+  if (L.boss) H.rival = {body: [[3, 2], [2, 2], [1, 2]].map(([x, y]) => ({x, y})), dir: [1, 0], acc: 0};
   hyFood(H);
   S.over2 = false;
   mgEl.innerHTML = ''; arcBg(S, S.lv);
@@ -16627,13 +16621,13 @@ function hyFood(H) {
 function hyHud(S) {
   const H = S.H; const sc = mgEl.querySelector('.dbsc'), lf = mgEl.querySelector('.dbleft'); if (!sc) return;
   sc.textContent = H.score.toLocaleString('en');
-  lf.textContent = H.L.timed ? `⏱ ${Math.max(0, Math.ceil((H.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `🍎 ${H.eaten} من ${H.L.goal}`;
+  lf.textContent = H.L.timed ? `⏱ ${Math.max(0, Math.ceil((H.L.timed - (Date.now() - S.duel.t0)) / 1000))}` : `🐍 الطول ${H.snake.length} من ${H.L.goal}`;
   if (S.duel) arcDuelScore(S, H.score);
 }
 function hyCrash(S) {
   const H = S.H, L = H.L; try { SFX.play('lose', .5); } catch (e) {} if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
   if (L.timed) {   // the duel: start again small, lose some points
-    H.score = Math.max(0, H.score - 50); H.snake = [{x: 10, y: 15}, {x: 10, y: 16}, {x: 10, y: 17}]; H.dir = [0, -1]; H.next = []; mgSay('💥 -50', 900); hyHud(S); return;
+    H.score = Math.max(0, H.score - 50); H.snake = [{x: 6, y: 9}, {x: 6, y: 10}, {x: 6, y: 11}]; H.dir = [0, -1]; H.next = []; mgSay('💥 -50', 900); hyHud(S); return;
   }
   H.over = true; const pid = S.pid; setTimeout(() => S.pid === pid && arcDone(S, false, H.score, L), 900);
 }
@@ -16651,7 +16645,7 @@ function hyStep(S, dt) {
       opts.sort((a, b) => (Math.abs(hd.x + a[0] - H.food.x) + Math.abs(hd.y + a[1] - H.food.y)) - (Math.abs(hd.x + b[0] - H.food.x) + Math.abs(hd.y + b[1] - H.food.y)));
       R.dir = H.rnd() < .15 && opts.length > 1 ? opts[1] : opts[0];
       const nh = {x: hd.x + R.dir[0], y: hd.y + R.dir[1]}; R.body.unshift(nh);
-      if (nh.x === H.food.x && nh.y === H.food.y) { hyFood(H); H.fx.push({x: nh.x, y: nh.y, t: 500, txt: '😏'}); if (R.body.length > 14) R.body.pop(); } else R.body.pop();
+      if (nh.x === H.food.x && nh.y === H.food.y) { hyFood(H); H.fx.push({x: nh.x, y: nh.y, t: 500, txt: '😏'}); if (R.body.length > 8) R.body.pop(); } else R.body.pop();
     }
   }
   if ((H.acc += dt) < L.tick) return;
@@ -16665,14 +16659,14 @@ function hyStep(S, dt) {
   if (x < 0 || y < 0 || x >= HY_W || y >= HY_H || H.block.has(H.key(x, y)) || hitSelf || (R && R.body.some(p => p.x === x && p.y === y))) return hyCrash(S);
   H.snake.unshift({x, y});
   if (eat) {
-    H.eaten++; H.score += 10; try { SFX.play('coin', .5); } catch (e) {} H.fx.push({x, y, t: 500, txt: '+10'});
+    H.eaten++; H.score += 10; H.grow += 1;   // 9.5.3 each apple: 2 longer (this step + one more) try { SFX.play('coin', .5); } catch (e) {} H.fx.push({x, y, t: 500, txt: '+10'});
     hyFood(H);
     if (!H.gold && H.eaten % 5 === 0) { for (let i = 0; i < 200; i++) { const gx = 1 + Math.floor(H.rnd() * (HY_W - 2)), gy = 1 + Math.floor(H.rnd() * (HY_H - 2)); if (hyFree(H, gx, gy) && !(gx === H.food.x && gy === H.food.y)) { H.gold = {x: gx, y: gy, t: 6000}; break; } } }
-    if (!L.timed && H.eaten >= L.goal) {
+    if (!L.timed && H.snake.length + H.grow >= L.goal) {
       H.over = true; const secs = (Date.now() - H.start) / 1000; const bonus = Math.max(0, Math.round((L.par - secs) * 5)); H.score += bonus;
       hyHud(S); mgSay(bonus ? `🍎 خلصت! بونص السرعة +${bonus}` : '🍎 خلصت!', 1300); const pid = S.pid; setTimeout(() => S.pid === pid && arcDone(S, true, H.score, L), 1100); return;
     }
-  } else if (!gold) H.snake.pop();
+  } else if (!gold) { if (H.grow > 0) H.grow--; else H.snake.pop(); }
   if (gold) { H.score += 50; H.gold = null; try { SFX.play('chk', .6); } catch (e) {} H.fx.push({x, y, t: 700, txt: '+50 ⭐'}); }
   hyHud(S);
 }
@@ -16868,7 +16862,7 @@ function fdDraw(S) {
 
 window.__ngT = {eng: () => ARC_ENG, hyTurn, hyFree, rkLevel};   // for the self-test
 MG.hayya = {name: 'الحية', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
-  rules: ['اسحب إصبعك على الشاشة (أو دوس الأسهم) حتى تغيّر طريق الحية. كل 🍎 تطوّلها وتعطيك 10 نقاط.', 'إذا ضربت حايط أو ذيلك تخسر روح ❤️. من المرحلة 4 تصير الحيطان على الأطراف، وكل مرحلة إلها حيطان جوة بشكل جديد.',
+  rules: ['حرّك الحية بالأسهم أو بسحبة إصبع. كل 🍎 تطوّلها 2، وتفوز من توصل للطول المطلوب، مثل حية نوكيا.', 'إذا ضربت حايط أو ذيلك تخسر روح ❤️. من المرحلة 4 تصير الحيطان على الأطراف، وكل مرحلة ينضاف حايط جديد فوق اللي قبله.',
     'كل 5 تفاحات تطلع ⭐ ذهبية لكم ثانية: +50. كلما خلصت أسرع تاخذ بونص وقت.', 'كل 10 مراحل زعيم من الشلة يطلع بحية ثانية تسابقك على التفاح: إذا اصطدمت بيها تخسر.']};
 MG.fadaa = {name: 'حرب الفضاء', solo: true, players: () => 1, fixed: () => 1, start: arcStart,
   rules: ['حرّك إصبعك يمين ويسار حتى تحرك السفينة 🚀، والرمي وحده.', 'الأعداء ينزلون موجات ويرمون عليك: كل ضربة تاخذ درع 🛡️ (عندك 3). إذا خلصت الدروع تخسر روح ❤️.',
@@ -17142,7 +17136,8 @@ function rkDraw(S) {
   // the hero
   const fr = R.done && !R.flag ? 'rk_h5' : R.dead ? 'rk_h4' : !p.on && !R.flag ? (p.vy < 0 ? 'rk_h3' : 'rk_h4') : Math.abs(p.vx) > 30 ? (Math.floor(p.run / 70) % 2 ? 'rk_h1' : 'rk_h2') : 'rk_h0';
   const hi = IM(R.done && R.flag && p.x > L.gateX * T - 40 ? 'rk_h5' : fr);
-  if (hi && !(p.inv > 0 && Math.floor(R.t * 16) % 2)) { const hh = p.h * 1.12 * hi.naturalHeight / 200, hw = hh * hi.naturalWidth / hi.naturalHeight;   // 9.5.2 every frame at the same scale x.save(); x.translate(p.x + p.w / 2, p.y + p.h); if (p.face < 0) x.scale(-1, 1);
+  if (hi && !(p.inv > 0 && Math.floor(R.t * 16) % 2)) { const hh = p.h * 1.12 * hi.naturalHeight / 200, hw = hh * hi.naturalWidth / hi.naturalHeight; x.save();   // 9.5.3 every frame at the same scale
+    x.translate(p.x + p.w / 2, p.y + p.h); if (p.face < 0) x.scale(-1, 1);
     if (p.star > 0) x.filter = `hue-rotate(${Math.floor(R.t * 600) % 360}deg) brightness(1.2)`; else if (p.fire) x.filter = 'sepia(.35) saturate(1.6)';
     x.drawImage(hi, -hw / 2, -hh, hw, hh); x.restore(); }
   // pop-ups
