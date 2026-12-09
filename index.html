@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>كشتة</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -10146,7 +10147,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.6';
+const APP_VERSION = '9.5.7';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -16914,13 +16915,25 @@ function rkLevel(lv, duel) {
   for (let k = endX; k < W; k++) { set(k, 11, 1); set(k, 12, 1); for (let y = 0; y < 11; y++) set(k, y, 0); }
   let flagX = 0, gateX, arena = 0;
   if (!boss) { for (let k = 0; k < 8; k++) for (let j = 0; j <= k; j++) set(endX + k, 10 - j, 7); flagX = endX + 11; gateX = endX + 17; }
-  else { arena = W - 11; gateX = W - 3; for (let y = 0; y < 11; y++) set(arena - 1, y, 0); }
+  else { arena = W - 11; gateX = W - 3; for (let y = 0; y < 11; y++) set(arena - 1, y, 0); for (const c of [arena + 1, arena + 2, W - 4, W - 3]) set(c, 8, 7); }   // 9.5.7 two ledges to jump onto him from
   // 9.5.6 tunnels: one pipe leads under the ground to a coin room, out of a pipe further on
-  let warp = null; const wp = pipes.find(q => q[0] > 18 && 11 - q[1] <= 3); if (wp) { const ex = [...pipes].reverse().find(q => q[0] > wp[0] + 14 && q[0] < endX - 2); if (ex) warp = {a: wp, b: ex}; }
+  // 9.5.7 every level gets its tunnel: if no pipe fits, one is built on a clear piece of ground
+  const clear = c => [c, c + 1].every(k => at(k, 11) === 1 && at(k, 12) === 1 && [2, 3, 4, 5, 6, 7, 8, 9, 10].every(y => !at(k, y))) && !at(c - 1, 10) && !at(c + 2, 10);
+  const mk = c => { for (let y = 9; y <= 10; y++) { set(c, y, 6); set(c + 1, y, 6); } const q = [c, 9]; pipes.push(q); pipes.sort((a, b) => a[0] - b[0]);
+    for (let i = coins.length - 1; i >= 0; i--) if (coins[i][0] >= c && coins[i][0] <= c + 1 && coins[i][1] >= 8) coins.splice(i, 1);
+    for (let i = en.length - 1; i >= 0; i--) if (Math.abs(en[i].x - c * RK_T) < 3 * RK_T) en.splice(i, 1); return q; };
+  let wa = pipes.find(q => q[0] > 18 && 11 - q[1] <= 3);
+  const carve = c => { for (let k = c - 1; k <= c + 2; k++) { set(k, 11, 1); set(k, 12, 1); for (let y = 2; y <= 10; y++) set(k, y, 0); } return mk(c); };   // no clear spot: make one
+  if (!wa) for (let c = 22; c < endX - 30; c++) if (clear(c)) { wa = mk(c); break; }
+  if (!wa) wa = carve(30);
+  let wb = wa && [...pipes].reverse().find(q => q !== wa && q[0] > wa[0] + 14 && q[0] < endX - 2);
+  if (wa && !wb) for (let c = endX - 4; c > wa[0] + 14; c--) if (clear(c)) { wb = mk(c); break; }
+  if (wa && !wb) wb = carve(endX - 6);
+  const warp = wa && wb ? {a: wa, b: wb} : null;
   const nBox = Array.from(g).filter(v => v === 3).length, max = (coins.length + nBox) * 100 + en.length * 100 + (boss ? 5000 : 3000) + 2000;
   return {lv, w, st, boss, W, g, coins, en, pipes, warp, flagX, gateX, arena, seed: lv * 7, time: 300, timed: duel ? 150000 : 0,
-    bossHp: 3 + Math.floor(w / 2), s2: Math.round(max * .35), s3: Math.round(max * .6),
-    goalText: `العالم ${w}-${st} · ${RK_WN[(w - 1) % 4]}\n${boss ? 'اغلب وحش العجاج 🌪️ (اقفز على راسه)' : 'وصّل للعلم والبوابة 🏁'}`, failText: 'حمودي خسر 😢'};
+    bossHp: 3 + Math.floor(w / 3), s2: Math.round(max * .35), s3: Math.round(max * .6),
+    goalText: `العالم ${w}-${st} · ${RK_WN[(w - 1) % 4]}\n${boss ? 'اغلب وحش العجاج 🌪️: من يوكف يرمي رمل، اصعد على الرف ونط على راسه' : 'وصّل للعلم والبوابة 🏁'}`, failText: 'حمودي خسر 😢'};
 }
 function rkStart(S, L) {
   const pid = S.pid, T = RK_T;
@@ -17012,13 +17025,21 @@ function rkWin(S) {
   mgSay(`🏁 وصلت! بونص الوقت +${tb}`, 1400);
   const pid = S.pid; setTimeout(() => S.pid === pid && arcDone(S, true, R.score, R.L), 1500);
 }
-function rkRoomIn(S) {   // 9.5.6 the coin room under the ground
-  const R = S.R, T = RK_T, W = 20, g = new Uint8Array(W * RK_H), set = (x, y, v) => { g[x * RK_H + y] = v; };
+function rkRoomIn(S) {   // 9.5.7 the room under the ground: a different one for every level
+  const R = S.R, T = RK_T, lv = R.L.lv, rnd = arcRng(lv * 6151 + 11), kind = (lv - 1) % 8, W = 18 + Math.floor(rnd() * 3) * 3 + (kind === 6 ? 6 : 0);
+  const g = new Uint8Array(W * RK_H), set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < RK_H) g[x * RK_H + y] = v; }, coins = new Set(), cn = (x, y) => { if (x > 0 && x < W - 5 && y > 0 && y < 11) coins.add(x + ',' + y); };
   for (let x = 0; x < W; x++) { set(x, 0, 2); set(x, 11, 2); set(x, 12, 2); } for (let y = 0; y < RK_H; y++) set(0, y, 2);
-  for (let x = 3; x <= 13; x++) set(x, 8, 2);
-  for (let y = 9; y <= 10; y++) { set(16, y, 6); set(17, y, 6); }
-  const coins = new Set(); for (let x = 3; x <= 13; x++) for (const y of [4, 5, 6]) coins.add(x + ',' + y); for (let x = 3; x <= 13; x += 2) coins.add(x + ',' + 10);
-  R.main = {g: R.g, coins: R.coins, pipes: R.pipes, W: R.W}; R.g = g; R.coins = coins; R.pipes = [Object.assign([16, 9], {exit: true})]; R.W = W; R.room = true; R.items = []; R.fb = [];
+  const L = W - 6;   // the room for the pattern, before the exit pipe
+  if (kind === 0) { for (let x = 3; x <= L; x++) { set(x, 8, 2); for (const y of [4, 5, 6]) cn(x, y); } for (let x = 3; x <= L; x += 2) cn(x, 10); }   // a wall of coins on a shelf
+  else if (kind === 1) { const n = Math.min(6, Math.floor((L - 2) / 2)); for (let k = 0; k < n; k++) for (let j = 0; j <= k; j++) set(3 + k, 10 - j, 2); for (let k = 0; k < n; k++) cn(3 + k, 9 - k); for (let x = 3 + n; x <= L; x++) for (const y of [4, 5]) cn(x, y); }   // a stair and a ceiling of coins
+  else if (kind === 2) { let y = 9; for (let x = 3; x <= L; x += 3) { set(x, y, 2); set(x + 1, y, 2); cn(x, y - 1); cn(x + 1, y - 1); cn(x, y - 2); y = y === 9 ? 6 : 9; } }   // zig-zag shelves
+  else if (kind === 3) { for (let x = 3; x <= L; x++) set(x, 7, x % 3 === 0 ? 3 : 2); set(Math.floor(L / 2), 7, 4); for (let x = 3; x <= L; x++) cn(x, 10); }   // a box row (one has a power) and a coin floor
+  else if (kind === 4) { const cx = Math.floor((3 + L) / 2), H = [[0, 0], [1, -1], [-1, -1], [2, -1], [-2, -1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, 2], [3, -2], [-3, -2], [3, 0], [-3, 0]]; for (const [dx, dy] of H) cn(cx + dx, 6 + dy); for (let x = 3; x <= L; x += 4) { set(x, 10, 2); set(x, 9, 2); } }   // a heart of coins
+  else if (kind === 5) { for (let x = 4; x <= L; x += 4) { for (let y = 8; y <= 10; y++) set(x, y, 2); for (let y = 3; y <= 7; y++) cn(x, y); cn(x + 2, 10); } }   // pillars with coin columns
+  else if (kind === 6) { for (let x = 3; x <= L; x++) { set(x, 8, 2); cn(x, 9); cn(x, 10); } set(Math.floor(L / 2), 8, 4); for (let x = 4; x <= L; x += 3) cn(x, 5); }   // a long low corridor
+  else { const mid = Math.floor((3 + L) / 2); for (let k = 0; k <= 4; k++) { cn(mid - k, 6 - k); cn(mid - k, 6 + k); } for (let x = mid - 6; x <= mid + 4; x++) cn(x, 6); for (let x = 3; x <= L; x += 5) set(x, 10, 2); }   // a big arrow
+  for (let y = 9; y <= 10; y++) { set(W - 4, y, 6); set(W - 3, y, 6); }
+  R.main = {g: R.g, coins: R.coins, pipes: R.pipes, W: R.W}; R.g = g; R.coins = coins; R.pipes = [Object.assign([W - 4, 9], {exit: true})]; R.W = W; R.room = true; R.roomTint = ['rgba(30,60,200,.45)', 'rgba(120,40,190,.45)', 'rgba(20,140,90,.45)', 'rgba(190,60,40,.42)'][Math.floor((lv - 1) / 8) % 4]; R.items = []; R.fb = [];
   R.p.x = 2 * T; R.p.y = T; R.p.vy = 0; R.cam = 0; R.camY = null; mgSay('🕳️ نفق! جمّع العملات واطلع من الأنبوب ▼', 1500);
 }
 function rkRoomOut(S) {
@@ -17112,19 +17133,21 @@ function rkStep(S, dt) {
     }
   }
   // the sand monster
-  if (L.boss && R.lock && !R.boss && !R.bossDone) { R.boss = {x: (L.W - 5) * T, y: 11 * T - 190, w: 170, h: 190, vx: -160, vy: 0, hp: L.bossHp, max: L.bossHp, inv: 0, jt: 2.2, st: 1.6, on: false}; mgSay('🌪️ وحش العجاج طلع!', 1500); rkBeep('boss'); }
+  if (L.boss && R.lock && !R.boss && !R.bossDone) { R.boss = {x: (L.W - 6) * T, y: 11 * T - 150, w: 140, h: 150, vx: -120, walk: 2.5, rest: 0, vy: 0, hp: L.bossHp, max: L.bossHp, inv: 0, jt: 2.2, st: 1.6, on: false}; mgSay('🌪️ وحش العجاج طلع!', 1500); rkBeep('boss'); }
   const B = R.boss;
   if (B) {
     B.inv -= dt; B.jt -= dt; B.st -= dt;
-    B.vx = (p.x < B.x ? -1 : 1) * (150 + L.w * 15);
-    if (B.jt <= 0 && B.on) { B.vy = -1050; B.jt = 2 + Math.random() * 1.5; }
+    // 9.5.7 he walks a bit, then stops to throw (that is your moment)
+    if (B.rest > 0) { B.rest -= dt; B.vx = 0; if (B.rest <= 0) B.walk = 1.6 + Math.random(); }
+    else { B.walk -= dt; B.vx = (p.x < B.x ? -1 : 1) * (100 + L.w * 10); if (B.walk <= 0) B.rest = 1.3; }
+    if (B.jt <= 0 && B.on && B.rest <= 0) { B.vy = -900; B.jt = 3 + Math.random() * 2; }
     B.vy = Math.min(1400, B.vy + 2600 * dt); rkMove(R, B, dt);
     if (B.x < R.cam + 20) B.x = R.cam + 20;
     if (B.st <= 0) { B.st = Math.max(.9, 2 - L.w * .12); const d = p.x < B.x ? -1 : 1; R.sand.push({x: B.x + B.w / 2, y: B.y + 40, vx: d * (380 + Math.random() * 160), vy: -520 - Math.random() * 300}); }
     for (const b of R.fb) if (b.t > 0 && b.x < B.x + B.w && b.x + b.w > B.x && b.y < B.y + B.h && b.y + b.h > B.y) { b.t = 0; if (B.inv <= 0) { B.hp -= .34; B.inv = .15; } }
     if (p.x < B.x + B.w - 20 && p.x + p.w > B.x + 20 && p.y < B.y + B.h && p.y + p.h > B.y + 10) {
-      if (p.vy > 0 && p.y + p.h - B.y < 46 && B.inv <= 0) { B.hp--; B.inv = 1; p.vy = -1000; R.score += 500; rkPop(R, B.x + 40, B.y, '+500'); rkSfx('hitchk', .8); }
-      else if (p.star > 0) { if (B.inv <= 0) { B.hp -= .5; B.inv = .6; } } else rkHurt(S);
+      if (p.vy > 0 && p.y + p.h - B.y < 70 && B.inv <= 0) { B.hp--; B.inv = 1.2; p.vy = -1000; B.rest = 1.5; B.x += (p.x < B.x ? 1 : -1) * 120; R.score += 500; rkPop(R, B.x + 40, B.y, '+500'); rkBeep('stomp'); mgSay(`💥 ضربة! باقي ${Math.max(0, Math.ceil(B.hp))}`, 900); }   // a big target on top; he backs off after a hit
+      else if (p.star > 0) { if (B.inv <= 0) { B.hp -= .5; B.inv = .6; } } else if (B.inv <= .6) rkHurt(S);
     }
     if (B.hp <= 0) { R.boss = null; R.bossDone = true; R.score += 5000; rkPop(R, B.x, B.y, '+5000'); for (let k = 0; k < 8; k++) R.fx.push({brick: true, sandp: true, x: B.x + B.w / 2, y: B.y + 80, vx: (k - 3.5) * 120, vy: -600 - k * 40, t: 1.2}); mgSay('💪 غلبت وحش العجاج! روح للبوابة', 1500); rkSfx('win', .5); }
   }
@@ -17156,7 +17179,7 @@ function rkDraw(S) {
     if (v === 1 && cy > 0 && R.g[cx * RK_H + cy - 1] === 1) { x.fillStyle = '#9b6b3e'; x.fillRect(cx * T, cy * T, T, T); x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(cx * T + (cy % 2) * 40, cy * T + 30, 24, 14); continue; }   // the earth under the top
     const im = IM(timg[v]); if (im) x.drawImage(im, cx * T, cy * T + dy, T, T); else { x.fillStyle = '#a65'; x.fillRect(cx * T, cy * T + dy, T, T); }
     if (v === 7) { x.fillStyle = 'rgba(60,30,10,.28)'; x.fillRect(cx * T, cy * T, T, T); }
-    if (R.room) { x.fillStyle = 'rgba(30,60,200,.45)'; x.fillRect(cx * T, cy * T, T, T); }
+    if (R.room && v !== 3 && v !== 4 && v !== 5) { x.fillStyle = R.roomTint; x.fillRect(cx * T, cy * T, T, T); }
   }
   // coins
   const ci = IM('rk_coin'); for (const k of R.coins) { const [cx, cy] = k.split(',').map(Number); if (cx < c0 || cx > c1) continue; const sx = Math.abs(Math.cos(R.t * 3 + cx)); if (ci) x.drawImage(ci, cx * T + T / 2 - 26 * sx, cy * T + 14, 52 * sx, 52); }
@@ -17173,7 +17196,7 @@ function rkDraw(S) {
     const r = im.naturalWidth / im.naturalHeight, eh = e.flat ? e.h * .4 : e.h * 1.15, ew = eh * r * (e.flat ? 2.6 : 1);
     x.save(); x.translate(e.x + e.w / 2, e.y + e.h); if (e.dead === 1) x.scale(1, -1); if (e.vx > 0) x.scale(-1, 1); if (e.t === 'shell' && Math.abs(e.vx) > 1) x.rotate(Math.sin(R.t * 30) * .15);
     if (e.flat) x.globalAlpha = Math.max(0, e.dead / .6); x.drawImage(im, -ew / 2, e.dead === 1 ? 0 : -eh, ew, eh); x.restore(); }
-  const B = R.boss; if (B) { const im = IM('rk_boss'); if (im) { x.save(); x.translate(B.x + B.w / 2, B.y + B.h); if (B.vx > 0) x.scale(-1, 1); if (B.inv > 0 && Math.floor(R.t * 20) % 2) x.globalAlpha = .4; const bh = B.h * 1.2, bw = bh * im.naturalWidth / im.naturalHeight; x.drawImage(im, -bw / 2, -bh, bw, bh); x.restore(); }
+  const B = R.boss; if (B) { const im = IM('rk_boss'); if (im) { x.save(); x.translate(B.x + B.w / 2, B.y + B.h); if (B.vx > 0) x.scale(-1, 1); if (B.inv > 0 && Math.floor(R.t * 20) % 2) x.globalAlpha = .4; const bh = B.h * 1.25, bw = bh * im.naturalWidth / im.naturalHeight; x.drawImage(im, -bw / 2, -bh, bw, bh); x.restore(); }
     x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(R.cam + 70, R.camY + 20, 500, 20); x.fillStyle = '#e0a84a'; x.fillRect(R.cam + 70, R.camY + 20, 500 * Math.max(0, B.hp) / B.max, 20); x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(R.cam + 70, R.camY + 20, 500, 20); }
   x.fillStyle = '#d9b77a'; for (const s of R.sand) { x.beginPath(); x.arc(s.x, s.y, 20, 0, 7); x.fill(); }
   const fbi = IM('rk_fire'); for (const b of R.fb) if (fbi) { x.save(); x.translate(b.x + 13, b.y + 13); x.rotate(R.t * 12 * Math.sign(b.vx)); x.drawImage(fbi, -22, -22, 44, 44); x.restore(); }
