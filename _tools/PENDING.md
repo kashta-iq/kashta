@@ -51,15 +51,3 @@ D9. Numbers: one style of digits everywhere (Latin 0-9 with separators), not mix
 D10. GO Erbil island (isl5): only 4 pads → the 5th landmark (center path spot) overlaps the front one (seen in Kazim's screenshot: دولاب الهوا over القرية الجبلية). Move spot 4/5 apart (e.g. put the 5th between the left pad and the front pad), or use a new 5-pad Erbil picture if Kazim sends one.
 D11. Gemini mockups saved in pending branch _pending/design2/: buttons.jpg (glossy 3D buttons: red/yellow/green/blue/purple — rebuild in CSS for all main buttons), dabbla.jpg (temple floor bg, stone top bar «المرحلة 60», hearts/coins pills, «90 كرة باقي» plate), zalabia.jpg (bakery bg, goal panel: piece icon 0/13 + round «22 حركة» badge + star progress bar, board frame), uno.jpg (clean big numbers, calm table, both «أونو» buttons red), tasks.jpg (dark navy card with marquee-light gold frame, «مهمات اليوم» title, rows with icon + green bar + green «احصل», gold bonus row, big red «رجوع»), mafia.jpg (player grid cards, tap → «اتهام / تصويت» popup, log as purple bars, chat bubbles, one «خلص النقاش» button). Build page done in 9.4.16 (build_baghdad.jpg); waiting for 6 city scene pictures from Gemini (empty pads).
 D12. Backgrounds received (ALL in now: mafia_bg.jpg, dabbla_bg.jpg = no track, zalabia_bg.jpg = bakery with gold ornament frame): _pending/design2/mafia_bg.jpg (room with lanterns, rugs — good), dabbla_bg_track.jpg (temple floor BUT with one fixed spiral track drawn in — our levels have many different paths, so asked Kazim for a version with no track). Zalabia background still to come. Daily tasks design = tasks.jpg (don't forget).
-
-## الطاولي: مستوى «خبير» (طلب 2026-12-19)
-- يضاف مستوى رابع «خبير» بالطاولي (السهل/العادي/الصعب يبقون مثل ما هم).
-- لكل نقلة مسموحة: يجرّب كل الـ21 زار اللي ممكن تطلع للخصم، ولكل زار يختار أحسن رد للخصم (حسب evalFor)، ويحسب المعدل (معدل الزارات الـ36 = تفكير دورين).
-- يختار النقلة اللي معدلها أحسن له. يقلّل المرشحين أولاً (أحسن 8 بالتقييم البسيط) حتى ما يطول التفكير، ويصير بحدود ثانية أو ثانيتين.
-- يتصلح وزن القطعة الوحيدة والبيوت بالخبير.
-- اختبار: خبير ضد صعب لمدة 200 لعبة لازم يفوز بوضوح.
-
-## حمودي: الأماكن العالية ما توصل (2026-12-19)
-- السبب: أقصى قفزة ≈ 240px واقف / 272px راكض (3–3.4 مربع، RK_T=80، vy -1180، gravity 2900). أغلب المنصات بالصف 7 = 4 مربعات فوق الأرض (صف 11)، والصف 3 = 8 مربعات.
-- فحص (t/rkh.js): كل المراحل عدا 1 بيها منصات ما توصل؛ 21,24,25,30,31,32 أكثر من 130 مكان، وعملات كثيرة ما تنلزم.
-- الحل المقترح (ينتظر اختيار كاظم): قفزة أعلى ~4.5 مربع (vy ≈ -1450) + ضغط أطول = أعلى، وفحص كل منصة لازم توصل (درجات/بلوكات بين الأرض والصف 3).
