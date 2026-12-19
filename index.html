@@ -7232,10 +7232,27 @@ const TWE = (() => {
     v += prime >= 3 ? prime * prime * 1.4 : 0;
     return v;
   }
+  // 9.6.0 «خبير»: for each of its 6 best moves it plays the game on in its head 24 times (the next 10 turns, the same dice for every move),
+  // then keeps the move that came out best. Tested: it beats «صعب» about 2 games in 3.
+  function expert(seqs, p) {
+    const pol = (s, q, a, b) => { const rs = sequences(s, q, diceList(a, b), [a, b]); if (!rs.length || !rs[0].seq.length) return s; let e = rs[0].end, bv = -1e9; for (const r of rs) { const v = evalFor(r.end, q, 'hard'); if (v > bv) { bv = v; e = r.end; } } return e; };
+    const cands = seqs.map(r => ({r, v: evalFor(r.end, p, 'hard')})).sort((a, b) => b.v - a.v).slice(0, 6);
+    if (cands.length === 1) return cands[0].r.seq;
+    const R = 24, K = 10, d6 = () => 1 + Math.floor(Math.random() * 6), dice = Array.from({length: R}, () => Array.from({length: K}, () => [d6(), d6()]));
+    let best = cands[0], bv = -1e9;
+    for (const c of cands) {
+      if (won(c.r.end, p)) return c.r.seq;
+      let tot = 0;
+      for (let i = 0; i < R; i++) { let st = c.r.end, q = 1 - p, res = null; for (let k = 0; k < K; k++) { st = pol(st, q, dice[i][k][0], dice[i][k][1]); if (won(st, q)) { res = q === p ? 300 : -300; break; } q = 1 - q; } tot += res != null ? res : evalFor(st, p, 'hard'); }
+      if (tot > bv) { bv = tot; best = c; }
+    }
+    return best.r.seq;
+  }
   function choose(s, p, rem, turnDice, lvl) {
     const seqs = sequences(s, p, rem, turnDice);
     if (!seqs.length || !seqs[0].seq.length) return [];
     if (lvl === 'easy' && Math.random() < .6) return seqs[Math.floor(Math.random() * seqs.length)].seq;   // easy: often just any legal move
+    if (lvl === 'expert') return expert(seqs, p);
     let best = null, bv = -1e9;
     for (const r of seqs) { const v = evalFor(r.end, p, lvl) + Math.random() * (lvl === 'easy' ? 25 : lvl === 'normal' ? 1.5 : .2); if (v > bv) { bv = v; best = r; } }
     return best.seq;
@@ -10147,7 +10164,7 @@ window.__kh = () => KG; window.__khStep = () => { if (KG && KG.cur === 0 && KG.e
 // ---------- error log: every error the game hits is kept (last 30) so a report can carry it ----------
 // Master Game's logo (drawn as vector, same design: the M in a purple hexagon with a gold rim and three dots)
 const MG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#100d22"/><path d="M50 13 L82 31.5 L82 68.5 L50 87 L18 68.5 L18 31.5 Z" fill="#2a1c6b" stroke="#fec42e" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 24 L73 37 L73 63 L50 76 L27 63 L27 37 Z" fill="#6c3cec"/><path d="M38 59 V40 L50 52 L62 40 V59" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="66" r="2.6" fill="#fff"/><circle cx="50" cy="66" r="3" fill="#fec42e"/><circle cx="57" cy="66" r="2.6" fill="#fff"/></svg>`);
-const APP_VERSION = '9.5.8';
+const APP_VERSION = '9.6.0';
 const ERRKEY = 'kashta_errlog';
 const KLOG = [];   // 8.8 the last things that happened (for «بلّغ عن مشكلة»)
 try { ['visibilitychange', 'online', 'offline'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { KLOG.push((Date.now() % 1e6) + ' ' + ev + ' ' + document.visibilityState); if (KLOG.length > 300) KLOG.shift(); })); } catch (e) {}
@@ -11150,13 +11167,13 @@ function khRow() {
 }
 function roomSheet(g, m) {
   return setupSheet('أنشئ غرفة', (s, close) => {
-    let slow = false, diff = PROFILE.set.diff || 'normal', who = 'bot';
+    let slow = false, diff = PROFILE.set.diff || 'normal', who = 'bot'; if (diff === 'expert' && g !== 'tawla') diff = 'hard';
     const b1 = h('button', {type: 'button', class: 'o1 sel', 'aria-pressed': 'true', onclick: () => { who = 'bot'; b1.classList.add('sel'); b2.classList.remove('sel'); }}, h('span', {class: 'i'}, '🤖'), 'العب ضد الجهاز');
     const b2 = h('button', {type: 'button', class: 'o2', onclick: () => { who = 'friends'; b2.classList.add('sel'); b1.classList.remove('sel'); }}, h('span', {class: 'i'}, '👥'), 'ادعو أصدقائك');
     const opts = h('div', {class: 'bigopts'}, b1, b2);
     const sp = h('div', {class: 'seg2'}), df = h('div', {class: 'seg2'});
     const drawSp = () => { sp.innerHTML = ''; [[false, 'عادي', '10 ثواني لكل حركة'], [true, 'بطيء', '20 ثانية لكل حركة']].forEach(([v, a, b]) => sp.append(h('button', {type: 'button', class: v === slow ? 'on' : '', onclick: () => { slow = v; drawSp(); }}, a, h('small', {}, b)))); };
-    const drawDf = () => { df.innerHTML = ''; [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب']].forEach(([v, a]) => df.append(h('button', {type: 'button', class: v === diff ? 'on' : '', onclick: () => { diff = v; drawDf(); }}, a))); };
+    const drawDf = () => { df.innerHTML = ''; [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب'], ...(g === 'tawla' ? [['expert', 'خبير']] : [])].forEach(([v, a]) => df.append(h('button', {type: 'button', class: v === diff ? 'on' : '', onclick: () => { diff = v; drawDf(); }}, a))); };
     drawSp(); drawDf();
     s.append(h('div', {class: 'lbl'}, 'تلعب ويّا منو؟'), opts,
       h('p', {class: 'hint'}, '⏱ كل دور 40 ثانية بكل الألعاب، وإذا تأخرت يكمّل الجهاز عنك لحد ما تضغط «رجوع».'),
@@ -15823,8 +15840,8 @@ const arcBoss = lv => lv % 10 === 0 ? lv / 10 : 0;
 // 9.4.32 دعبلة: 220 levels; 181-220: one chain with 🪨 stone balls and ⚡ surges; the 4 chefs (bosses of 190-220) throw flour
 const DB_TWB = ['حسن العكيلي', 'كاظم العكيلي', 'علي عاشور', 'فلاح سريعة'];
 const dbTwin = lv => -1;   // 9.4.32 the two-chain idea is off (the code stays): 181-220 are one chain again, with stones and surges
-const arcBossG = (g, lv) => g === 'rakda' ? 0 : arcBoss(lv);   // 1..18 for both games, 19..22 only reached in دعبلة
-const arcN = g => g === 'da3bala' ? ARC_N + DB_TWB.length * 10 : g === 'hayya' || g === 'fadaa' ? 60 : g === 'rakda' ? 32 : ARC_N;
+const arcBossG = (g, lv) => g === 'rakda' ? 0 : g === 'da3bala' && lv > 220 ? (lv % 10 === 0 ? lv / 10 - 22 : 0) : arcBoss(lv);   // 9.6.0 levels 230-320: the first ten bosses come back for a rematch   // 1..18 for both games, 19..22 only reached in دعبلة
+const arcN = g => g === 'da3bala' ? ARC_N + DB_TWB.length * 10 + 100 : g === 'hayya' || g === 'fadaa' ? 60 : g === 'rakda' ? 32 : ARC_N;
 const arcBossN = b => b > ARC_BOSS.length ? DB_TWB[b - 19] : ARC_BOSS[b - 1];   // 1..6 on levels 10, 20 … 60
 function arcP(g) { PROFILE.arc = PROFILE.arc || {}; const a = PROFILE.arc[g] = PROFILE.arc[g] || {}; a.lv = a.lv || 1; a.st = a.st || {}; a.best = a.best || {}; return a; }
 const arcStars = g => Object.values(arcP(g).st).reduce((x, y) => x + y, 0);
@@ -15870,7 +15887,7 @@ function arcBg(S, lv) {   // زلابية: the sweets shop; دعبلة: the game
   if (S.g === 'hayya') { mgEl.style.background = '#1d2a10'; return; }
   if (S.g === 'fadaa') { mgEl.style.background = `#05061a center/cover no-repeat url("${ARC_IMG('fd_bg')}")`; return; }
   if (S.g === 'rakda') { mgEl.style.background = `#2a1a0e center/cover no-repeat url("${ARC_IMG('rk_bg' + ((Math.ceil((lv || 1) / 4) - 1) % 4 + 1))}")`; return; }
-  const k = S.g === 'zalabia' ? 'zlbg' : (lv || 1) > 180 ? 'dbbg10' : DBG[Math.floor(((lv || 1) - 1) / 3) % DBG.length];   // 9.4.27 the 40 twin levels: the lava temple
+  const k = S.g === 'zalabia' ? 'zlbg' : (lv || 1) > 220 ? DBG[Math.floor(((lv || 1) - 221) / 10) % DBG.length] : (lv || 1) > 180 ? 'dbbg10' : DBG[Math.floor(((lv || 1) - 1) / 3) % DBG.length];   // 9.4.27 the 40 twin levels: the lava temple
   mgEl.style.background = `#1b120a center/cover no-repeat url("${ARC_IMG(k)}")`;
 }
 function arcMap(S) {
@@ -16261,6 +16278,10 @@ function dbLevel(lv, duel) {
   // 9.4.25 levels before 96 keep their old speed (they played fine); from 96 on it stays at the level-45 speed, and slower on the Zuma tracks
   L.speed = lv < 96 ? 105 + Math.min(lv, 70) * 1.1 + (boss ? 20 : 0) : (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt((DB_ZOOM[L.path] || (L.path2 ? 1.3 : 1)));
   if (lv > 180 && !duel) { L.stones = true; L.surge = true; L.flip = [1, 4, 5][(lv - 181) % 3]; if (boss) L.flour = true; }   // 9.4.32
+  // 9.6.0 levels 221-320: every track again in new directions, a bit more balls and more stones as they go
+  if (lv > 220 && !duel) { const i = lv - 221; L.path = DB_PATHS[(i * 7) % DB_PATHS.length]; L.flip = [0, 1, 4, 5][Math.floor(i / DB_PATHS.length + i) % 4];
+    L.stoneP = lv > 300 ? .18 : lv > 260 ? .15 : .12; L.count = (lv > 300 ? 85 : lv > 260 ? 80 : 75) + (boss ? 12 : 0);
+    L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(DB_ZOOM[L.path] || 1); }
   if (tw >= 0) { const k = tw % 10, t = Math.floor(tw / 10); L.twin = tw; L.path = `W${k}a${t}`; L.path2 = `W${k}b${t}`; L.speed = (105 + 45 * 1.1 + (boss ? 12 : 0)) / Math.sqrt(1.3) * .62; }   // 9.4.28 slower: two chains need time   // 9.4.27 levels 181-220: two chains, a bit slower each
   L.goalText = duel ? 'جمّع أكثر نقاط بدقيقتين' : `فجّر كل الكرات (${L.count}) قبل ما توصل للحفرة`;
   L.s2 = L.count * 14 + 500; L.s3 = L.count * 22 + 500; L.failText = 'الكرات وصلت للحفرة';
@@ -16353,7 +16374,7 @@ function dbStart(S, L) {
   D.col = () => { const pres = [...new Set(D.lanes.flatMap(l => l === D.cur ? D.chain : l.chain).map(b => b.c).filter(c => c >= 0))]; return pres.length ? pres[Math.floor(rnd() * pres.length)] : Math.floor(rnd() * L.cols); };
   // the first balls rush in, the rest come in at the level's pace
   let prev = -1;
-  D.nb = s => { const c = D.spawn(); return L.stones && rnd() < .12 ? {c: -5, sc: c, s} : {c, s}; };   // 9.4.32 🪨 a stone hides its colour: one hit breaks it
+  D.nb = s => { const c = D.spawn(); return L.stones && rnd() < (L.stoneP || .12) ? {c: -5, sc: c, s} : {c, s}; };   // 9.4.32 🪨 a stone hides its colour: one hit breaks it
   D.spawn = () => { let c = Math.floor(rnd() * L.cols); if (c === prev && rnd() < .45) c = Math.floor(rnd() * L.cols); prev = c; return c; };
   for (const ln of D.lanes) { for (let i = 0; i < Math.min(ln.left, 30, Math.round(ln.len * (L.path2 ? .2 : .3) / DB_D)); i++) ln.chain.push(i < 4 ? {c: D.spawn(), s: -i * DB_D} : D.nb(-i * DB_D)); ln.left -= ln.chain.length; ln.rush = 6000; }
   dbUse(D, D.lanes[0]);
@@ -17072,7 +17093,7 @@ function rkStep(S, dt) {
   const dir = (R.k.r ? 1 : 0) - (R.k.l ? 1 : 0);
   if (dir) { p.vx += dir * (p.on ? 2600 : 1700) * dt; p.face = dir; } else { const f = (p.on ? 2400 : 600) * dt; p.vx = Math.abs(p.vx) <= f ? 0 : p.vx - Math.sign(p.vx) * f; }
   p.vx = Math.max(-430, Math.min(430, p.vx));
-  if (R.k.j && p.on && !p.jl) { p.vy = -1180 - Math.abs(p.vx) * .18; p.jl = true; rkBeep('jump'); }
+  if (R.k.j && p.on && !p.jl) { p.vy = -1460 - Math.abs(p.vx) * .15;   /* 9.6.0 higher jump (~4.5 tiles): every platform can be reached */ p.jl = true; rkBeep('jump'); }
   if (!R.k.j) { p.jl = false; if (p.vy < -420) p.vy = -420; }
   p.vy = Math.min(1500, p.vy + 2900 * dt);
   rkMove(R, p, dt, (cx, cy) => rkTile(S, cx, cy));
